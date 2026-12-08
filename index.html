@@ -385,6 +385,34 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .gear{transition:transform .5s}.gear:hover{transform:rotate(60deg)}
 .photocredit{font-size:12px;color:var(--soft);text-align:center;margin-top:18px}
 .photocredit a{color:inherit}
+.bizgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bizopt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.bizopt:hover{transform:translateY(-3px);box-shadow:0 10px 22px -14px rgba(27,38,64,.4)}
+.bizopt[aria-pressed=true]{border-color:var(--shu);background:var(--shuPale)}
+.bizopt .bic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ai);color:#fff;font-weight:900;font-size:20px;margin-bottom:4px}
+.bizopt[aria-pressed=true] .bic{background:var(--shu)}
+.bizopt b{font-size:15px}.bizopt span:last-child{font-size:13px;color:var(--soft)}
+.bizprev{margin-top:14px;animation:rise .4s both}
+.bizchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px 8px 8px;font:inherit;font-weight:700;cursor:pointer}
+.bizchip span{width:28px;height:28px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:14px}
+.road .unit{background:linear-gradient(120deg,var(--ai),#2a3a5e)}
+.road .unit.ok{background:linear-gradient(120deg,var(--ok),#3d6230)}
+.rnode{width:64px;height:64px;font-size:22px;cursor:pointer;font-family:inherit}
+.rnode.next{background:var(--paper);color:var(--ai);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.rnode.sel{outline:4px solid var(--kincha,#B9811A);outline-offset:3px}
+.rnode:hover{transform:translateY(-2px)}
+.rdet{width:min(560px,100%);background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--shu);border-radius:18px;padding:18px 20px;margin:8px 0 14px;box-shadow:0 18px 40px -26px rgba(27,38,64,.5);animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+.rdet h3{margin:8px 0 6px;font-size:20px}.rdet p{margin:0 0 12px;color:var(--soft)}.rdet ul{margin:4px 0 12px;padding-left:20px}
+.rdh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rwho{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:10px;margin-bottom:12px}
+.rwho .pk{width:36px;height:36px;border-radius:10px;background:var(--ai);color:#fff;display:grid;place-items:center;font-weight:900}
+.rwho div{display:flex;flex-direction:column}.rwho span{font-size:13px;color:var(--soft)}
+.geocard{padding:6px;margin-bottom:16px;overflow:hidden}.geocard #gmap{border-radius:12px;background:var(--bg)}
+.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--shu)}}
+@media(max-width:900px){.dir .map{order:-1;position:static}.dir{display:flex;flex-direction:column}#gmap{height:300px!important}}
+.road .node-wrap{transform:translateX(calc(var(--x) * var(--k,1)))}
+@media(max-width:520px){.road{--k:.55}.road .ntitle{max-width:150px}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9;overflow-y:auto}
 .modal.on{display:grid}
 .mbox{background:var(--paper);border-radius:20px;padding:22px;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto}
@@ -608,30 +636,72 @@ function arriveModal(i,near){
 }
 
 
-const CO = {me:'Valeria G.',first:'Valeria',role:'Founder',name:'Andes Trading KK',short:'Andes Trading',email:'valeria.g@andes-trading.example',form:'KK',stage:'Registered, preparing visa',industry:'Import and trading',area:'Shibuya',size:'2–10',depts:['sales','mkt','ops','eng'],goals:['etiquette','launch','talent','network']};
+const CO = {biz:'trade',me:'Valeria G.',first:'Valeria',role:'Founder',name:'Andes Trading KK',short:'Andes Trading',email:'valeria.g@andes-trading.example',form:'KK',stage:'Registered, preparing visa',industry:'Import and trading',area:'Shibuya',size:'2–10',depts:['sales','mkt','ops','eng'],goals:['etiquette','launch','talent','network']};
+
+/* ---------- Business type: tailors the roadmap's licence steps ---------- */
+const BIZ = [
+ ['consult','相','Consulting & services','Advice, agencies, B2B services',[
+  {t:'Check if your service needs a licence',d:'Most consulting needs no licence. Recruitment or staffing needs a licence from the Ministry of Health, Labour and Welfare, and legal or tax advice is reserved for licensed professionals in Japan.',w:'gyo',b:['List of the services you will offer']},
+  {t:'Service agreement and NDA in Japanese',d:'Japanese clients expect a service agreement (業務委託契約) with scope, fees and payment terms, often with an NDA.',w:'ben',b:['Service description','Price list']}]],
+ ['food','食','Food & restaurants','Restaurant, café, bar, food truck',[
+  {t:'Food business permit from the health centre',d:'A restaurant or café needs a food business permit (飲食店営業許可) from the local health centre (保健所). Talk to them before you build the kitchen: they inspect it before you open.',w:'gyo',b:['Kitchen floor plan','Lease contract','Equipment list']},
+  {t:'Food hygiene manager',d:'Each shop needs a food hygiene manager (食品衛生責任者). You can qualify through a one-day course.',w:'you',b:['ID','Course fee']},
+  {t:'Fire safety notices',d:'Notify the local fire department before opening. Larger shops also need a fire prevention manager.',w:'pub',b:['Floor plan']},
+  {t:'Alcohol: late-night notice or liquor licence',d:'Serving alcohol after midnight needs a notice to the police. Selling bottles to take away needs a liquor sales licence from the tax office.',w:'gyo',b:['Floor plan','Menu']}]],
+ ['fashion','服','Clothing & fashion','Brand, shop, online store',[
+  {t:'Japanese quality labels on your clothes',d:'Clothes sold in Japan need Japanese labels with fibre content, care symbols and the responsible company (Household Goods Quality Labeling Act).',w:'you',b:['Product list with materials']},
+  {t:'Import: customs, duties and a customs broker',d:'Find the HS code and duty for each product and use a customs broker for your first shipments.',w:'pub',b:['Commercial invoices','Packing list']},
+  {t:'Second-hand dealer licence (if you sell used items)',d:'Selling used or vintage clothing needs a second-hand dealer licence (古物商許可) from the police.',w:'gyo',b:['Office lease','Certificate of residence']}]],
+ ['tech','技','Software & IT','SaaS, apps, IT services',[
+  {t:'Privacy policy and terms for your product',d:'Follow Japan’s privacy law (APPI): a Japanese privacy policy and clear rules if personal data goes abroad.',w:'ben',b:['Map of the data you collect']},
+  {t:'Localise the product for Japan',d:'Japanese buyers expect a full Japanese interface, documentation and support during Japanese business hours.',w:'you',b:['Product screens','Support plan']}]],
+ ['trade','貿','Import & trading','Distribution, wholesale, export',[
+  {t:'Check product rules before importing',d:'Some products need approval first: food (notice to the quarantine station), electrical goods (PSE mark), cosmetics and supplements (PMD Act).',w:'gyo',b:['Product list','Specifications']},
+  {t:'Customs broker and import set-up',d:'Work with a customs broker and confirm the duty and consumption tax on your goods.',w:'pub',b:['Commercial invoices','Packing list']}]],
+ ['beauty','美','Beauty & wellness','Salon, cosmetics, spa',[
+  {t:'Register the salon with the health centre',d:'A hair or beauty salon must be registered with the health centre and staffed by licensed beauticians.',w:'gyo',b:['Floor plan','Staff licences']},
+  {t:'Cosmetics import licence',d:'Selling imported cosmetics needs a cosmetics marketing licence under the PMD Act, or a partner who holds one.',w:'gyo',b:['Ingredient lists']}]],
+ ['travel','宿','Travel & hospitality','Tours, hotel, guesthouse',[
+  {t:'Travel agency registration',d:'Selling tours or travel packages needs registration as a travel agency, with a licensed travel manager.',w:'gyo',b:['Business plan','Proof of capital']},
+  {t:'Accommodation licence or minpaku notice',d:'Hotels and guesthouses need an inn licence (旅館業許可). Private rentals file a minpaku notice and can open up to 180 nights a year.',w:'gyo',b:['Property documents','Floor plan']}]],
+ ['realestate','家','Real estate','Rentals, sales, property management',[
+  {t:'Real estate broker licence',d:'Brokering sales or rentals needs a real estate broker licence (宅地建物取引業免許), with one licensed broker (宅建士) for every five staff.',w:'gyo',b:['Office photos','Staff licences']}]],
+ ['other','他','Something else','We’ll keep the general checklist',[
+  {t:'Check if your business needs a licence',d:'For example food service, liquor, real estate, second-hand goods, staffing and recruitment. Some need specific wording in your articles, so check before registering.',w:'gyo',b:['Description of your business']}]]
+];
+const bizBy = k => BIZ.find(b=>b[0]===k)||BIZ[BIZ.length-1];
+function applyBiz(k){
+ const prev={}; ROAD.forEach((r,i)=>prev[r.t]=launch?launch[i]:r.done);
+ const at=ROAD.findIndex(r=>r.p.startsWith('7')); const base=ROAD.filter(r=>!r.p.startsWith('7'));
+ const b=bizBy(k), steps=b[4].map(x=>({p:'7 · Licences for '+b[2].toLowerCase(),done:0,...x}));
+ base.splice(at<0?base.length:at,0,...steps); ROAD.length=0; ROAD.push(...base);
+ if(launch){ launch.length=0; ROAD.forEach(r=>launch.push(prev[r.t]??0)); }
+ CO.biz=k;
+}
 let auth='login', suStep=0, su=null, invites=[];
 const INDUSTRIES=['Software and IT','Import and trading','Food and restaurants','Consulting','Education','Retail and e-commerce','Manufacturing','Other'];
 const AREAS=['Shibuya','Shinjuku','Minato','Chiyoda','Chuo','Other Tokyo','Osaka','Fukuoka','Other'];
 const GOALS=[['launch','⛩','Launch my company and visa','Roadmap, experts, documents, concierge'],['etiquette','礼','Train my team in business etiquette','Lessons by department, progress, retention alerts'],['talent','✦','Hire bilingual staff','Candidates and introductions'],['network','◷','Meet people and attend events','Seminars, tech events, places, team immersion trips']];
-const SU_STEPS=['Your account','Company','Departments','Goals','Invite your team'];
-function suInit(){ su={me:'',email:'',role:'Founder / CEO',name:'',form:'Not registered yet',stage:'Planning to launch',industry:INDUSTRIES[0],area:AREAS[0],size:'Just me',depts:['sales','mkt'],goals:['launch','etiquette','talent','network']}; invites=[{n:'',e:'',d:'sales',r:'Member'}]; suStep=0; }
+const SU_STEPS=['Your account','Company','Your business','Departments','Goals','Invite your team'];
+function suInit(){ su={me:'',email:'',role:'Founder / CEO',name:'',form:'Not registered yet',stage:'Planning to launch',industry:INDUSTRIES[0],biz:'',area:AREAS[0],size:'Just me',depts:['sales','mkt'],goals:['launch','etiquette','talent','network']}; invites=[{n:'',e:'',d:'sales',r:'Member'}]; suStep=0; }
 const fld=(id,label,val,ph,type='text')=>`<label class="fl" for="${id}">${label}</label><input class="inp" id="${id}" data-su="${id}" type="${type}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="off">`;
 const sel=(id,label,opts,val)=>`<label class="fl" for="${id}">${label}</label><select class="sel inp" id="${id}" data-su="${id}">${opts.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
 function paintSignup(){
  const n=SU_STEPS.length; let body='', ok=true;
  if(suStep===0){ body=`<h1 class="qh">Create your workspace</h1><p class="hint">For managers and founders. Your team joins later with an invite.</p>${fld('me','Your full name',su.me,'Valeria Gómez')}${fld('email','Work email',su.email,'valeria@yourcompany.com','email')}${fld('pw','Password','', 'At least 8 characters','password')}${sel('role','Your role',['Founder / CEO','HR or people manager','Team lead','Other'],su.role)}`; ok=su.me.trim()&&/\S+@\S+\.\S+/.test(su.email); }
- if(suStep===1){ body=`<h1 class="qh">Your company</h1><p class="hint">WaWay uses this to choose your roadmap and recommend experts and events.</p>${fld('name','Company name',su.name,'Andes Trading')}${sel('form','Company type in Japan',['Not registered yet','KK (kabushiki kaisha)','GK (godo kaisha)','Branch of a foreign company'],su.form)}${sel('stage','Where are you now?',['Planning to launch','Registered, preparing visa','Operating in Japan'],su.stage)}${sel('industry','Industry',INDUSTRIES,su.industry)}${sel('area','Office location',AREAS,su.area)}${sel('size','Team size in Japan',['Just me','2–10','11–50','51+'],su.size)}`; ok=su.name.trim(); }
- if(suStep===2){ body=`<h1 class="qh">Which departments do you have?</h1><p class="hint">Lessons are tailored by department, so everyone in the same team learns the same things.</p><div class="chips">${DEPTS.map(([k,nm])=>`<button class="opt multi" data-sudept="${k}" aria-pressed="${su.depts.includes(k)}">${nm}</button>`).join('')}</div><div class="card" style="margin-top:16px"><b>Starting lessons by department</b>${su.depts.map(k=>`<div class="ev"><time>${dname(k)}</time><span>${esc(vby(DEPTV[k][0])[2])}<span class="k">+ ${DEPTV[k].length-1} more lessons</span></span></div>`).join('')||'<p class="note">Choose at least one department.</p>'}</div>`; ok=su.depts.length; }
- if(suStep===3){ body=`<h1 class="qh">What do you need WaWay for?</h1><p class="hint">We only show the areas you choose. You can change this later.</p><div class="opts">${GOALS.map(([k,ic,tt,dd])=>`<button class="opt multi" data-sugoal="${k}" aria-pressed="${su.goals.includes(k)}" style="align-items:flex-start;padding:14px"><span><b style="display:block">${ic} ${tt}</b><span style="font-weight:400;color:var(--soft);font-size:14px">${dd}</span></span></button>`).join('')}</div>`; ok=su.goals.length; }
- if(suStep===4){ body=`<h1 class="qh">Invite your team</h1><p class="hint">Each person gets an email, answers the short onboarding questions, and starts the lessons for their department.</p>${invites.map((v,i)=>`<div class="card invrow"><input class="inp" data-inv="${i}" data-f="n" value="${esc(v.n)}" placeholder="Name" aria-label="Name ${i+1}"><input class="inp" data-inv="${i}" data-f="e" value="${esc(v.e)}" placeholder="name@company.com" type="email" aria-label="Email ${i+1}"><select class="sel inp" data-inv="${i}" data-f="d" aria-label="Department ${i+1}">${su.depts.map(k=>`<option value="${k}" ${k===v.d?'selected':''}>${dname(k)}</option>`).join('')}</select><select class="sel inp" data-inv="${i}" data-f="r" aria-label="Role ${i+1}">${['Member','Department lead'].map(r=>`<option ${r===v.r?'selected':''}>${r}</option>`).join('')}</select></div>`).join('')}<button class="btn sec sm" data-act="invadd" style="margin-top:10px">+ Add another person</button>`; }
+ if(suStep===1){ body=`<h1 class="qh">Your company</h1><p class="hint">WaWay uses this to choose your roadmap and recommend experts and events.</p>${fld('name','Company name',su.name,'Andes Trading')}${sel('form','Company type in Japan',['Not registered yet','KK (kabushiki kaisha)','GK (godo kaisha)','Branch of a foreign company'],su.form)}${sel('stage','Where are you now?',['Planning to launch','Registered, preparing visa','Operating in Japan'],su.stage)}${sel('area','Office location',AREAS,su.area)}${sel('size','Team size in Japan',['Just me','2–10','11–50','51+'],su.size)}`; ok=su.name.trim(); }
+ if(suStep===2){ const bb=su.biz?bizBy(su.biz):null; body=`<h1 class="qh">What kind of business are you starting?</h1><p class="hint">WaWay tailors your roadmap, licences and experts to it. You can change it later in Settings.</p><div class="bizgrid">${BIZ.map(([k,ic,tt,dd])=>`<button class="bizopt" data-subiz="${k}" aria-pressed="${su.biz===k}"><span class="bic" aria-hidden="true">${ic}</span><b>${tt}</b><span>${dd}</span></button>`).join('')}</div>${bb?`<div class="card bizprev"><b>Added to your roadmap</b>${bb[4].map(x=>`<div class="ev"><time>${PROS[x.w][1]}</time><span>${esc(x.t)}<span class="k">${PROS[x.w][0]}</span></span></div>`).join('')}</div>`:''}`; ok=!!su.biz; }
+ if(suStep===3){ body=`<h1 class="qh">Which departments do you have?</h1><p class="hint">Lessons are tailored by department, so everyone in the same team learns the same things.</p><div class="chips">${DEPTS.map(([k,nm])=>`<button class="opt multi" data-sudept="${k}" aria-pressed="${su.depts.includes(k)}">${nm}</button>`).join('')}</div><div class="card" style="margin-top:16px"><b>Starting lessons by department</b>${su.depts.map(k=>`<div class="ev"><time>${dname(k)}</time><span>${esc(vby(DEPTV[k][0])[2])}<span class="k">+ ${DEPTV[k].length-1} more lessons</span></span></div>`).join('')||'<p class="note">Choose at least one department.</p>'}</div>`; ok=su.depts.length; }
+ if(suStep===4){ body=`<h1 class="qh">What do you need WaWay for?</h1><p class="hint">We only show the areas you choose. You can change this later.</p><div class="opts">${GOALS.map(([k,ic,tt,dd])=>`<button class="opt multi" data-sugoal="${k}" aria-pressed="${su.goals.includes(k)}" style="align-items:flex-start;padding:14px"><span><b style="display:block">${ic} ${tt}</b><span style="font-weight:400;color:var(--soft);font-size:14px">${dd}</span></span></button>`).join('')}</div>`; ok=su.goals.length; }
+ if(suStep===5){ body=`<h1 class="qh">Invite your team</h1><p class="hint">Each person gets an email, answers the short onboarding questions, and starts the lessons for their department.</p>${invites.map((v,i)=>`<div class="card invrow"><input class="inp" data-inv="${i}" data-f="n" value="${esc(v.n)}" placeholder="Name" aria-label="Name ${i+1}"><input class="inp" data-inv="${i}" data-f="e" value="${esc(v.e)}" placeholder="name@company.com" type="email" aria-label="Email ${i+1}"><select class="sel inp" data-inv="${i}" data-f="d" aria-label="Department ${i+1}">${su.depts.map(k=>`<option value="${k}" ${k===v.d?'selected':''}>${dname(k)}</option>`).join('')}</select><select class="sel inp" data-inv="${i}" data-f="r" aria-label="Role ${i+1}">${['Member','Department lead'].map(r=>`<option ${r===v.r?'selected':''}>${r}</option>`).join('')}</select></div>`).join('')}<button class="btn sec sm" data-act="invadd" style="margin-top:10px">+ Add another person</button>`; }
  $('#obox').innerHTML = `<div class="topline"><span class="minilogo" aria-hidden="true"></span><div class="bar"><i style="width:${(suStep+1)/n*100}%"></i></div><span class="count">${suStep+1} / ${n} · ${SU_STEPS[suStep]}</span></div>${body}
- <div class="nav2"><button class="btn txt" data-act="suback">${t('back')}</button>${suStep===4?'<button class="btn txt" data-act="sunext">Skip for now</button>':''}<button class="btn" data-act="sunext" ${ok?'':'disabled'}>${suStep===4?'Create workspace':t('next')}</button></div>
+ <div class="nav2"><button class="btn txt" data-act="suback">${t('back')}</button>${suStep===5?'<button class="btn txt" data-act="sunext">Skip for now</button>':''}<button class="btn" data-act="sunext" ${ok?'':'disabled'}>${suStep===5?'Create workspace':t('next')}</button></div>
  <p class="priv">Demo: nothing is saved or sent.</p>`;
 }
 function suFinish(){
  const nm=su.me.trim(); CO.me=nm; CO.first=nm.split(' ')[0]; CO.role=su.role.split(' ')[0]; CO.name=su.name.trim()+(su.form.startsWith('KK')?' KK':su.form.startsWith('GK')?' GK':''); CO.short=su.name.trim(); CO.email=su.email.trim();
  CO.form=su.form; CO.stage=su.stage; CO.industry=su.industry; CO.area=su.area; CO.size=su.size; CO.depts=[...su.depts]; CO.goals=[...su.goals];
- const n0=ROAD.length; if(su.stage==='Planning to launch') launch.fill(0); if(su.stage==='Registered, preparing visa') launch.forEach((_,i)=>launch[i]=i<8?1:0); if(su.stage==='Operating in Japan') launch.forEach((_,i)=>launch[i]=i<15?1:0);
+ applyBiz(su.biz||'other'); const ph=r=>+r.p[0]; launch.forEach((_,i)=>launch[i]= su.stage==='Registered, preparing visa' ? (ph(ROAD[i])<=3?1:0) : su.stage==='Operating in Japan' ? (ph(ROAD[i])<=7?1:0) : 0);
  invites.filter(v=>v.n.trim()&&v.e.trim()).forEach(v=>TEAM.push({n:v.n.trim(),r:dname(v.d)+(v.r==='Department lead'?' lead':''),e:v.e.trim(),d:v.d,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}));
 }
 const NETEVENTS = [
@@ -675,6 +745,7 @@ const CALS = [['google','Google Calendar','G','#1a73e8'],['outlook','Microsoft O
 const EVENTS = [['Thu 10 Dec · 16:00','1-on-1 with Valeria (30 min)','Google Meet · check-in on your first weeks'],['Mon–Fri · 8:30','5-minute lesson on your commute','Today: Keigo you need on day one'],['Fri 11 Dec','Due: Week 1 in a Japanese office','2 lessons left'],['Tue 15 Dec · 11:00','Practice: your first client email','Scenario with feedback, 10 min']];
 
 let role='manager', stage='login', obStep=-1, ans={}, calc=null, page='home', catF='all', lvlF='all', depF='all', q='', vid=null, launch=LAUNCH.map(l=>l[2]);
+applyBiz(CO.biz);
 const watched = new Set(V.filter(v=>v[5]).map(v=>v[0]));
 
 const toast = m => { const e=$('#toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),2400); };
@@ -685,7 +756,7 @@ const vby = id => V.find(v=>v[0]===id);
 /* ---------- Photos (Unsplash, free licence) ---------- */
 const PH = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=720&q=70`;
 const CATIMG = {greet:'1588571907856-a68e5cc3f5b5',meishi:'1777652918682-dec5c79d1301',meet:'1431540015161-0bf868a2d407',keigo:'1587560699334-bea93391dcef',nomi:'1617870314635-fc819547ec11',gift:'1718107381839-10281b1da373',nemawashi:'1777464320955-1f884994b3ea',kuuki:'1547448526-5e9d57fa28f7',deal:'1758519288905-38b7b00c1023',team:'1758873269276-9518d0cb4a0b',jp:'1790597038266-331053593165'};
-const LESSONIMG = {v8:'1499914485622-a88fac536970',v14:'1758518731462-d091b0b4ed0d',v16:'1758691737124-05c5bffe46f0',d1:'1503899036084-c55cdd92da26',d2:'1672380135241-c024f7fbfa13',d3:'1527192491265-7e15c55b1ed2',d4:'1486312338219-ce68d2c6f44d',d5:'1508780709619-79562169bc64',d6:'1758873268695-1b55590e507a',d7:'1713946598501-d6b32e7c2464'};
+const LESSONIMG = {v2:'1758518731706-be5d5230e5a5',v4:'1556761175-4b46a572b786',v6:'1772723822651-d2161754d61b',v9:'1655865904043-bd74d979ea63',v18:'1587825140708-dfaf72ae4b04',v8:'1499914485622-a88fac536970',v14:'1758518731462-d091b0b4ed0d',v16:'1758691737124-05c5bffe46f0',d1:'1503899036084-c55cdd92da26',d2:'1672380135241-c024f7fbfa13',d3:'1527192491265-7e15c55b1ed2',d4:'1486312338219-ce68d2c6f44d',d5:'1508780709619-79562169bc64',d6:'1758873268695-1b55590e507a',d7:'1713946598501-d6b32e7c2464'};
 const HUBIMG = {etiquette:'1777652918682-dec5c79d1301',launch:'1513407030348-c983a97b98d8',talent:'1758518731706-be5d5230e5a5',network:'1540575467063-178a50c2df87'};
 const EVIMG = ['1587825140708-dfaf72ae4b04','1760367120301-a6838ae553d7','1527192491265-7e15c55b1ed2','1542051841857-5f90071e7989','1540575467063-178a50c2df87','1777464320955-1f884994b3ea'];
 const PLACEIMG = ['1556761175-4b46a572b786','1772723822651-d2161754d61b','1655865904043-bd74d979ea63','1503899036084-c55cdd92da26'];
@@ -930,6 +1001,9 @@ const views = {
   </section>
   <section class="card"><h3>Device permissions</h3><p class="note" style="margin-top:0">Your browser or phone shows its own prompt. You can change these later in your device settings.</p>${PERMS.map(permRow).join('')}</section>
   ${role==='manager'?`
+  <section class="card"><h3>Your business</h3><p class="note" style="margin-top:0">Changes the licence steps in your roadmap. Steps you already finished stay done.</p>
+   <label class="fl" for="setbiz">Type of business</label><select class="sel inp" id="setbiz" data-bizsel>${BIZ.map(b=>`<option value="${b[0]}" ${b[0]===CO.biz?'selected':''}>${b[1]} ${b[2]}</option>`).join('')}</select>
+   <button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button></section>
   <section class="card"><h3>Plan and payments</h3>
    <div class="sum" style="margin-top:0"><dl><dt>Plan</dt><dd>WaWay Business · $${PRICE} per seat per year</dd><dt>Seats</dt><dd>${TEAM.length} used of ${SEATS}</dd><dt>Yearly total</dt><dd><b>$${(SEATS*PRICE).toLocaleString('en-US')}</b></dd></dl></div>
    <div class="seats"><span>Seats</span><button class="btn sec sm" data-act="seatminus" aria-label="Remove a seat">−</button><b>${SEATS}</b><button class="btn sec sm" data-act="seatplus" aria-label="Add a seat">+</button></div>
@@ -1062,6 +1136,7 @@ const views = {
    <div class="card stat"><b>${CASES.length}</b><span>Open cases with professionals</span><div class="meter"><i style="width:100%;background:var(--amb)"></i></div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h3>Licences for your business</h3><p class="note" style="margin-top:0">${bizBy(CO.biz)[1]} ${esc(bizBy(CO.biz)[2])}</p>${ROAD.map((r,i)=>r.p.startsWith('7')?`<div class="ev"><time>${launch[i]?'✓':PROS[r.w][1]}</time><span>${esc(r.t)}<span class="k">${PROS[r.w][0]}</span></span></div>`:'').join('')}<button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button></div>
    <div class="card"><h3>Next step</h3>${n>=0?`<p style="margin:0"><b>${esc(ROAD[n].t)}</b></p><p class="note" style="margin-top:6px">${esc(ROAD[n].d)}</p><button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button>`:'<p>All steps done.</p>'}</div>
    <div class="card"><h3>Waiting on you</h3>${CASES.filter(c=>c.tag==='t-shu'||c.tag==='t-amb').map(c=>`<div class="ev"><time>${esc(c.due)}</time><span>${esc(c.next)}<span class="k">${esc(c.title)}</span></span></div>`).join('')||'<p class="note">Nothing right now.</p>'}<button class="btn sec sm" data-page="cases" style="margin-top:10px">Open cases</button></div>
   </div>`;
@@ -1073,16 +1148,22 @@ const views = {
  },
 
  roadmap(){
-  const n=launch.indexOf(0), phases=[...new Set(ROAD.map(r=>r.p))], done=launch.filter(Boolean).length;
-  return `<div class="head"><div><h1>${t('roadmap')}</h1><p>From idea to a registered company with a visa, a team and your first invoice.</p></div><span class="tag t-shu">${done} of ${ROAD.length} done</span></div>
-  <div class="meter" style="height:10px;margin-bottom:6px"><i style="width:${done/ROAD.length*100}%"></i></div>
-  ${n>=0?`<div class="card" style="margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="grow"><span class="tag t-ai">Next step</span><b style="font-size:18px;margin-top:6px">${esc(ROAD[n].t)}</b><span>Done by: ${PROS[ROAD[n].w][0]}</span></div>${['you','wa'].includes(ROAD[n].w)?'':`<button class="btn" data-act="findpro" data-pt="${ROAD[n].w}">Find a ${PROS[ROAD[n].w][0].toLowerCase()}</button>`}</div>`:''}
-  ${phases.map(ph=>`<section class="phase"><h2>${ph} <small>${ROAD.filter(r=>r.p===ph&&launch[ROAD.indexOf(r)]).length}/${ROAD.filter(r=>r.p===ph).length}</small></h2>
-   ${ROAD.map((r,i)=>r.p!==ph?'':`<details class="st ${launch[i]?'done':''}" ${i===n?'open':''}><summary><button class="chk" data-act="tick" data-i="${i}" aria-label="${launch[i]?'Mark not done':'Mark done'}: ${esc(r.t)}">${launch[i]?'✓':i+1}</button><div class="grow"><b>${esc(r.t)}</b><span>${PROS[r.w][0]}</span></div></summary>
-    <div class="stb"><p style="margin:0">${esc(r.d)}</p><div><b style="font-size:14px">What to bring</b><ul>${r.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-    <div class="badges">${['you','wa'].includes(r.w)?'':`<button class="who2" data-act="findpro" data-pt="${r.w}">Find a ${PROS[r.w][0].toLowerCase()} · ${PROS[r.w][1]}</button>`}<button class="who2" data-act="askc" data-q="${esc('Explain this step simply and tell me what to prepare: '+r.t)}">Ask the concierge</button>${r.w==='gyo'||r.w==='shiho'||r.w==='zei'?'<button class="who2" data-page="guide">How to visit a professional</button>':''}</div></div></details>`).join('')}
-  </section>`).join('')}
-  <p class="note">General information, not legal advice. Rules change; confirm your case with a licensed professional.</p>`;
+  const n=launch.indexOf(0), phases=[...new Set(ROAD.map(r=>r.p))], done=launch.filter(Boolean).length, b=bizBy(CO.biz);
+  if(rmSel==null||rmSel>=ROAD.length) rmSel=n>=0?n:ROAD.length-1;
+  const off=[0,70,105,70,0,-70,-105,-70]; let k=0;
+  const detail=i=>{const r=ROAD[i]; return `<div class="rdet" id="rdet"><div class="rdh"><span class="tag ${launch[i]?'t-ok':i===n?'t-shu':'t-ai'}">${launch[i]?'Done':i===n?'Next step':'Step '+(i+1)}</span><span class="note" style="margin:0">${esc(r.p)}</span></div>
+   <h3>${esc(r.t)}</h3><p>${esc(r.d)}</p>
+   <div class="rwho"><span class="pk" aria-hidden="true">${PROS[r.w][1][0]}</span><div><b>${PROS[r.w][0]}</b><span>${PROS[r.w][2]}</span></div></div>
+   <b style="font-size:14px">What to bring</b><ul>${r.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div class="badges"><button class="btn sm ${launch[i]?'sec':''}" data-act="tick" data-i="${i}">${launch[i]?'Mark as not done':'✓ Mark as done'}</button>${['you','wa'].includes(r.w)?'':`<button class="btn sec sm" data-act="findpro" data-pt="${r.w}">Find a ${PROS[r.w][0].toLowerCase()}</button>`}<button class="btn txt sm" data-act="askc" data-q="${esc('Explain this step simply and tell me what to prepare: '+r.t)}">Ask the concierge</button></div></div>`;};
+  return `<div class="head"><div><h1>${t('roadmap')}</h1><p>From idea to a registered company with a visa, a team and your first invoice.</p></div><button class="bizchip" data-page="settings" title="Change business type"><span aria-hidden="true">${b[1]}</span>${esc(b[2])}</button></div>
+  <div class="pstats"><div><b>${done}</b><span>steps done</span></div><div><b>${ROAD.length-done}</b><span>to go</span></div><div><b>${Math.round(done/ROAD.length*100)}%</b><span>to open for business</span></div></div>
+  <div class="trail road">${phases.map((ph,pi)=>{const ids=ROAD.map((r,i)=>r.p===ph?i:-1).filter(i=>i>=0), dn=ids.filter(i=>launch[i]).length, [num,...rest]=ph.split(' · ');
+   return `<div class="unit ${dn===ids.length?'ok':''}"><span>Stage ${num}</span><b>${esc(rest.join(' · '))}</b><em>${dn}/${ids.length}</em></div>
+   ${ids.map(i=>{const r=ROAD[i], st=launch[i]?'done':i===n?'cur':'next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="--x:${x}px">${st==='cur'?'<span class="bubble">Next</span>':''}<button class="node rnode ${st} ${i===rmSel?'sel':''}" data-rsel="${i}" aria-expanded="${i===rmSel}" aria-label="${esc(r.t)} (${st==='done'?'done':st==='cur'?'next step':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':PROS[r.w][1][0]}</span></button><span class="ntitle">${esc(r.t)}</span></div>${i===rmSel?detail(i):''}`;}).join('')}`;}).join('')}
+   <div class="node-wrap"><span class="hanko big" aria-hidden="true">Open for<br>business</span><span class="ntitle">${n<0?'Every step done. おめでとう!':'Finish every stage to open for business'}</span></div>
+  </div>
+  <p class="note">Node letters show who does each step: 行 gyoseishoshi, 司 judicial scrivener, 税 tax accountant, 社 labour consultant, 弁 lawyer, 公 public centre, 自 you. General information, not legal advice. Rules change; confirm your case with a licensed professional.</p>`;
  },
  experts(){
   const list=EXPERTS.filter(e=>(expT==='all'||e.t===expT)&&(expLang==='all'||e.langs.includes(expLang))&&(!expFF||e.ff)&&(!expQ||(e.n+' '+e.area+' '+e.svc.join(' ')).toLowerCase().includes(expQ.toLowerCase())));
@@ -1162,12 +1243,14 @@ const views = {
 
  events(){
   return `<div class="head"><div><h1>${t('events')}</h1><p>Seminars, tech events and meetups in Japan, picked for your departments. Take your team for a business immersion.</p></div><button class="btn sec" data-page="trips">${t('trips')}</button></div>
-  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:20px;font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p><div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan team immersion</button><button class="btn sec sm" data-act="askc" data-q="${esc('How should my team prepare to network at '+e.n+' in Japan? Give a short checklist.')}">How to prepare</button></div>${e.real?'':'<p class="note">Sample event for the prototype.</p>'}</div>`;}).join('')}</div>
+  ${geoMap([...new Map(NETEVENTS.map((e,i)=>[EVLOC(e.where),{id:EVLOC(e.where),n:e.where+' · '+NETEVENTS.filter(x=>EVLOC(x.where)===EVLOC(e.where)).map(x=>x.n).join(', '),t:'ev'}])).values()].filter(x=>x.id),id=>{const i=NETEVENTS.findIndex(e=>EVLOC(e.where)===id); const el=document.getElementById('ec-'+i); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1400);} })}
+  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc" id="ec-${i}"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:20px;font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p><div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan team immersion</button><button class="btn sec sm" data-act="askc" data-q="${esc('How should my team prepare to network at '+e.n+' in Japan? Give a short checklist.')}">How to prepare</button></div>${e.real?'':'<p class="note">Sample event for the prototype.</p>'}</div>`;}).join('')}</div>
   <p class="note">Recurring events; dates, venues and languages change every year. Check each official website before you plan.</p>`;
  },
  places(){
   return `<div class="head"><div><h1>${t('places')}</h1><p>Innovation hubs and spaces where founders meet, work and find events.</p></div></div>
-  <div class="grid g2">${PLACES.map((p,pi)=>`<div class="card"><span class="cimg">${img(PH(PLACEIMG[pi%PLACEIMG.length]))}</span><span class="tag t-ai">${esc(p.type)}</span><h3 style="margin:10px 0 2px;font-size:20px;font-weight:900">${esc(p.n)}</h3><p class="note" style="margin:0">${esc(p.area)}</p><p style="margin:8px 0 0">${esc(p.why)}</p></div>`).join('')}</div>
+  ${geoMap(PLACES.map((p,i)=>({id:'pl'+i,n:p.n,t:'pl'})),id=>{const el=document.getElementById('pc-'+id); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1400);} })}
+  <div class="grid g2">${PLACES.map((p,pi)=>`<div class="card" id="pc-pl${pi}"><span class="cimg">${img(PH(PLACEIMG[pi%PLACEIMG.length]))}</span><span class="tag t-ai">${esc(p.type)}</span><h3 style="margin:10px 0 2px;font-size:20px;font-weight:900">${esc(p.n)}</h3><p class="note" style="margin:0">${esc(p.area)}</p><p style="margin:8px 0 0">${esc(p.why)}</p></div>`).join('')}</div>
   <div class="card" style="margin-top:16px"><h3>Etiquette for networking in Japan</h3><ul style="margin:0;padding-left:20px;color:var(--soft)"><li>Bring plenty of meishi with Japanese on one side.</li><li>Introduce yourself with company first, then name.</li><li>Follow up within 48 hours; first meetings rarely end in a deal.</li></ul></div>
   <p class="note">Check opening hours, membership and event calendars on each official site.</p>`;
  },
@@ -1205,8 +1288,17 @@ const views = {
 };
 
 
+
+const GEOPTS = {pl0:{lat:35.6672,lng:139.7497},pl1:{lat:35.6585,lng:139.7024},pl2:{lat:35.6858,lng:139.7660},pl3:{lat:35.6748,lng:139.7625},
+ ev_bigsight:{lat:35.6298,lng:139.7942},ev_makuhari:{lat:35.6480,lng:140.0346},ev_kyoto:{lat:35.0128,lng:135.7836},ev_shibuya:{lat:35.6580,lng:139.7016}};
+const EVLOC = w => /Big Sight/.test(w)?'ev_bigsight':/Makuhari/.test(w)?'ev_makuhari':/Kyoto/.test(w)?'ev_kyoto':/Shibuya/.test(w)?'ev_shibuya':null;
+function geoMap(list,pick,h=320){
+ if(!(window.WA&&WA.maps)) return '';
+ window._mapList=list; window._mapPick=pick;
+ return `<div class="card geocard"><div id="gmap" style="height:${h}px"></div></div>`;
+}
 function mapSVG(list){
- if(window.WA&&WA.maps){ window._mapList=list; return '<div id="gmap" style="height:420px;border-radius:12px;background:var(--bg)"></div>'; }
+ if(window.WA&&WA.maps){ window._mapList=list; window._mapPick=null; return '<div id="gmap" style="height:420px;border-radius:12px;background:var(--bg)"></div>'; }
  const A=[['Ikebukuro',34,14],['Ueno',68,20],['Shinjuku',24,38],['Chiyoda',64,31],['Marunouchi',74,45],['Akasaka',47,49],['Roppongi',42,66],['Shibuya',22,60],['Ebisu',33,75],['Shinagawa',54,90]];
  const col=t=>t==='pub'?'#4F7A3A':'#1B2640';
  return `<svg viewBox="0 0 100 100" role="img" aria-label="Map pins for ${list.length} experts">
@@ -1361,10 +1453,10 @@ async function finishSignup(){
   stage='perm'; render(); window.scrollTo(0,0); toast(`Workspace created for ${CO.name}. Invites saved.`);
  }catch(e){ toast(e.message||String(e)); }
 }
-let nearWatch=null;
+let nearWatch=null, rmSel=null;
 function afterRenderHook(){
  const g=document.getElementById('gmap');
- if(g&&window.WA&&WA.maps) WA.mountMap(g, window._mapList||[], expId, id=>{ expId=id; bookSlot=null; go('expert'); }).catch(e=>{ g.outerHTML='<p class="note">'+esc(e.message)+'</p>'; });
+ if(g&&window.WA&&WA.maps){ if(WA.LATLNG) Object.assign(WA.LATLNG,GEOPTS); } if(g&&window.WA&&WA.maps) WA.mountMap(g, window._mapList||[], expId, window._mapPick||(id=>{ expId=id; bookSlot=null; go('expert'); })).catch(e=>{ g.outerHTML='<p class="note">'+esc(e.message)+'</p>'; });
 }
 
 function render(){
@@ -1419,6 +1511,8 @@ document.addEventListener('click', e=>{
  const pin=e.target.closest('.pin'); if(pin){ expId=pin.dataset.exp; bookSlot=null; go('expert'); return; }
  const b=e.target.closest('button'); if(!b) return;
  const d=b.dataset;
+ if(d.rsel!==undefined){ rmSel=+d.rsel; render(); const el=document.getElementById('rdet'); if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
+ if(d.subiz){ su.biz=d.subiz; su.industry=bizBy(d.subiz)[2]; paintSignup(); return; }
  if(d.sudept){ const k=d.sudept; su.depts=su.depts.includes(k)?su.depts.filter(x=>x!==k):[...su.depts,k]; paintSignup(); return; }
  if(d.sugoal){ const k=d.sugoal; su.goals=su.goals.includes(k)?su.goals.filter(x=>x!==k):[...su.goals,k]; paintSignup(); return; }
  if(d.trip!==undefined){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'); return; }
@@ -1457,7 +1551,7 @@ document.addEventListener('click', e=>{
   case 'sendmail': closeModal(); toast(`Email to ${TEAM[d.i].e} sent through WaWay (demo)`); break;
   case 'invite': if(LIVE()){ openModal(`<h2 style="font-size:22px;font-weight:900">Invite team member</h2><label for="in_n">Name</label><input class="inp" id="in_n"><label for="in_e">Work email</label><input class="inp" id="in_e" type="email"><label for="in_d">${t('dept')}</label><select class="sel" id="in_d">${DEPTS.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select><p class="note">They sign in with this email (Google or password) and join your workspace automatically.</p><div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="inviteSave">Save invite</button></div>`); break; } toast('Invite link created; new members answer the onboarding questions first (demo)'); break;
   case 'intro': if(!INTROS.includes(+d.i)) INTROS.push(+d.i); toast(`Introduction to ${TALENT[d.i].i} requested via our recruiting partner (demo)`); b.textContent='Requested ✓'; b.disabled=true; break;
-  case 'tick': launch[d.i]=launch[d.i]?0:1; render(); break;
+  case 'tick': { const i=+d.i; launch[i]=launch[i]?0:1; if(launch[i]){ const nx=launch.indexOf(0); if(nx>=0) rmSel=nx; } render(); const el=document.getElementById('rdet'); if(el&&page==='roadmap') el.scrollIntoView({behavior:'smooth',block:'center'}); break; }
   case 'partner': toast('A licensed partner will contact you within 2 business days (demo)'); break;
   case 'assignOpen': assignModal(); break;
   case 'close': closeModal(); break;
@@ -1474,7 +1568,7 @@ document.addEventListener('click', e=>{
    if(window.WA&&WA.on){ if(perms.loc&&nearWatch===null&&VISITS[0].ll) nearWatch=WA.watchNear(VISITS[0].ll,300,()=>{ if(!window._near&&!$('#modal').classList.contains('on')){ window._near=1; arriveModal(0,true); } }); break; }
    if(role==='manager'&&perms.loc&&!window._near){ window._near=1; setTimeout(()=>{ if(stage==='app'&&!$('#modal').classList.contains('on')) arriveModal(0,true); },1500); }
    break;
-  case 'sunext': if(suStep<4){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
+  case 'sunext': if(suStep<5){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
   case 'suback': if(suStep>0){ suStep--; paintSignup(); } else { stage='login'; render(); } break;
   case 'invadd': invites.push({n:'',e:'',d:su.depts[0]||'sales',r:'Member'}); paintSignup(); break;
   case 'tripnew': tripModal(+d.i); break;
@@ -1505,6 +1599,7 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('input', e=>{
  const x=e.target;
+ if(x.dataset.bizsel!==undefined){ applyBiz(x.value); toast('Roadmap updated for '+bizBy(x.value)[2]); render(); return; }
  if(x.dataset.su){ su[x.dataset.su]=x.value; const nb=[...document.querySelectorAll('[data-act=sunext]')].pop(); if(nb) nb.disabled = suStep===0 ? !(su.me.trim()&&/\S+@\S+\.\S+/.test(su.email)) : suStep===1 ? !su.name.trim() : nb.disabled; return; }
  if(x.dataset.inv!==undefined){ invites[+x.dataset.inv][x.dataset.f]=x.value; return; }
  if(x.id==='qtext'){ ans.from=x.value; const nb=document.querySelector('[data-ob="next"]'); if(nb) nb.disabled=!x.value.trim(); }
