@@ -346,6 +346,45 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .hanko.big{width:96px;height:96px;font-size:14px;margin-top:10px}
 .lockchip{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:12px;background:var(--aiPale);color:var(--ai);font-weight:700;font-size:14px}
+.thumb{overflow:hidden;background-size:200% 100%!important}
+.thumb img,.player img.pimg,.hubimg img,.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:0}
+.thumb img.ld,.player img.pimg.ld,.hubimg img.ld,.cimg img.ld{opacity:1}
+.thumb::after,.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,18,40,.55));pointer-events:none}
+.thumb>span{z-index:2}
+.thumb .kanji{position:absolute;left:10px;bottom:8px;font-size:15px!important;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#1B2640;opacity:1!important}
+.thumb .tl{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.thumb .tl .done,.thumb .tl .dp{position:static!important}
+.vc{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.vc:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgba(27,38,64,.35)}
+.vc:hover .thumb img{transform:scale(1.07)}
+.player{background-size:cover}
+.player::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(10,18,40,.15),rgba(10,18,40,.6));z-index:1}
+.player .play,.player .pbar{z-index:2}.player .kanji{z-index:2;opacity:.35!important}
+.play{transition:transform .2s}.play:hover{transform:scale(1.08)}
+.hubimg{position:relative;display:block;margin:-22px -22px 4px;height:130px;overflow:hidden;border-radius:20px 20px 0 0;background:var(--aiPale)}
+.hubcard{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s;overflow:hidden}
+.hubcard:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(27,38,64,.4)}
+.hubcard:hover .hubimg img{transform:scale(1.06)}
+.hubcard .hic{margin-top:-40px;position:relative;z-index:2;border:3px solid var(--paper);background:var(--paper)!important}
+.cimg{position:relative;display:block;margin:-18px -18px 12px;height:150px;overflow:hidden;border-radius:18px 18px 0 0;background:var(--aiPale)}
+.card:has(.cimg):hover .cimg img{transform:scale(1.05)}
+.anim{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#view{animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.btn{transition:transform .12s,filter .2s}.btn:active{transform:scale(.97)}.btn:hover{filter:brightness(1.08)}
+.chip,.hubseg button,.dock .tabbar .nav{transition:background .25s,color .25s,transform .15s}
+.chip:active,.dock .tabbar .nav:active{transform:scale(.95)}
+.dock .tabbar .nav[aria-current=page] i{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.node.cur{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{outline-width:6px}50%{outline-width:12px}}
+.node-wrap.anim{animation:popin .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popin{from{opacity:0;transform:scale(.6)}}
+.meter i{transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.gear{transition:transform .5s}.gear:hover{transform:rotate(60deg)}
+.photocredit{font-size:12px;color:var(--soft);text-align:center;margin-top:18px}
+.photocredit a{color:inherit}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9;overflow-y:auto}
 .modal.on{display:grid}
 .mbox{background:var(--paper);border-radius:20px;padding:22px;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto}
@@ -642,7 +681,17 @@ const toast = m => { const e=$('#toast'); e.textContent=m; e.classList.add('on')
 const pct = ids => Math.round(ids.filter(i=>watched.has(i)).length/ids.length*100);
 const ring = p => `<span class="ring" style="background:conic-gradient(var(--ai) ${p*3.6}deg,var(--line) 0)"><span style="background:var(--paper);width:44px;height:44px;border-radius:50%;display:grid;place-items:center">${p}%</span></span>`;
 const vby = id => V.find(v=>v[0]===id);
-const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span>${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</div><div class="bd"><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
+
+/* ---------- Photos (Unsplash, free licence) ---------- */
+const PH = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=720&q=70`;
+const CATIMG = {greet:'1588571907856-a68e5cc3f5b5',meishi:'1777652918682-dec5c79d1301',meet:'1431540015161-0bf868a2d407',keigo:'1587560699334-bea93391dcef',nomi:'1617870314635-fc819547ec11',gift:'1718107381839-10281b1da373',nemawashi:'1777464320955-1f884994b3ea',kuuki:'1547448526-5e9d57fa28f7',deal:'1758519288905-38b7b00c1023',team:'1758873269276-9518d0cb4a0b',jp:'1790597038266-331053593165'};
+const LESSONIMG = {v8:'1499914485622-a88fac536970',v14:'1758518731462-d091b0b4ed0d',v16:'1758691737124-05c5bffe46f0',d1:'1503899036084-c55cdd92da26',d2:'1672380135241-c024f7fbfa13',d3:'1527192491265-7e15c55b1ed2',d4:'1486312338219-ce68d2c6f44d',d5:'1508780709619-79562169bc64',d6:'1758873268695-1b55590e507a',d7:'1713946598501-d6b32e7c2464'};
+const HUBIMG = {etiquette:'1777652918682-dec5c79d1301',launch:'1513407030348-c983a97b98d8',talent:'1758518731706-be5d5230e5a5',network:'1540575467063-178a50c2df87'};
+const EVIMG = ['1587825140708-dfaf72ae4b04','1760367120301-a6838ae553d7','1527192491265-7e15c55b1ed2','1542051841857-5f90071e7989','1540575467063-178a50c2df87','1777464320955-1f884994b3ea'];
+const PLACEIMG = ['1556761175-4b46a572b786','1772723822651-d2161754d61b','1655865904043-bd74d979ea63','1503899036084-c55cdd92da26'];
+const lessonImg = v => PH(LESSONIMG[v[0]]||CATIMG[v[1]]);
+const img = (src,cls='') => `<img ${cls?`class="${cls}" `:''}src="${src}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ld')" onerror="this.remove()">`;
+const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
 function paintLogin(){
@@ -966,13 +1015,14 @@ const views = {
   ${filtering?'':`<h3 style="font-size:18px;margin:4px 0 12px">Learning paths</h3>
   <div class="grid g3" style="margin-bottom:24px">${PATHS.filter(p=>!mine||p[1].every(id=>base.some(v=>v[0]===id))).map(p=>`<div class="card path">${ring(pct(p[1]))}<div class="grow"><b>${p[0]}</b><span>${p[1].length} lessons · ${p[1].reduce((a,id)=>a+vby(id)[3],0)} min</span></div></div>`).join('')}</div>`}
   <h3 style="font-size:18px;margin:4px 0 12px">${filtering?'Results':catF==='all'?'All lessons':esc(cat(catF)[1])} <span style="color:var(--soft);font-weight:400">· ${list.length}</span></h3>
-  ${list.length?`<div class="vgrid">${list.map(card).join('')}</div>`:'<p class="empty">No lessons match. Try another word, level or department.</p>'}`;
+  ${list.length?`<div class="vgrid">${list.map(card).join('')}</div>`:'<p class="empty">No lessons match. Try another word, level or department.</p>'}
+  <p class="photocredit">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>`;
  },
  video(){
   const v=vby(vid), c=cat(v[1]);
   return `<button class="btn sec sm" data-page="library">← ${t('library')}</button>
   <div class="vlayout"><div>
-   <div class="player" style="background:${c[3]}"><span class="kanji" aria-hidden="true">${c[2]}</span><button class="play" data-act="play" aria-label="Play lesson">▶</button><div class="pbar"><i id="pb"></i></div></div>
+   <div class="player" style="background:${c[3]}">${img(lessonImg(v).replace('w=720','w=1400'),'pimg')}<span class="kanji" aria-hidden="true">${c[2]}</span><button class="play" data-act="play" aria-label="Play lesson">▶</button><div class="pbar"><i id="pb"></i></div></div>
    <h1 style="font-size:clamp(24px,3vw,32px);font-weight:900;margin-top:18px">${esc(v[2])}</h1>
    <p style="color:var(--soft);margin:6px 0 0">${esc(c[1])}${v[6]?' · '+dname(v[6]):''} · ${v[4]} · ${v[3]} min · ${t('subs')}</p>
    ${(()=>{const L2=LESSONS[vid]; return `<div class="card" style="margin-top:16px"><h3>Key points</h3><ol style="margin:0;padding-left:20px;display:grid;gap:8px">${L2.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
@@ -1000,7 +1050,7 @@ const views = {
    ['network','events',`${NETEVENTS.length}`,'Events picked for your departments',TRIPS.length?`${TRIPS.length} team trip${TRIPS.length>1?'s':''} planned`:'No team trips yet','t-ai']
   ].filter(c=>CO.goals.includes(c[0]));
   return `<div class="head"><div><h1>Good morning, ${esc(CO.first)}</h1><p>${esc(CO.name)} · ${esc(CO.stage)} · choose what you want to work on.</p></div></div>
-  <div class="grid ${C.length>3||C.length===2?'g2':'g3'}">${C.map(c=>`<button class="hubcard" data-hub="${c[0]}"><span class="hic" aria-hidden="true">${HUBS[c[0]].ic}</span><h2>${t(c[0])}</h2><p>${HUBS[c[0]].d}</p><div class="stat"><b>${c[2]}</b><span>${c[3]}</span></div><span class="tag ${c[5]}">${esc(c[4])}</span><span class="go">${t('open')} →</span></button>`).join('')}</div>`;
+  <div class="grid ${C.length>3||C.length===2?'g2':'g3'}">${C.map(c=>`<button class="hubcard" data-hub="${c[0]}"><span class="hubimg">${img(PH(HUBIMG[c[0]]))}</span><span class="hic" aria-hidden="true">${HUBS[c[0]].ic}</span><h2>${t(c[0])}</h2><p>${HUBS[c[0]].d}</p><div class="stat"><b>${c[2]}</b><span>${c[3]}</span></div><span class="tag ${c[5]}">${esc(c[4])}</span><span class="go">${t('open')} →</span></button>`).join('')}</div>`;
  },
  launchhome(){
   const n=launch.indexOf(0), v=VISITS[0], vr=v.docs.filter(id=>FILES[id]).length, up=DOCS.filter(d=>FILES[d.id]).length, done=launch.filter(Boolean).length;
@@ -1112,12 +1162,12 @@ const views = {
 
  events(){
   return `<div class="head"><div><h1>${t('events')}</h1><p>Seminars, tech events and meetups in Japan, picked for your departments. Take your team for a business immersion.</p></div><button class="btn sec" data-page="trips">${t('trips')}</button></div>
-  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:20px;font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p><div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan team immersion</button><button class="btn sec sm" data-act="askc" data-q="${esc('How should my team prepare to network at '+e.n+' in Japan? Give a short checklist.')}">How to prepare</button></div>${e.real?'':'<p class="note">Sample event for the prototype.</p>'}</div>`;}).join('')}</div>
+  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:20px;font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p><div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan team immersion</button><button class="btn sec sm" data-act="askc" data-q="${esc('How should my team prepare to network at '+e.n+' in Japan? Give a short checklist.')}">How to prepare</button></div>${e.real?'':'<p class="note">Sample event for the prototype.</p>'}</div>`;}).join('')}</div>
   <p class="note">Recurring events; dates, venues and languages change every year. Check each official website before you plan.</p>`;
  },
  places(){
   return `<div class="head"><div><h1>${t('places')}</h1><p>Innovation hubs and spaces where founders meet, work and find events.</p></div></div>
-  <div class="grid g2">${PLACES.map(p=>`<div class="card"><span class="tag t-ai">${esc(p.type)}</span><h3 style="margin:10px 0 2px;font-size:20px;font-weight:900">${esc(p.n)}</h3><p class="note" style="margin:0">${esc(p.area)}</p><p style="margin:8px 0 0">${esc(p.why)}</p></div>`).join('')}</div>
+  <div class="grid g2">${PLACES.map((p,pi)=>`<div class="card"><span class="cimg">${img(PH(PLACEIMG[pi%PLACEIMG.length]))}</span><span class="tag t-ai">${esc(p.type)}</span><h3 style="margin:10px 0 2px;font-size:20px;font-weight:900">${esc(p.n)}</h3><p class="note" style="margin:0">${esc(p.area)}</p><p style="margin:8px 0 0">${esc(p.why)}</p></div>`).join('')}</div>
   <div class="card" style="margin-top:16px"><h3>Etiquette for networking in Japan</h3><ul style="margin:0;padding-left:20px;color:var(--soft)"><li>Bring plenty of meishi with Japanese on one side.</li><li>Introduce yourself with company first, then name.</li><li>Follow up within 48 hours; first meetings rarely end in a deal.</li></ul></div>
   <p class="note">Check opening hours, membership and event calendars on each official site.</p>`;
  },
@@ -1325,7 +1375,14 @@ function render(){
  if(stage==='onboard') paintOb();
  if(stage==='perm') paintPerm();
  if(stage==='signup') paintSignup();
- if(stage==='app'){ nav(); $('#view').innerHTML = views[page](); afterRenderHook(); }
+ if(stage==='app'){ nav(); const vw=$('#view'); vw.innerHTML = views[page](); vw.style.animation='none'; void vw.offsetWidth; vw.style.animation=''; afterRenderHook(); animateView(); }
+}
+function animateView(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ if(animateView.last===page) return; animateView.last=page;
+ document.querySelectorAll('#view .card, #view .vc, #view .hubcard, #view .ecard, #view .node-wrap, #view .unit, #view details.st, #view .pstats > div').forEach((el,i)=>{ el.classList.add('anim'); el.style.animationDelay=Math.min(i*45,700)+'ms'; });
+ document.querySelectorAll('#view .stat b, #view .pstats b, #view .hubcard .stat b').forEach(el=>{ const m=el.textContent.match(/^(\D*)(\d+)(.*)$/); if(!m) return; const end=+m[2]; if(end<2) return; const t0=performance.now(), dur=700; const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=m[1]+Math.round(end*e)+m[3]; if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+ document.querySelectorAll('#view .meter i').forEach(el=>{ const w=el.style.width; el.style.width='0'; requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.width=w)); });
 }
 const go = p => { page=p; render(); window.scrollTo(0,0); };
 
