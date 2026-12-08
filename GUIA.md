@@ -110,20 +110,22 @@ Ya no necesitas Google Maps: el mapa usa **Geoapify** (Paso 5). Si algún día p
 
 ---
 
-## Paso 4 · Claude (el concierge con IA) · 20 min
+## Paso 4 · Claude (el concierge con IA) · 10 min
 
-1. Entra a **console.anthropic.com** → crea una cuenta → **Billing**: agrega saldo (por ejemplo 5 USD para probar).
-2. **API Keys → Create key** → cópiala. **Nunca la pongas en `config.js` ni en el HTML.**
-3. En la Terminal, dentro de `waway-app`:
-   ```
-   npx supabase login
-   npx supabase link --project-ref TU-PROJECT-REF
-   npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-TU-CLAVE
-   npx supabase functions deploy concierge
-   ```
-   El *project-ref* son las letras de tu URL: en `https://abcd.supabase.co` es `abcd`.
+El concierge usa una **función de Netlify** (`netlify/functions/concierge.mjs`) que guarda tu clave en el servidor. No necesitas Supabase para esto.
 
-✅ **Prueba:** entra a *Launch → Concierge* y escribe "Find an English-speaking gyoseishoshi". Debe responder buscando en el directorio.
+1. **console.anthropic.com → API Keys → Create key** → cópiala.
+2. **Pon un límite de gasto:** *Settings → Limits* (por ejemplo 10 USD al mes), por si alguien abusa del concierge.
+3. Netlify → tu sitio → **Keys and secrets / Environment variables → Add a key**:
+   - Nombre: `ANTHROPIC_API_KEY`
+   - Valor: tu clave
+   - **Marca "Contains secret values"** (esta sí es secreta; nunca aparece en la página).
+4. Haz un nuevo deploy (o sube cualquier cambio a GitHub).
+5. Opcional: la variable `ANTHROPIC_MODEL` cambia el modelo (por defecto `claude-sonnet-5-5`).
+
+✅ **Prueba:** *Launch → Concierge* → "Find an English-speaking gyoseishoshi".
+
+*Alternativa con Supabase:* también puedes usar `supabase/functions/concierge` con `npx supabase secrets set ANTHROPIC_API_KEY=...` y `npx supabase functions deploy concierge`.
 
 ---
 

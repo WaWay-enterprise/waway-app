@@ -991,11 +991,11 @@ function scripted(q){
 async function ask(q){
  if(chatBusy||!q.trim()) return;
  chat.push({r:'u',c:q}); chatBusy=true; const th={r:'a',c:'Thinking…',think:1}; chat.push(th); paintChat();
- if(LIVE()){
+ if(LIVE()||(window.WA&&WA.ai)){
   const hist2=chat.filter(m=>!m.card&&!m.think&&m.c&&m!==th).map(m=>({role:m.r==='u'?'user':'assistant',content:m.c}));
   while(hist2.length&&hist2[0].role!=='user') hist2.shift();
   try{ const txt=await WA.concierge({system:SYS.replace('Valeria G, founder of Andes Trading (in setup)',CO.me+', '+CO.role+' of '+CO.short), history:hist2, tools:TOOLS, onText:x=>{ th.c=x; th.think=0; paintChat(); }}); th.c=txt||th.c; th.think=0; }
-  catch(e){ chat.splice(chat.indexOf(th),1); chat.push({r:'a',c:'The concierge is not available right now ('+(e.message||e)+'). Check the Edge Function and API key.'}); }
+  catch(e){ chat.splice(chat.indexOf(th),1); chat.push({r:'a',c:'The concierge is not available right now ('+(e.message||e)+'). Check the ANTHROPIC_API_KEY in Netlify.'}); }
   chatBusy=false; paintChat(); return;
  }
  const s = await Promise.race([sampleP, new Promise(r=>setTimeout(()=>r(null),3000))]);

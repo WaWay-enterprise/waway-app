@@ -7,7 +7,7 @@
   const sb = on ? window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey) : null;
   const TZ = 'Asia/Tokyo';
   const TOK = 'waway_google_token';
-  const WA = { on, maps: !!(C.geoapifyKey || C.googleMapsKey), geo: !!C.geoapifyKey, sb, user: null, companyId: null };
+  const WA = { on, maps: !!(C.geoapifyKey || C.googleMapsKey), geo: !!C.geoapifyKey, ai: !!C.aiProxy, sb, user: null, companyId: null };
   window.WA = WA;
 
   const store = {
@@ -236,8 +236,14 @@
     const msgs = history.map(m => ({ role: m.role, content: m.content }));
     const defs = tools.map(t => ({ name: t.name, description: t.description, input_schema: t.inputSchema || { type: 'object', properties: {} } }));
     for (let i = 0; i < 6; i++) {
-      const { data, error } = await sb.functions.invoke('concierge', { body: { system, messages: msgs, tools: defs } });
-      if (error) throw error;
+      let data;
+      if (C.aiProxy) {
+        const r = await fetch('/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ system, messages: msgs, tools: defs }) });
+        data = await r.json().catch(() => ({ error: 'The concierge is not reachable (' + r.status + ')' }));
+      } else {
+        const res = await sb.functions.invoke('concierge', { body: { system, messages: msgs, tools: defs } });
+        if (res.error) throw res.error; data = res.data;
+      }
       if (data && data.error) throw new Error(data.error.message || data.error);
       const content = data.content || [];
       msgs.push({ role: 'assistant', content });

@@ -12,7 +12,9 @@ const cfg = {
   supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
   geoapifyKey: process.env.GEOAPIFY_KEY || '',
   googleMapsKey: process.env.GOOGLE_MAPS_KEY || '',
-  useGoogleCalendar: process.env.USE_GOOGLE_CALENDAR !== 'false'
+  useGoogleCalendar: process.env.USE_GOOGLE_CALENDAR !== 'false',
+  // true when the Anthropic key exists in Netlify. The key itself is never written here.
+  aiProxy: !!process.env.ANTHROPIC_API_KEY
 };
 fs.writeFileSync(out, 'window.WAWAY_CONFIG = ' + JSON.stringify(cfg, null, 2) + ';\n');
 const missing = ['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'GEOAPIFY_KEY'].filter(k => !process.env[k]);
