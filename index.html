@@ -300,6 +300,52 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .seg2 button[aria-pressed=true]{background:var(--paper);color:var(--ai);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .seg2 button[aria-pressed=true]:first-child{background:var(--ai);color:var(--aiInk)}
 .thumb .rq{position:absolute;right:8px;top:8px;background:var(--shu);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.app.on{display:block}
+.side{display:none!important}
+.mtop{display:flex!important;align-items:center;justify-content:space-between;gap:10px;padding:10px max(4vw,16px)!important;position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.logobtn{display:flex;align-items:center;gap:10px;border:0;background:none;font-weight:900;font-size:20px;min-height:44px;padding:0 8px;border-radius:12px;color:var(--ink)}
+.logobtn:hover{background:var(--aiPale)}
+.logobtn .minilogo{width:44px;height:26px}
+.gear{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:20px;display:grid;place-items:center;color:var(--ink)}
+.gear[aria-current=page]{background:var(--ai);color:var(--aiInk);border-color:var(--ai)}
+#mlang{display:none}
+.main{margin:0 auto;padding-bottom:190px!important}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+.dock .in{max-width:860px;margin:0 auto;display:grid;gap:6px}
+.dock #mhub:empty,.dock .tabbar:empty{display:none!important}
+.dock .hubseg{margin:0!important;grid-auto-flow:column!important;grid-template-columns:none!important}
+.dock .tabbar{display:flex!important;position:static!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;overflow-x:auto;justify-content:center;gap:2px}
+.dock .tabbar .nav{flex:1 0 auto;flex-direction:column;gap:2px;font-size:12px;padding:4px 6px;justify-content:center;min-height:52px;text-align:center;width:auto;max-width:130px}
+.dock .tabbar .nav i{font-size:18px}
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.setwide{grid-column:1/-1}
+@media(max-width:760px){.setgrid{grid-template-columns:minmax(0,1fr)}}
+.seats{display:flex;align-items:center;gap:10px;margin:12px 0 4px}.seats span{color:var(--soft);font-size:14px;margin-right:auto}.seats b{min-width:28px;text-align:center;font-size:18px}
+.emp{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.emp:first-child{border-top:0}
+.emp .grow span{display:block;font-size:13px;color:var(--soft)}
+.emp .hist{font-size:12px;color:var(--soft)}
+.emp select{min-height:40px;font-size:14px}
+.addemp{display:grid;grid-template-columns:1.2fr 1.4fr 1fr auto;gap:8px;align-items:center}
+.addemp .inp{margin-top:0}
+@media(max-width:760px){.addemp{grid-template-columns:minmax(0,1fr)}}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto 10px}
+.pstats div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.pstats b{display:block;font-size:26px;font-weight:900}.pstats span{font-size:13px;color:var(--soft)}
+.trail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 30px}
+.unit{width:min(560px,100%);background:var(--ai);color:var(--aiInk);border-radius:18px;padding:14px 18px;margin:18px 0 10px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center}
+.unit span{grid-row:1;font-size:12px;opacity:.8}.unit b{grid-column:1/3;font-size:18px}.unit em{grid-column:3;grid-row:1/3;font-style:normal;font-weight:900}
+.node-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;padding:6px 0}
+.node{width:72px;height:72px;border-radius:50%;border:0;display:grid;place-items:center;font-size:26px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s}
+.node:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.node.done{background:var(--ok);color:#fff}
+.node.cur{background:var(--shu);color:#fff;outline:6px solid var(--shuPale)}
+.node.next{background:var(--line);color:var(--soft)}
+.ntitle{font-size:13px;max-width:180px;text-align:center;color:var(--soft)}
+.bubble{background:var(--paper);border:2px solid var(--shu);color:var(--shu);font-weight:900;font-size:13px;border-radius:10px;padding:2px 10px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.hanko.big{width:96px;height:96px;font-size:14px;margin-top:10px}
+.lockchip{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:12px;background:var(--aiPale);color:var(--ai);font-weight:700;font-size:14px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9;overflow-y:auto}
 .modal.on{display:grid}
 .mbox{background:var(--paper);border-radius:20px;padding:22px;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto}
@@ -318,10 +364,10 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 <div class="app" id="app">
   <nav class="side" id="side" aria-label="Main"></nav>
   <div>
-    <div class="mtop"><span class="minilogo" aria-hidden="true"></span><div id="mhub"></div><select id="mlang" aria-label="Language"></select></div>
+    <header class="mtop"><button class="logobtn" id="homebtn" aria-label="Main dashboard"><span class="minilogo" aria-hidden="true"></span>Waway</button><select id="mlang" aria-label="Language"></select><button class="gear" id="gearbtn" data-page="settings" aria-label="Settings">⚙</button></header>
     <main class="main" id="view"></main>
   </div>
-  <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+  <nav class="dock" aria-label="Main"><div class="in"><div id="mhub"></div><div class="tabbar" id="tabbar"></div></div></nav>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
@@ -360,7 +406,7 @@ const T = {
  calOk:['Connected. We added these to your calendar:','Conectado. Añadimos esto a tu calendario:','連携しました。カレンダーに追加した予定：','जुड़ गया। हमने ये आपके कैलेंडर में जोड़ा:'],
  calBtn:['Connect calendar','Conectar calendario','カレンダーを連携','कैलेंडर जोड़ें'],
  enter:['Go to WaWay','Entrar a WaWay','WaWayを始める','WaWay शुरू करें'],
- dash:['Dashboard','Panel','ダッシュボード','डैशबोर्ड'],home:['Home','Inicio','ホーム','होम'],team:['Team','Equipo','チーム','टीम'],library:['Library','Biblioteca','ライブラリ','लाइब्रेरी'],talent:['Talent','Talento','人材','टैलेंट'],launch:['Launch','Lanzamiento','起業','लॉन्च'],progress:['Progress','Progreso','進捗','प्रगति'],out:['Sign out','Salir','ログアウト','साइन आउट'],brand:['Brand','Marca','ブランド','ब्रांड'],roadmap:['Roadmap','Hoja de ruta','ロードマップ','रोडमैप'],experts:['Experts','Expertos','専門家','विशेषज्ञ'],concierge:['Concierge','Asistente','コンシェルジュ','कंसीयर्ज'],cases:['Cases','Trámites','案件','मामले'],etiquette:['Etiquette', 'Etiqueta', 'ビジネスマナー', 'शिष्टाचार'],overview:['Overview', 'Resumen', '概要', 'अवलोकन'],candidates:['Candidates', 'Candidatos', '候補者', 'उम्मीदवार'],intros:['Introductions', 'Presentaciones', '紹介依頼', 'परिचय'],allAreas:['All areas', 'Todas las áreas', 'ホーム', 'सभी क्षेत्र'],open:['Open', 'Abrir', '開く', 'खोलें'],permT:['Before you start', 'Antes de empezar', 'はじめる前に', 'शुरू करने से पहले'],permD:['WaWay works best with these. You can change them any time in your phone’s settings.', 'WaWay funciona mejor con estos permisos. Puedes cambiarlos cuando quieras en los ajustes del teléfono.', '以下を許可すると、WaWayをより便利に使えます。設定からいつでも変更できます。', 'इनके साथ WaWay सबसे अच्छा काम करता है। आप इन्हें कभी भी फ़ोन की सेटिंग में बदल सकते हैं।'],permLoc:['Location', 'Ubicación', '位置情報', 'लोकेशन'],permLocD:['Show the right documents when you arrive at an office, and find experts nearby.', 'Mostrar los documentos correctos al llegar a una oficina y encontrar expertos cerca.', '窓口に着いたときに必要な書類を表示し、近くの専門家を探します。', 'किसी दफ़्तर पहुँचने पर सही दस्तावेज़ दिखाना और पास के विशेषज्ञ ढूँढना।'],permMic:['Microphone', 'Micrófono', 'マイク', 'माइक्रोफ़ोन'],permMicD:['Practise keigo out loud and talk to the concierge.', 'Practicar keigo en voz alta y hablar con el asistente.', '敬語を声に出して練習し、コンシェルジュと話せます。', 'केइगो बोलकर अभ्यास करें और कंसीयर्ज से बात करें।'],permNotif:['Notifications', 'Notificaciones', '通知', 'सूचनाएँ'],permNotifD:['Reminders for lessons, deadlines and 1-on-1 meetings.', 'Recordatorios de lecciones, plazos y reuniones 1 a 1.', 'レッスン、期限、1on1の通知を受け取ります。', 'लेसन, डेडलाइन और 1-on-1 मीटिंग के रिमाइंडर।'],allow:['Allow', 'Permitir', '許可する', 'अनुमति दें'],notNow:['Not now', 'Ahora no', '今はしない', 'अभी नहीं'],allowed:['Allowed', 'Permitido', '許可済み', 'अनुमति है'],off:['Off', 'Desactivado', 'オフ', 'बंद'],change:['Change', 'Cambiar', '変更', 'बदलें'],continue:['Continue', 'Continuar', '続ける', 'आगे बढ़ें'],permPriv:['Location is only used near your appointments and is never shared with your manager.', 'La ubicación solo se usa cerca de tus citas y nunca se comparte con tu gerente.', '位置情報は予約先の近くでのみ使用され、マネージャーには共有されません。', 'लोकेशन सिर्फ़ आपकी अपॉइंटमेंट के पास इस्तेमाल होती है और मैनेजर से कभी शेयर नहीं होती।'],login:['Log in', 'Iniciar sesión', 'ログイン', 'लॉग इन'],signup:['Sign up', 'Registrarse', '新規登録', 'साइन अप'],createWs:['Create a company workspace', 'Crear espacio de empresa', '会社のワークスペースを作成', 'कंपनी वर्कस्पेस बनाएँ'],network:['Network', 'Red de contactos', 'ネットワーク', 'नेटवर्क'],events:['Events', 'Eventos', 'イベント', 'इवेंट'],places:['Places', 'Lugares', 'スポット', 'जगहें'],trips:['Immersion trips', 'Viajes de inmersión', '視察・研修', 'इमर्शन ट्रिप'],plan:['Learning plan', 'Plan de aprendizaje', '学習プラン', 'लर्निंग प्लान'],myteam:['My team', 'Mi equipo', '自分のチーム', 'मेरी टीम'],required:['Required', 'Obligatorio', '必須', 'ज़रूरी'],optional:['Optional', 'Opcional', '任意', 'वैकल्पिक'],lead:['Department lead', 'Líder de departamento', '部署リーダー', 'विभाग प्रमुख'],leadD:['See your department’s progress and your own lessons', 'Ve el progreso de tu departamento y tus lecciones', '自分の部署の進捗と自分のレッスンを確認', 'अपने विभाग की प्रगति और अपने लेसन देखें'],reqForYou:['Required for you', 'Obligatorio para ti', 'あなたの必須レッスン', 'आपके लिए ज़रूरी'],docs:['Documents','Documentos','書類','दस्तावेज़'],
+ dash:['Dashboard','Panel','ダッシュボード','डैशबोर्ड'],home:['Home','Inicio','ホーム','होम'],team:['Team','Equipo','チーム','टीम'],library:['Library','Biblioteca','ライブラリ','लाइब्रेरी'],talent:['Talent','Talento','人材','टैलेंट'],launch:['Launch','Lanzamiento','起業','लॉन्च'],progress:['Progress','Progreso','進捗','प्रगति'],out:['Sign out','Salir','ログアウト','साइन आउट'],brand:['Brand','Marca','ブランド','ब्रांड'],roadmap:['Roadmap','Hoja de ruta','ロードマップ','रोडमैप'],experts:['Experts','Expertos','専門家','विशेषज्ञ'],concierge:['Concierge','Asistente','コンシェルジュ','कंसीयर्ज'],cases:['Cases','Trámites','案件','मामले'],etiquette:['Etiquette', 'Etiqueta', 'ビジネスマナー', 'शिष्टाचार'],overview:['Overview', 'Resumen', '概要', 'अवलोकन'],candidates:['Candidates', 'Candidatos', '候補者', 'उम्मीदवार'],intros:['Introductions', 'Presentaciones', '紹介依頼', 'परिचय'],allAreas:['All areas', 'Todas las áreas', 'ホーム', 'सभी क्षेत्र'],open:['Open', 'Abrir', '開く', 'खोलें'],permT:['Before you start', 'Antes de empezar', 'はじめる前に', 'शुरू करने से पहले'],permD:['WaWay works best with these. You can change them any time in your phone’s settings.', 'WaWay funciona mejor con estos permisos. Puedes cambiarlos cuando quieras en los ajustes del teléfono.', '以下を許可すると、WaWayをより便利に使えます。設定からいつでも変更できます。', 'इनके साथ WaWay सबसे अच्छा काम करता है। आप इन्हें कभी भी फ़ोन की सेटिंग में बदल सकते हैं।'],permLoc:['Location', 'Ubicación', '位置情報', 'लोकेशन'],permLocD:['Show the right documents when you arrive at an office, and find experts nearby.', 'Mostrar los documentos correctos al llegar a una oficina y encontrar expertos cerca.', '窓口に着いたときに必要な書類を表示し、近くの専門家を探します。', 'किसी दफ़्तर पहुँचने पर सही दस्तावेज़ दिखाना और पास के विशेषज्ञ ढूँढना।'],permMic:['Microphone', 'Micrófono', 'マイク', 'माइक्रोफ़ोन'],permMicD:['Practise keigo out loud and talk to the concierge.', 'Practicar keigo en voz alta y hablar con el asistente.', '敬語を声に出して練習し、コンシェルジュと話せます。', 'केइगो बोलकर अभ्यास करें और कंसीयर्ज से बात करें।'],permNotif:['Notifications', 'Notificaciones', '通知', 'सूचनाएँ'],permNotifD:['Reminders for lessons, deadlines and 1-on-1 meetings.', 'Recordatorios de lecciones, plazos y reuniones 1 a 1.', 'レッスン、期限、1on1の通知を受け取ります。', 'लेसन, डेडलाइन और 1-on-1 मीटिंग के रिमाइंडर।'],allow:['Allow', 'Permitir', '許可する', 'अनुमति दें'],notNow:['Not now', 'Ahora no', '今はしない', 'अभी नहीं'],allowed:['Allowed', 'Permitido', '許可済み', 'अनुमति है'],off:['Off', 'Desactivado', 'オフ', 'बंद'],change:['Change', 'Cambiar', '変更', 'बदलें'],continue:['Continue', 'Continuar', '続ける', 'आगे बढ़ें'],permPriv:['Location is only used near your appointments and is never shared with your manager.', 'La ubicación solo se usa cerca de tus citas y nunca se comparte con tu gerente.', '位置情報は予約先の近くでのみ使用され、マネージャーには共有されません。', 'लोकेशन सिर्फ़ आपकी अपॉइंटमेंट के पास इस्तेमाल होती है और मैनेजर से कभी शेयर नहीं होती।'],login:['Log in', 'Iniciar sesión', 'ログイン', 'लॉग इन'],signup:['Sign up', 'Registrarse', '新規登録', 'साइन अप'],createWs:['Create a company workspace', 'Crear espacio de empresa', '会社のワークスペースを作成', 'कंपनी वर्कस्पेस बनाएँ'],network:['Network', 'Red de contactos', 'ネットワーク', 'नेटवर्क'],events:['Events', 'Eventos', 'イベント', 'इवेंट'],places:['Places', 'Lugares', 'スポット', 'जगहें'],trips:['Immersion trips', 'Viajes de inmersión', '視察・研修', 'इमर्शन ट्रिप'],plan:['Learning plan', 'Plan de aprendizaje', '学習プラン', 'लर्निंग प्लान'],myteam:['My team', 'Mi equipo', '自分のチーム', 'मेरी टीम'],required:['Required', 'Obligatorio', '必須', 'ज़रूरी'],optional:['Optional', 'Opcional', '任意', 'वैकल्पिक'],lead:['Department lead', 'Líder de departamento', '部署リーダー', 'विभाग प्रमुख'],leadD:['See your department’s progress and your own lessons', 'Ve el progreso de tu departamento y tus lecciones', '自分の部署の進捗と自分のレッスンを確認', 'अपने विभाग की प्रगति और अपने लेसन देखें'],reqForYou:['Required for you', 'Obligatorio para ti', 'あなたの必須レッスン', 'आपके लिए ज़रूरी'],settings:['Settings','Ajustes','設定','सेटिंग्स'],docs:['Documents','Documentos','書類','दस्तावेज़'],
  welcome:['Welcome back','Hola de nuevo','おかえりなさい','फिर से स्वागत है'],
  week:['Your week','Tu semana','今週の予定','आपका हफ़्ता'],
  forDept:['For your department','Para tu departamento','あなたの部署向け','आपके विभाग के लिए'],
@@ -654,6 +700,8 @@ const HUBS = {
 };
 const PAGEHUB = {home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch',talent:'talent',intros:'talent',events:'network',places:'network',trips:'network'};
 const INTROS = [];
+let SEATS = 10; const PRICE = 99;
+const today = () => new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 let perms = {loc:null,mic:null,notif:null};
 function nav(){
  const me = role==='manager'?[CO.me, CO.role+' · '+CO.name]:[TEAM[meIdx()].n, dname(TEAM[meIdx()].d)+(role==='lead'?' lead':'')+' · '+CO.name];
@@ -665,7 +713,8 @@ function nav(){
  const homeBtn = role==='manager' ? `<button class="nav" data-page="hub" ${page==='hub'?'aria-current="page"':''}><i aria-hidden="true">◫</i>${t('allAreas')}</button>` : '';
  $('#side').innerHTML = `<div class="sb"><span class="minilogo" aria-hidden="true"></span>Waway</div>${homeBtn}${seg}${hub&&role==='manager'?`<p class="hubname">${t(hub)}</p>`:''}${items}<div class="who">${role==='manager'?`<button class="nav" data-page="brand" ${page==='brand'?'aria-current="page"':''} style="padding:0;min-height:36px"><i aria-hidden="true">◇</i>${t('brand')}</button>`:''}<b>${me[0]}</b>${me[1]}<select data-langsel aria-label="Language">${LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('')}</select><button class="out" data-act="out">${t('out')}</button></div>`;
  $('#mhub').innerHTML = seg;
- $('#tabbar').innerHTML = (role==='manager'?`<button class="nav" data-page="hub" ${page==='hub'?'aria-current="page"':''}><i aria-hidden="true">◫</i>${t('allAreas')}</button>`:'') + items + `<button class="nav" data-act="out"><i aria-hidden="true">↩</i>${t('out')}</button>`;
+ $('#tabbar').innerHTML = items;
+ if(page==='settings') $('#gearbtn').setAttribute('aria-current','page'); else $('#gearbtn').removeAttribute('aria-current');
  $('#mlang').value = lang;
  const tb=$('#tabbar'), ac=tb.querySelector('[aria-current]'); if(ac) tb.scrollLeft = ac.offsetLeft - tb.clientWidth/2 + ac.clientWidth/2;
 }
@@ -687,7 +736,187 @@ function tailored(){
  if(!cats.size) ['keigo','meet'].forEach(c=>cats.add(c));
  return V.filter(v=>cats.has(v[1])&&!v[6]).slice(0,4);
 }
+/* ---------- Lesson content: key points, do / don't, phrases, quiz ---------- */
+const LESSONS = {
+ v1:{p:['Japanese business uses three main bows: eshaku (about 15°) for passing someone in the corridor, keirei (about 30°) for greeting clients and seniors, and saikeirei (about 45°) for deep thanks or apologies.','Say the greeting first, then bow. Speaking and bowing at the same time looks rushed.','Keep your back straight and bend from the hips; pause briefly at the bottom of the bow.'],
+  d:['Match or go slightly deeper than the other person','Look down during the bow, not at their face','Stop, stand still, then bow'],
+  n:['Bow while walking','Nod with only your head for a client','Combine a bow and a handshake awkwardly; follow their lead'],
+  ph:[['おはようございます','Ohayō gozaimasu','Good morning (polite)'],['失礼いたします','Shitsurei itashimasu','Excuse me (entering or leaving a room)']],
+  q:['You greet a client at the start of a meeting. Which bow fits best?',['Eshaku, about 15°','Keirei, about 30°','Saikeirei, about 45°'],1,'Keirei (about 30°) is the standard bow for clients and seniors. Saikeirei is for deep apologies or thanks.']},
+ v2:{p:['A business self-introduction (jiko shōkai) is short: company, department, name, one line about your role.','Say your company first, then your name: “[Company] no [Name] to mōshimasu.”','End with “yoroshiku onegai itashimasu” and a bow.'],
+  d:['Keep it under 30 seconds','Use your family name at work','Smile and bow at the end'],
+  n:['Tell your life story','Use only your first name','Forget to say which team you belong to'],
+  ph:[['〇〇社の〇〇と申します','[Company]-sha no [Name] to mōshimasu','I am [Name] from [Company]'],['よろしくお願いいたします','Yoroshiku onegai itashimasu','I look forward to working with you (polite)']],
+  q:['What do you usually say at the end of a self-introduction?',['よろしくお願いいたします','お疲れさまでした','いただきます'],0,'Yoroshiku onegai itashimasu closes almost every introduction. Otsukaresama is for after work; itadakimasu is before eating.']},
+ v3:{p:['Stand up for the exchange and hold your card with both hands, text facing the other person so they can read it.','The junior person or the visitor offers first. When exchanging with someone senior, hold your card slightly lower than theirs.','Receive with both hands, say “chōdai itashimasu”, and read the card for a moment before putting it down.'],
+  d:['Carry a proper card case (meishi-ire)','Bring more cards than you think you need','Read the name and title before putting it down'],
+  n:['Slide your card across the table','Write on someone’s card in front of them','Put a card straight into your back pocket'],
+  ph:[['頂戴いたします','Chōdai itashimasu','Thank you, I humbly receive it'],['名刺を切らしておりまして','Meishi o kirashite orimashite','I’m sorry, I’ve run out of cards']],
+  q:['You exchange cards with a senior manager from the client. Where do you hold your card?',['Slightly higher than theirs','Slightly lower than theirs','It doesn’t matter'],1,'Holding your card slightly lower shows respect to the more senior person.']},
+ v4:{p:['After the exchange, place the cards on the table in front of you, arranged in the order people are sitting.','Put the most senior person’s card on top of your card case, like a small cushion.','At the end of the meeting, put the cards into your card case, not into a pocket or a pile of papers.'],
+  d:['Use the cards to remember names during the meeting','Keep them neat and face up','Put them away carefully at the end'],
+  n:['Play with or bend a card','Leave a card behind on the table','Put papers or a cup on top of a card'],
+  ph:[['本日はありがとうございました','Honjitsu wa arigatō gozaimashita','Thank you for today']],
+  q:['The meeting is over. What do you do with the cards on the table?',['Leave them for the host','Put them into your card case','Slip them into your trouser pocket'],1,'Putting cards into your card case shows you value the people you met.']},
+ v5:{p:['The seat of honour (kamiza) is the one furthest from the door; the lowest seat (shimoza) is nearest the door.','Guests sit on the kamiza side; the host’s most junior person sits closest to the door and handles drinks or the door.','In a taxi the seat behind the driver is kamiza; in a lift the most senior person stands at the back.'],
+  d:['Wait to be shown your seat as a guest','Let senior people enter and sit first','As host, offer the seat furthest from the door'],
+  n:['Take the best seat before being invited','Sit down before the client','Leave the senior guest by the door'],
+  ph:[['どうぞ奥の席へ','Dōzo oku no seki e','Please take the seat at the back']],
+  q:['In a meeting room, where does the most senior guest sit?',['Nearest the door','Furthest from the door','Next to the whiteboard'],1,'The seat furthest from the door (kamiza) is the seat of honour.']},
+ v6:{p:['Disagree with a question or an option, not a direct “no”: “Could we also consider…?”','Use cushion words (kusshon kotoba) such as “osoreirimasu ga” before a difficult point.','Raise big concerns privately before the meeting, so nobody loses face in front of others.'],
+  d:['Acknowledge the other idea first','Offer an alternative, not just criticism','Speak to the decision-maker beforehand'],
+  n:['Say “that’s wrong” in front of the team','Interrupt a senior person','Surprise people with a new proposal in the meeting'],
+  ph:[['恐れ入りますが','Osoreirimasu ga','I’m sorry to trouble you, but…'],['〜という考え方もあるかと思います','~ to iu kangaekata mo aru ka to omoimasu','There may also be a way of thinking that…']],
+  q:['You disagree with your manager’s plan. What is the best first step?',['Say so loudly in the team meeting','Share your concern privately before the meeting','Say nothing and do it your way'],1,'Raising it privately first lets the idea change without anyone losing face.']},
+ v7:{p:['Keigo has three parts: teineigo (polite desu/masu), sonkeigo (raising the other person’s actions) and kenjōgo (lowering your own).','Common pairs: iku → irassharu (they) / mairu (I); suru → nasaru / itasu; iu → ossharu / mōsu; miru → goran ni naru / haiken suru.','Use sonkeigo for clients and seniors, kenjōgo for yourself and your own company.'],
+  d:['Start with desu/masu everywhere at work','Learn the ten most common verbs first','Use kenjōgo when talking about your own company to clients'],
+  n:['Use sonkeigo about yourself','Use casual speech with clients','Mix forms in the same sentence when unsure; keep it simple'],
+  ph:[['申します','Mōshimasu','I am called / I say (humble)'],['いらっしゃいます','Irasshaimasu','(Someone respected) is here / goes']],
+  q:['Which is the humble (kenjōgo) form of “to say”?',['おっしゃる (ossharu)','申す (mōsu)','言う (iu)'],1,'Mōsu lowers your own action. Ossharu raises someone else’s.']},
+ v8:{p:['Start with the company name and the person’s name followed by 様 (sama).','First contact: “Hajimete go-renraku itashimasu.” Existing relationship: “Itsumo o-sewa ni natte orimasu.”','State the purpose early, keep paragraphs short, and close with “yoroshiku onegai itashimasu” and a full signature.'],
+  d:['Write a clear subject line with the topic','Add a full signature: company, name, title, phone','Reply within one business day'],
+  n:['Write only “Dear Tanaka”','Send long blocks of text','Use emojis or casual language'],
+  ph:[['初めてご連絡いたします','Hajimete go-renraku itashimasu','I am contacting you for the first time'],['いつもお世話になっております','Itsumo o-sewa ni natte orimasu','Thank you for your continued support']],
+  q:['What do you add after the client’s name in a business email?',['様 (sama)','さん (san)','くん (kun)'],0,'様 is the standard honorific for clients and people outside your company.']},
+ v9:{p:['Answer within three rings: “O-denwa arigatō gozaimasu, [company] de gozaimasu.”','If it rang longer, start with “O-matase itashimashita” (sorry to keep you waiting).','Write down the caller’s name, company and number, and repeat them back to check.'],
+  d:['Keep a pen and notepad by the phone','Repeat names and numbers back','Say who will call back and when'],
+  n:['Answer with “moshi moshi” at work','Put the caller on hold without telling them','Promise things you cannot decide'],
+  ph:[['お待たせいたしました','O-matase itashimashita','Sorry to have kept you waiting'],['恐れ入りますが、お名前を伺えますか','Osoreirimasu ga, o-namae o ukagaemasu ka','May I ask your name, please?']],
+  q:['The phone rang four times before you answered. What do you say first?',['もしもし','お待たせいたしました','はい、何ですか'],1,'O-matase itashimashita apologises for the wait before you give the company name.']},
+ v10:{p:['Nobody drinks until the kanpai (toast). Hold your glass a little lower than a senior’s when you clink.','Pour for others and let others pour for you; watch the glasses of people near you, especially seniors.','You don’t have to drink alcohol: a soft drink for kanpai is fine. Leaving early with thanks is also fine.'],
+  d:['Hold your glass with both hands when someone pours','Thank seniors the next morning','Join the toast even with a soft drink'],
+  n:['Pour your own drink first','Start drinking before kanpai','Talk about work problems loudly'],
+  ph:[['乾杯','Kanpai','Cheers'],['昨日はごちそうさまでした','Kinō wa gochisōsama deshita','Thank you for last night’s meal/drinks']],
+  q:['Your glass is empty at a nomikai. What do you usually do?',['Refill it yourself','Wait for someone to pour, and pour for others','Order a bottle just for you'],1,'People pour for each other. Topping up others is a small, valued gesture.']},
+ v11:{p:['After a trip, bring omiyage for the office: individually wrapped snacks are easiest to share.','Twice a year companies send seasonal gifts: ochūgen in summer and oseibo at year end.','Give with both hands and a modest phrase; avoid sets of four (shi sounds like “death”).'],
+  d:['Choose something local from where you travelled','Leave a note in the break room','Check the client’s gift policy first'],
+  n:['Give expensive personal gifts to officials','Wrap in white only (associated with funerals)','Give sets of four'],
+  ph:[['心ばかりのものですが','Kokoro bakari no mono desu ga','It’s just a small token'],['皆さんでどうぞ','Mina-san de dōzo','Please share this, everyone']],
+  q:['You bring omiyage back for your team. What kind is best?',['One big cake','Individually wrapped sweets','A bottle of whisky for your boss'],1,'Individually wrapped items are easy to share fairly with everyone.']},
+ v12:{p:['Nemawashi means agreeing informally, person by person, before the official meeting.','Visit each stakeholder, explain the idea, listen to concerns and adjust the proposal.','The meeting then confirms a decision that is already understood; formal approval often follows with a ringi document.'],
+  d:['Start with the most influential people','Change your proposal based on feedback','Tell people what others have said (without breaking confidence)'],
+  n:['Present a big change for the first time in the meeting','Skip someone who will be affected','Push for a vote on the spot'],
+  ph:[['事前にご相談させてください','Jizen ni go-sōdan sasete kudasai','May I consult you beforehand?']],
+  q:['What is nemawashi?',['A formal vote in the meeting','Building agreement one-on-one before the meeting','A team-building dinner'],1,'Nemawashi is the quiet groundwork done before a decision is made in public.']},
+ v13:{p:['A direct “no” is rare. Phrases like “kentō itashimasu” or “sore wa chotto muzukashii desu ne” often mean no.','Watch for silence, a long pause, or air drawn in through the teeth.','Don’t push. Ask an open question: “What would make this easier for you?”'],
+  d:['Notice changes in tone and pauses','Offer options instead of asking yes/no','Confirm next steps in writing'],
+  n:['Take “we will consider it” as a yes','Ask “so is that a no?” directly','Fill every silence with more selling'],
+  ph:[['検討いたします','Kentō itashimasu','We will consider it (often a soft no)'],['それはちょっと難しいですね','Sore wa chotto muzukashii desu ne','That’s a bit difficult (usually no)']],
+  q:['A client says “sore wa chotto muzukashii desu ne”. What does it usually mean?',['Yes, with small changes','No, politely','They need more time to decide yes'],1,'“A bit difficult” is a common polite way to say no.']},
+ v14:{p:['B2B deals in Japan take several meetings. The first one is about trust and information, not closing.','Decisions are made by consensus inside the client company, often through a ringi approval.','Follow up quickly and reliably; consistency matters more than a strong pitch.'],
+  d:['Send a thank-you email the same day','Bring materials in Japanese','Agree on the next step before leaving'],
+  n:['Ask for a decision in the first meeting','Change prices or terms suddenly','Go around your contact to their boss'],
+  ph:[['今後ともよろしくお願いいたします','Kongo tomo yoroshiku onegai itashimasu','We look forward to working with you from now on']],
+  q:['What should you expect from a first meeting with a Japanese company?',['A signed contract','Building trust and sharing information','A final price negotiation'],1,'First meetings build the relationship. Decisions come later, by consensus.']},
+ v15:{p:['Give corrective feedback in private, never in front of the team.','Be specific about the situation and the result, and frame it as improving the team’s work.','Many employees won’t ask questions in public; schedule regular 1-on-1s and invite questions directly.'],
+  d:['Start with what went well','Give one clear point at a time','Follow up a week later'],
+  n:['Criticise someone in a meeting','Give vague feedback like “be more proactive”','Assume silence means agreement'],
+  ph:[['少しお時間よろしいですか','Sukoshi o-jikan yoroshii desu ka','Do you have a moment?']],
+  q:['Where should you give corrective feedback to a Japanese employee?',['In the team meeting','In private, one-on-one','In the group chat'],1,'Private feedback protects face and makes the person more open to change.']},
+ v16:{p:['Common reasons bilingual hires leave: being used only as a translator, unclear role, no growth path, and friction with a very direct style.','Give them a real job title, decision rights and a career path, not just “the Japanese person”.','Hold regular 1-on-1s and credit their work in front of clients. If they are your required local employee, their departure can affect your visa renewal.'],
+  d:['Write down their role and goals','Pay at market rate for bilingual skills','Ask “what would make you stay?” before it’s too late'],
+  n:['Make them translate every meeting','Take credit for their client relationships','Ignore small signs like silence or less engagement'],
+  ph:[['いつもありがとうございます','Itsumo arigatō gozaimasu','Thank you, as always']],
+  q:['Which is a common reason bilingual hires leave foreign-led startups?',['They get too much responsibility','They are used only as translators','The office is too quiet'],1,'Being reduced to a translator with no growth path is one of the most common reasons.']},
+ v17:{p:['Many overseas founders speak directly. A blunt sentence is usually about the work, not about you.','They expect you to raise problems early and say clearly if you disagree.','Agree together how decisions are made and how you will flag concerns.'],
+  d:['Ask clarifying questions when something is unclear','Say early if a deadline is at risk','Suggest the Japanese way when it matters to clients'],
+  n:['Take direct feedback as a personal attack','Stay silent to avoid conflict','Promise yes when you mean maybe'],
+  ph:[['念のため確認させてください','Nen no tame kakunin sasete kudasai','Just to be sure, let me confirm']],
+  q:['Your overseas founder says “this draft doesn’t work.” What does it most likely mean?',['They are angry with you personally','The draft needs changes; tell them what you need to fix it','You should resign'],1,'Direct feedback is usually about the work. Ask what to change.']},
+ v18:{p:['You connect two cultures: explain Japanese client expectations to the founder, and the founder’s ideas to clients.','Brief the founder before meetings (who decides, what to avoid) and debrief after (what the client really meant).','Protect the relationship: soften direct messages and follow up in the expected form.'],
+  d:['Prepare a one-page brief before each client meeting','Share your reading of the room afterwards','Suggest timing for follow-ups'],
+  n:['Translate word for word when tone will offend','Hide bad news from either side','Promise for the founder without checking'],
+  ph:[['社内で確認いたします','Shanai de kakunin itashimasu','I will check internally']],
+  q:['After a client meeting, what is the most useful thing to share with the founder?',['Only the literal words said','What the client really meant and the next step','Nothing until they ask'],1,'The debrief on real meaning and next steps is where your bridge role adds the most value.']},
+ d1:{p:['Japanese customers look for trust signals: company address, history, real photos, detailed specs and reviews.','LINE is the most-used messaging app in Japan; many brands use LINE Official Accounts for updates and coupons.','Plan around the seasons (cherry blossom, Golden Week, year-end) and avoid exaggerated claims, which advertising law restricts.'],
+  d:['Translate fully into natural Japanese','Show detailed product information','Use seasonal campaigns'],
+  n:['Use “No.1” or “best” without proof','Rely only on Instagram ads','Machine-translate customer-facing copy'],
+  ph:[['期間限定','Kikan gentei','Limited time only'],['公式アカウント','Kōshiki akaunto','Official account']],
+  q:['Which messaging app do most people in Japan use?',['WhatsApp','LINE','Telegram'],1,'LINE is the dominant messaging app in Japan and a key marketing channel.']},
+ d2:{p:['The first sales visit is to listen and build trust. Bring Japanese materials and ask about their situation.','Exchange cards properly, take notes, and avoid pushing for a decision.','Send a thank-you email the same day and propose a clear next step.'],
+  d:['Research the company and attendees beforehand','Prepare questions more than slides','Confirm the next meeting date'],
+  n:['Pitch for 45 minutes','Discount on the spot','Arrive late, even by a few minutes'],
+  ph:[['本日は貴重なお時間をいただき、ありがとうございました','Honjitsu wa kichō na o-jikan o itadaki, arigatō gozaimashita','Thank you for your valuable time today']],
+  q:['What is the main goal of a first sales visit in Japan?',['Close the deal','Listen and build trust','Negotiate price'],1,'Trust comes first; deals come after several meetings.']},
+ d3:{p:['Japanese teams value detailed specifications agreed before building; late changes are costly.','Code and design reviews are thorough; expect many questions early.','Big decisions are approved through a ringi: a document circulated for sign-off by each manager.'],
+  d:['Write specs and edge cases clearly','Document decisions after meetings','Leave time for review in the schedule'],
+  n:['Change scope without telling stakeholders','Skip documentation “to move fast”','Treat questions as criticism'],
+  ph:[['仕様書','Shiyōsho','Specification document'],['稟議書','Ringisho','Approval request document']],
+  q:['What is a ringi?',['A daily stand-up meeting','A document circulated for approval','A coding style guide'],1,'A ringi (ringisho) collects formal approval from each responsible manager.']},
+ d4:{p:['Japanese suppliers value long-term relationships, reliable forecasts and clear written orders (hacchūsho).','Quality and delivery standards are high; agree specifications and tolerances in writing.','Payment terms usually follow a monthly cycle; pay exactly on time.'],
+  d:['Send purchase orders in writing','Give forecasts early','Visit important suppliers in person'],
+  n:['Renegotiate price suddenly','Change orders by phone only','Pay late without warning'],
+  ph:[['発注書','Hacchūsho','Purchase order'],['納期','Nōki','Delivery date']],
+  q:['How should you place an order with a Japanese supplier?',['A quick phone call','A written purchase order (hacchūsho)','A chat message only'],1,'Written orders avoid misunderstanding and are expected.']},
+ d5:{p:['Invoices (seikyūsho) list consumption tax and, for registered businesses, the qualified-invoice T-number.','A common term is “month-end close, payment end of next month” (getsumatsu-jime yokugetsumatsu-barai).','Many documents still use the company seal (hanko), though digital approval is spreading.'],
+  d:['Check your client’s closing date','Show tax separately on invoices','Keep records for audits'],
+  n:['Invoice without your T-number if registered','Assume 30 days from invoice date','Ignore the client’s invoice format'],
+  ph:[['請求書','Seikyūsho','Invoice'],['月末締め翌月末払い','Getsumatsu-jime yokugetsumatsu-barai','Month-end close, paid at the end of next month']],
+  q:['What does 月末締め翌月末払い mean?',['Pay within 7 days','Close at month end, pay at the end of the next month','Pay before delivery'],1,'It is the most common Japanese B2B payment cycle.']},
+ d6:{p:['New graduates (shinsotsu) are hired in yearly cycles and usually start in April; mid-career hires (chūto) can start any time.','Onboarding is detailed: introductions to everyone, a mentor (senpai), clear work rules.','Enrol new employees in social and labour insurance from day one.'],
+  d:['Assign a senpai to each new hire','Explain work rules in writing','Plan the first two weeks in detail'],
+  n:['Leave a new hire alone on day one','Skip insurance paperwork','Expect people to ask for help unprompted'],
+  ph:[['本日からお世話になります','Honjitsu kara o-sewa ni narimasu','I start today; thank you for having me']],
+  q:['When do most new graduates in Japan start work?',['January','April','September'],1,'April is the start of the business and school year.']},
+ d7:{p:['Omotenashi means anticipating the customer’s needs before they ask.','Apologise first for the trouble, even before finding the cause; then solve it.','Answer quickly, use polite language, and follow up after the problem is fixed.'],
+  d:['Thank the customer for contacting you','Give a clear time for the next update','Close the case with a follow-up message'],
+  n:['Argue about whose fault it is','Use casual language','Leave a customer waiting without updates'],
+  ph:[['ご迷惑をおかけして申し訳ございません','Go-meiwaku o okake shite mōshiwake gozaimasen','We are very sorry for the inconvenience']],
+  q:['A customer complains. What do you do first?',['Explain it isn’t your fault','Apologise for the trouble, then solve it','Transfer them to another team'],1,'An apology first shows care; solving the problem comes next.']}
+};
+
 const views = {
+ settings(){
+  const me = role==='manager' ? {n:CO.me, e:CO.email, sub:CO.role+' · '+CO.name} : (()=>{const m=TEAM[meIdx()]; return {n:m.n, e:m.e, sub:dname(m.d)+(role==='lead'?' lead':'')+' · '+CO.name};})();
+  const permRow = ([k,ic,tt,dd]) => `<div class="drow"><span class="pic" aria-hidden="true">${ic}</span><div class="grow"><b>${t(tt)}</b><span>${t(dd)}</span></div>${perms[k]===true?`<span class="tag t-ok">${t('allowed')}</span>`:`<button class="btn sec sm" data-perm="${k}" data-v="1">${t('allow')}</button>`}</div>`;
+  const st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Retention risk','t-shu'],invited:['Invite sent','t-ai']};
+  return `<div class="head"><div><h1>${t('settings')}</h1><p>${esc(me.n)} · ${esc(me.sub)}</p></div></div>
+  <div class="setgrid">
+  <section class="card"><h3>Account</h3>
+   <div class="sum" style="margin-top:0"><dl><dt>Name</dt><dd>${esc(me.n)}</dd><dt>Email</dt><dd>${esc(me.e)}</dd>${role!=='manager'?`<dt>${t('dept')}</dt><dd>${dname(TEAM[meIdx()].d)} <span class="note" style="margin:0">(set by your manager)</span></dd>`:''}</dl></div>
+   <label class="fl" for="newemail">Change email</label><input class="inp" id="newemail" type="email" placeholder="new.name@company.com" autocomplete="email">
+   <div class="badges" style="margin-top:10px"><button class="btn sm" data-act="saveEmail">Update email</button><button class="btn sec sm" data-act="renewEmail">Resend verification</button></div>
+   <p class="note">${role==='manager'?'Your team sees your new email on their 1-on-1 invites.':'Your manager sees the new email on the Team page straight away.'}</p>
+   <label class="fl" for="setlang">Language</label><select class="sel inp" id="setlang" data-langsel>${LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('')}</select>
+  </section>
+  <section class="card"><h3>Device permissions</h3><p class="note" style="margin-top:0">Your browser or phone shows its own prompt. You can change these later in your device settings.</p>${PERMS.map(permRow).join('')}</section>
+  ${role==='manager'?`
+  <section class="card"><h3>Plan and payments</h3>
+   <div class="sum" style="margin-top:0"><dl><dt>Plan</dt><dd>WaWay Business · $${PRICE} per seat per year</dd><dt>Seats</dt><dd>${TEAM.length} used of ${SEATS}</dd><dt>Yearly total</dt><dd><b>$${(SEATS*PRICE).toLocaleString('en-US')}</b></dd></dl></div>
+   <div class="seats"><span>Seats</span><button class="btn sec sm" data-act="seatminus" aria-label="Remove a seat">−</button><b>${SEATS}</b><button class="btn sec sm" data-act="seatplus" aria-label="Add a seat">+</button></div>
+   <div class="drow"><span class="pic" aria-hidden="true">💳</span><div class="grow"><b>Payment method</b><span>No card added yet</span></div><button class="btn sm" data-act="paymethod">Add payment method</button></div>
+   <div class="drow"><span class="pic" aria-hidden="true">🧾</span><div class="grow"><b>Invoices</b><span>No invoices yet. They will include your company name and tax details.</span></div></div>
+   <p class="note">Payments will be processed by Stripe. WaWay never stores card numbers.</p>
+  </section>
+  <section class="card setwide"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Employees</h3><span class="tag t-ai">${TEAM.length} of ${SEATS} seats</span></div>
+   <div style="margin-top:8px">${TEAM.length?TEAM.map((m,i)=>`<div class="emp"><span class="av">${esc(m.n[0])}</span><div class="grow"><b>${esc(m.n)}</b><span>${esc(m.e)}${m.emailUpd?` · <span class="tag t-ai">Email updated ${esc(m.emailUpd)}</span>`:''}</span>${(m.hist||[]).length?`<span class="hist">${m.hist.map(h=>`${esc(h.date)}: ${dname(h.from)} → ${dname(h.to)}`).join(' · ')}</span>`:''}</div>
+    <select class="sel" data-dept="${i}" aria-label="Department for ${esc(m.n)}">${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===m.d?'selected':''}>${d[1]}</option>`).join('')}</select>
+    <span class="tag ${st[m.s][1]}">${st[m.s][0]}</span><button class="btn txt sm" data-act="removeAsk" data-i="${i}">Remove</button></div>`).join(''):'<p class="note">No employees yet.</p>'}</div>
+   <h3 style="margin-top:18px">Add an employee</h3>
+   <div class="addemp"><input class="inp" id="ae_n" placeholder="Full name" aria-label="Full name"><input class="inp" id="ae_e" type="email" placeholder="name@company.com" aria-label="Work email"><select class="sel inp" id="ae_d" aria-label="${t('dept')}">${DEPTS.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select><button class="btn" data-act="addEmp">Add employee</button></div>
+   <p class="note">Changing a department updates that person’s lessons right away and keeps a record of the change.</p>
+  </section>`:''}
+  </div>
+  <button class="btn sec full" data-act="out" style="max-width:420px;margin:24px auto 0;display:flex">↩ ${t('out')}</button>`;
+ },
+ progress(){
+  const me=TEAM[meIdx()], d=me.d;
+  const units=[];
+  if(week1On) units.push(['Unit 1','Week 1 in a Japanese office',WEEK1]);
+  units.push([`Unit ${units.length+1}`,`${dname(d)} essentials`,(DEPTV[d]||[]).filter(id=>!units.flat(2).includes(id))]);
+  units.push([`Unit ${units.length+1}`,'Meetings and clients',['v5','v6','v12','v13','v14'].filter(id=>!units.some(u=>u[2].includes(id)))]);
+  const all=units.flatMap(u=>u[2]); const cur=all.find(id=>!watched.has(id));
+  const done=all.filter(id=>watched.has(id)).length, mins=all.filter(id=>watched.has(id)).reduce((a,id)=>a+vby(id)[3],0);
+  const off=[0,60,90,60,0,-60,-90,-60];
+  let k=0;
+  return `<div class="head"><div><h1>${t('progress')}</h1><p>Your learning path · ${dname(d)}</p></div></div>
+  <div class="pstats"><div><b>${done}</b><span>lessons done</span></div><div><b>${mins}</b><span>minutes learned</span></div><div><b>${all.length?Math.round(done/all.length*100):0}%</b><span>to Business Ready</span></div></div>
+  <div class="trail">${units.map(([un,title,ids])=>`<div class="unit"><span>${un}</span><b>${esc(title)}</b><em>${ids.filter(id=>watched.has(id)).length}/${ids.length}</em></div>
+   ${ids.map(id=>{const v=vby(id), st=watched.has(id)?'done':id===cur?'cur':'next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="transform:translateX(${x}px)">${st==='cur'?`<span class="bubble">Start</span>`:''}<button class="node ${st}" data-vid="${id}" aria-label="${esc(v[2])} (${st==='done'?'done':st==='cur'?'next up':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':st==='cur'?'★':cat(v[1])[2]}</span></button><span class="ntitle">${esc(v[2])}</span></div>`;}).join('')}`).join('')}
+   <div class="node-wrap"><span class="hanko big" aria-hidden="true">Business<br>Ready</span><span class="ntitle">${done===all.length&&all.length?'Badge earned!':'Finish the path to earn your badge'}</span></div>
+  </div>`;
+ },
+
  home(){
   if(role!=='manager'){
    const me=TEAM[meIdx()], rq=reqIds(me.d).map(vby), rqd=rq.filter(v=>watched.has(v[0])).length, dv=(DEPTV[me.d]||[]).map(vby), next=rq.find(v=>!watched.has(v[0]))||dv.find(v=>!watched.has(v[0]))||V.find(v=>!watched.has(v[0]));
@@ -716,7 +945,7 @@ const views = {
   const st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Retention risk','t-shu'],invited:['Invite sent','t-ai']};
   return `<div class="head"><div><h1>${t('team')}</h1><p>Put each person in a department; WaWay tailors their lessons to it.</p></div><button class="btn" data-act="assignOpen">${t('assign')}</button></div>
   <div class="card">${TEAM.map((m,i)=>`<div class="mem">
-   <div class="id"><span class="av">${m.n[0]}</span><div class="grow"><b>${m.n}</b><span>${m.r}</span><div class="mail">${esc(m.e)}</div></div></div>
+   <div class="id"><span class="av">${m.n[0]}</span><div class="grow"><b>${m.n}</b><span>${m.r}</span><div class="mail">${esc(m.e)}${m.emailUpd?` <span class="tag t-ai">Email updated ${esc(m.emailUpd)}</span>`:''}</div>${(m.hist||[]).length?`<div class="note" style="margin:2px 0 0">${m.hist.map(h=>`${esc(h.date)}: ${dname(h.from)} → ${dname(h.to)}`).join(' · ')}</div>`:''}</div></div>
    <div><label class="note" style="margin:0 0 4px;display:block" for="dp${i}">${t('dept')}</label><select id="dp${i}" data-dept="${i}">${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===m.d?'selected':''}>${d[1]}</option>`).join('')}</select></div>
    <div class="acts"><span class="tag ${st[m.s][1]}">${st[m.s][0]}</span><button class="btn ${m.s==='ok'?'sec':''} sm" data-act="contact" data-i="${i}">${t('contact')}</button></div>
    <div class="pr"><span class="note" style="margin:0;min-width:120px">${m.p}% · ${t('required')} ${reqDone(m,i)}/${reqIds(m.d).length} · last active ${m.last}</span>${Object.entries(LEADS).some(([dd,ix])=>ix===i)?`<span class="tag t-ai">${dname(m.d)} lead</span>`:''}<div class="meter"><i style="width:${m.p}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':'var(--ai)'}"></i></div></div>
@@ -725,15 +954,18 @@ const views = {
   <button class="btn sec" data-act="invite" style="margin-top:16px">Invite team member</button>`;
  },
  library(){
-  const list = V.filter(v=>(catF==='all'||v[1]===catF)&&(lvlF==='all'||v[4]===lvlF)&&(depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&(!q||(v[2]+' '+cat(v[1])[1]).toLowerCase().includes(q.toLowerCase())));
-  return `<div class="head"><div><h1>${t('library')}</h1><p>${V.length} short lessons, 2–5 minutes each, organised by real situations and departments.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>
+  const mine = role==='manager' ? null : TEAM[meIdx()].d;
+  const base = mine ? V.filter(v=>!v[6]||v[6]===mine) : V;
+  const filtering = catF!=='all'||lvlF!=='all'||depF!=='all'||!!q;
+  const list = base.filter(v=>(catF==='all'||v[1]===catF)&&(lvlF==='all'||v[4]===lvlF)&&(depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&(!q||(v[2]+' '+cat(v[1])[1]).toLowerCase().includes(q.toLowerCase())));
+  return `<div class="head"><div><h1>${t('library')}</h1><p>${base.length} short lessons, 2–5 minutes each${mine?', for '+dname(mine)+' and everyone':', organised by real situations and departments'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>
   <div class="filters"><input class="search" id="q" type="search" placeholder="Search: meishi, keigo, nomikai…" value="${esc(q)}" aria-label="Search lessons">
-  <select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>
+  ${mine?`<span class="lockchip">${dname(mine)} · set by your manager</span>`:`<select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>`}${filtering?`<button class="btn sec sm" data-act="clearf" style="min-height:46px">Clear filters</button>`:''}
   <select class="sel" id="lvl" aria-label="Level">${['all','Basics','Working','Client-facing'].map(l=>`<option value="${l}" ${l===lvlF?'selected':''}>${l==='all'?'All levels':l}</option>`).join('')}</select></div>
-  <div class="cats" role="group" aria-label="Categories"><button class="chip" data-cat="all" aria-pressed="${catF==='all'}">All</button>${CATS.map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${catF===c[0]}">${c[1]}</button>`).join('')}</div>
-  <h3 style="font-size:18px;margin:4px 0 12px">Learning paths</h3>
-  <div class="grid g3" style="margin-bottom:24px">${PATHS.map(p=>`<div class="card path">${ring(pct(p[1]))}<div class="grow"><b>${p[0]}</b><span>${p[1].length} lessons · ${p[1].reduce((a,id)=>a+vby(id)[3],0)} min</span></div></div>`).join('')}</div>
-  <h3 style="font-size:18px;margin:4px 0 12px">${catF==='all'?'All lessons':esc(cat(catF)[1])} <span style="color:var(--soft);font-weight:400">· ${list.length}</span></h3>
+  <div class="cats" role="group" aria-label="Categories"><button class="chip" data-cat="all" aria-pressed="${catF==='all'}">All</button>${CATS.filter(c=>base.some(v=>v[1]===c[0])).map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${catF===c[0]}">${c[1]}</button>`).join('')}</div>
+  ${filtering?'':`<h3 style="font-size:18px;margin:4px 0 12px">Learning paths</h3>
+  <div class="grid g3" style="margin-bottom:24px">${PATHS.filter(p=>!mine||p[1].every(id=>base.some(v=>v[0]===id))).map(p=>`<div class="card path">${ring(pct(p[1]))}<div class="grow"><b>${p[0]}</b><span>${p[1].length} lessons · ${p[1].reduce((a,id)=>a+vby(id)[3],0)} min</span></div></div>`).join('')}</div>`}
+  <h3 style="font-size:18px;margin:4px 0 12px">${filtering?'Results':catF==='all'?'All lessons':esc(cat(catF)[1])} <span style="color:var(--soft);font-weight:400">· ${list.length}</span></h3>
   ${list.length?`<div class="vgrid">${list.map(card).join('')}</div>`:'<p class="empty">No lessons match. Try another word, level or department.</p>'}`;
  },
  video(){
@@ -743,14 +975,14 @@ const views = {
    <div class="player" style="background:${c[3]}"><span class="kanji" aria-hidden="true">${c[2]}</span><button class="play" data-act="play" aria-label="Play lesson">▶</button><div class="pbar"><i id="pb"></i></div></div>
    <h1 style="font-size:clamp(24px,3vw,32px);font-weight:900;margin-top:18px">${esc(v[2])}</h1>
    <p style="color:var(--soft);margin:6px 0 0">${esc(c[1])}${v[6]?' · '+dname(v[6]):''} · ${v[4]} · ${v[3]} min · ${t('subs')}</p>
-   <div class="card" style="margin-top:16px"><h3>Key points</h3><ul style="margin:0;padding-left:20px"><li>Watch what your Japanese counterpart does, then match their level of formality.</li><li>Small details (timing, order, where things go) show respect more than words do.</li><li>If unsure, ask a colleague before the meeting. Asking is polite; guessing in front of the client is risky.</li></ul></div>
-   <div class="dd" style="margin-top:12px"><div style="background:var(--okPale)"><b style="color:var(--ok)">Do</b><ul><li>Arrive 5–10 min early</li><li>Use both hands</li><li>Follow the senior person's lead</li></ul></div><div style="background:var(--shuPale)"><b style="color:var(--shu)">Don't</b><ul><li>Say a direct "no"</li><li>Write on their card</li><li>Start before the host</li></ul></div></div>
+   ${(()=>{const L2=LESSONS[vid]; return `<div class="card" style="margin-top:16px"><h3>Key points</h3><ol style="margin:0;padding-left:20px;display:grid;gap:8px">${L2.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+   <div class="dd" style="margin-top:12px"><div style="background:var(--okPale)"><b style="color:var(--okText)">Do</b><ul>${L2.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div style="background:var(--shuPale)"><b style="color:var(--shuText)">Don't</b><ul>${L2.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
   </div><div>
-   <div class="card"><h3>Useful phrases</h3>${[['よろしくお願いします','Yoroshiku onegai shimasu','I look forward to working with you'],['恐れ入りますが','Osoreirimasu ga','I am sorry to trouble you, but…'],['検討いたします','Kentō itashimasu','We will consider it (often a soft no)']].map(p=>`<div class="ph"><div><div class="jp" lang="ja">${p[0]}</div><div class="ro">${p[1]}</div></div><div style="font-size:14px;max-width:16em">${p[2]}</div></div>`).join('')}</div>
-   <div class="card" style="margin-top:16px"><h3>Quick check</h3><p style="font-weight:700;margin:0 0 4px">A client says "kentō itashimasu" about your proposal. What does it usually mean?</p>${[['Yes, they will sign',0],['Maybe not; follow up gently and ask what would help',1],['They need a lower price',0]].map(o=>`<button class="qz" data-ans="${o[1]}">${o[0]}</button>`).join('')}<p class="fb" id="fb"></p></div>
+   <div class="card"><h3>Useful phrases</h3>${L2.ph.map(p=>`<div class="ph"><div><div class="jp" lang="ja">${p[0]}</div><div class="ro">${esc(p[1])}</div></div><div style="font-size:14px;max-width:16em">${esc(p[2])}</div></div>`).join('')}</div>
+   <div class="card" style="margin-top:16px"><h3>Quick check</h3><p style="font-weight:700;margin:0 0 4px">${esc(L2.q[0])}</p>${L2.q[1].map((o,i)=>`<button class="qz" data-ans="${i===L2.q[2]?1:0}">${esc(o)}</button>`).join('')}<p class="fb" id="fb"></p></div>`;})()}
    <button class="btn full" data-act="complete">${watched.has(vid)?'✓ Completed':'Mark as complete'}</button>
   </div></div>
-  <p class="note">Prototype: video, phrases and quiz show the planned format. In the real product, senior Japanese professionals teach the lessons.</p>`;
+  <p class="note">The video will be recorded with senior Japanese professionals. The written lesson, phrases and quiz are ready to use now.</p>`;
  },
  talent(){
   return `<div class="head"><div><h1>Bilingual talent</h1><p>Meet pre-screened Japanese and bilingual candidates for your required full-time hire.</p></div></div>
@@ -920,11 +1152,6 @@ const views = {
   <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Rules</h3><ul style="margin:0;padding-left:20px;color:var(--soft)"><li>One filled navy button per screen; everything else is pale or text.</li><li>Status colours always come with a word (On track, Behind, Retention risk).</li><li>Vermilion never for decoration, so it keeps meaning "look here".</li><li>Text on colour uses the darkest shade of that colour, never plain black.</li></ul></div>
   <div class="card"><h3>In use</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn sm">Assign a path</button><button class="btn sec sm">Contact</button><span class="tag t-ok">On track</span><span class="tag t-amb">Behind</span><span class="tag t-shu">Retention risk</span></div><div style="display:flex;gap:14px;align-items:center;margin-top:14px"><span class="hanko" aria-hidden="true">Business<br>Ready</span><span style="color:var(--soft);font-size:14px">The hanko badge is the main place the accent appears.</span></div></div></div>`;
  },
- progress(){
-  return `<div class="head"><div><h1>${t('progress')}</h1><p>${watched.size} of ${V.length} lessons watched</p></div></div>
-  <div class="grid g3">${PATHS.map(p=>`<div class="card path">${ring(pct(p[1]))}<div class="grow"><b>${p[0]}</b><span>${p[1].length} lessons</span></div></div>`).join('')}</div>
-  <div class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="hanko" aria-hidden="true">Business<br>Ready</span><div class="grow"><b>Business Ready badge</b><span>Finish all paths and the final scenario to earn your badge and certificate.</span><div class="meter"><i style="width:${Math.round(watched.size/V.length*100)}%;background:var(--shu)"></i></div></div></div>`;
- }
 };
 
 
@@ -1140,7 +1367,7 @@ document.addEventListener('click', e=>{
  if(d.trip!==undefined){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'); return; }
  if(d.req){ const [dd,id,v]=d.req.split('|'); if(v==='1') REQ[dd].add(id); else REQ[dd].delete(id); if(LIVE()) WA.saveRequired(REQ).catch(e=>toast(e.message)); render(); return; }
  if(d.hub){ const h=HUBS[d.hub]; go(h.pages[0][0]); return; }
- if(d.perm&&d.v==='1'&&window.WA&&WA.on){ const k=d.perm; WA.askPermission(k).then(ok=>{ perms[k]=ok; toast(t(PERMS.find(p=>p[0]===k)[2])+': '+(ok?t('allowed'):t('off'))); paintPerm(); }); return; }
+ if(d.perm&&d.v==='1'&&window.WA&&WA.askPermission){ const k=d.perm; WA.askPermission(k).then(ok=>{ perms[k]=ok; toast(t(PERMS.find(p=>p[0]===k)[2])+': '+(ok?t('allowed'):(k==='notif'&&!('Notification' in window)?'not supported here (on iPhone, add WaWay to your Home Screen first)':t('off')))); if(stage==='app') render(); else paintPerm(); }); return; }
  if(d.perm){ perms[d.perm]= d.v===''?null:d.v==='1'; if(d.v==='1') toast(t(PERMS.find(p=>p[0]===d.perm)[2])+': '+t('allowed')+' (demo)'); paintPerm(); return; }
  if(d.exp){ expId=d.exp; bookSlot=null; go('expert'); return; }
  if(d.ptype){ expT=d.ptype; render(); return; }
@@ -1149,6 +1376,7 @@ document.addEventListener('click', e=>{
  if(d.lang){ lang=d.lang; render(); return; }
  if(d.auth){ auth=d.auth; paintLogin(); return; }
  if(d.role){ role=d.role; document.querySelectorAll('.role').forEach(r=>r.setAttribute('aria-pressed',r===b)); setTimeout(paintLogin); $('#em').value = role==='manager'?CO.email:TEAM[meIdx()].e; return; }
+ if(b.id==='homebtn'){ go(role==='manager'?'hub':'home'); return; }
  if(b.id==='gsignin'){ WA.signInGoogle({role, auth}); return; }
  if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } b.disabled=true; WA.signInEmail(em,pw).then(afterAuth).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
  if(b.id==='signin'){ if(role==='worker'){ stage='onboard'; obStep=-1; } else if(auth==='signup'){ suInit(); stage='signup'; } else { stage='perm'; } render(); window.scrollTo(0,0); return; }
@@ -1161,7 +1389,7 @@ document.addEventListener('click', e=>{
  if(d.cat){ catF=d.cat; render(); return; }
  if(d.slot&&LIVE()&&SLOTISO[d.slot]){ const m=TEAM[+$('#mbox').dataset.i]; closeModal(); WA.createEvent({summary:`1-on-1 · ${sender()} / ${m.n}`, description:'Check-in about WaWay lessons', startISO:SLOTISO[d.slot], minutes:30, attendees:[m.e]}).then(()=>toast(`1-on-1 booked. Google sent an invite to ${m.e}`)).catch(e=>toast(e.message)); return; }
  if(d.slot){ const m=TEAM[+$('#mbox').dataset.i]; closeModal(); toast(`1-on-1 with ${m.n} booked for ${d.slot}. Invite sent to ${m.e} (demo)`); return; }
- if(d.ans!==undefined){ document.querySelectorAll('.qz').forEach(o=>o.className='qz'+(o.dataset.ans==='1'?' right':'')); if(d.ans==='0') b.classList.add('wrong'); $('#fb').textContent = d.ans==='1'?'Right. "Kentō" often softens a no. Ask what would make it work for them.':'Not quite. "Kentō itashimasu" is often a polite no; follow up gently.'; return; }
+ if(d.ans!==undefined){ document.querySelectorAll('.qz').forEach(o=>o.className='qz'+(o.dataset.ans==='1'?' right':'')); if(d.ans==='0') b.classList.add('wrong'); $('#fb').textContent = (d.ans==='1'?'Right. ':'Not quite. ')+((LESSONS[vid]||{q:[0,0,0,'']}).q[3]); return; }
  switch(d.act){
   case 'out': if(window.WA&&WA.on){ WA.signOut().finally(()=>location.reload()); break; } stage='login'; closeModal(); render(); break;
   case 'play': { const pb=$('#pb'); b.textContent='❚❚'; pb.style.transitionDuration='4s'; pb.style.width='100%'; toast('Playing sample lesson'); break; }
@@ -1196,6 +1424,21 @@ document.addEventListener('click', e=>{
   case 'tripok': { const who=[...document.querySelectorAll('#mbox [data-trip][aria-pressed=true]')].map(x=>+x.dataset.trip); if(!who.length){ toast('Choose at least one person'); break; } TRIPS.push({ev:+d.i,who}); closeModal(); toast(`Trip created. Prep lessons assigned and added to ${who.length} calendar${who.length>1?'s':''} (demo)`); go('trips'); break; }
   case 'inviteSave': { const n=$('#in_n').value.trim(), e=$('#in_e').value.trim(), dd=$('#in_d').value; if(!n||!/\S+@\S+\.\S+/.test(e)){ toast('Enter a name and a valid email'); break; } WA.addMember({n,e,d:dd}).then(m=>{ TEAM.push({id:m.id,n,r:dname(dd),e,d:dd,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}); closeModal(); toast('Invite saved. Share the app link with '+e); render(); }).catch(x=>toast(x.message)); break; }
   case 'nearme': WA.locateMe().then(()=>{ toast('Sorted by distance from you'); render(); }).catch(e=>toast(e.message)); break;
+  case 'clearf': catF='all'; lvlF='all'; depF='all'; q=''; render(); break;
+  case 'seatplus': SEATS++; render(); break;
+  case 'seatminus': if(SEATS>TEAM.length){ SEATS--; render(); } else toast('Remove an employee first: all seats are in use'); break;
+  case 'paymethod': toast('Payments will open with Stripe soon. No card is stored in WaWay.'); break;
+  case 'saveEmail': { const v=$('#newemail').value.trim(); if(!/^\S+@\S+\.\S+$/.test(v)){ toast('Enter a valid email'); break; }
+    if(role==='manager'){ CO.email=v; } else { const m=TEAM[meIdx()]; m.e=v; m.emailUpd=today(); if(LIVE()&&m.id) WA.updateMember(m.id,{email:v.toLowerCase()}).catch(e=>toast(e.message)); }
+    if(LIVE()) WA.sb.auth.updateUser({email:v}).then(r=>{ if(r.error) toast(r.error.message); }).catch(()=>{});
+    toast(role==='manager'?'Email updated':'Email updated. Your manager now sees '+v); render(); break; }
+  case 'renewEmail': toast('Verification email sent to '+(role==='manager'?CO.email:TEAM[meIdx()].e)); break;
+  case 'addEmp': { const n=$('#ae_n').value.trim(), e=$('#ae_e').value.trim(), dd=$('#ae_d').value; if(!n||!/^\S+@\S+\.\S+$/.test(e)){ toast('Enter a name and a valid email'); break; } if(TEAM.length>=SEATS){ toast('All seats are in use. Add a seat in Plan and payments.'); break; } if(TEAM.some(m=>m.e.toLowerCase()===e.toLowerCase())){ toast('That email is already on your team'); break; }
+    const nm={n,r:dname(dd),e,d:dd,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}; TEAM.push(nm);
+    if(LIVE()) WA.addMember({n,e,d:dd}).then(m=>{ nm.id=m.id; }).catch(x=>toast(x.message));
+    toast(n+' added. They join with '+e); render(); break; }
+  case 'removeAsk': { const m=TEAM[+d.i]; openModal(`<h2 style="font-size:22px;font-weight:900">Remove ${esc(m.n)}?</h2><p>${esc(m.e)} will lose access to WaWay and their lessons. Their seat becomes free. You can add them again later.</p><div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="removeOk" data-i="${d.i}" style="background:var(--shu);color:#fff">Remove</button></div>`); break; }
+  case 'removeOk': { const i=+d.i, m=TEAM[i]; TEAM.splice(i,1); Object.keys(LEADS).forEach(k=>{ if(LEADS[k]===i) delete LEADS[k]; else if(LEADS[k]>i) LEADS[k]--; }); if(LIVE()&&m.id) WA.sb.from('members').delete().eq('id',m.id).then(r=>{ if(r.error) toast(r.error.message); }); closeModal(); toast(m.n+' removed'); render(); break; }
   case 'arrive': arriveModal(+d.i); break;
   case 'gotodocs': closeModal(); go('docs'); break;
   case 'docdel': if(LIVE()) WA.deleteDoc(d.id).catch(e=>toast(e.message)); delete FILES[d.id]; toast('Removed'); render(); break;
@@ -1221,7 +1464,7 @@ document.addEventListener('change', e=>{
  if(x.dataset.doc&&x.files&&x.files[0]){ const id=x.dataset.doc, f=x.files[0]; if(LIVE()){ toast('Uploading…'); WA.uploadDoc(id,f).then(r=>{ FILES[id]=r; toast('Uploaded: '+f.name); render(); }).catch(e=>toast(e.message)); return; } FILES[id]={name:f.name,date:'Today'}; toast('Uploaded: '+f.name); render(); return; }
  if(x.id==='wk1'){ week1On=x.checked; if(LIVE()) WA.updateCompany({week1_on:week1On}).catch(e=>toast(e.message)); toast(week1On?'Week 1 path will be assigned to every new hire':'Week 1 path turned off'); render(); return; }
  if(x.dataset.lead!==undefined){ if(LIVE()){ const old=LEADS[x.dataset.lead]; if(old!==undefined&&TEAM[old]&&TEAM[old].id) WA.updateMember(TEAM[old].id,{role:'member'}).catch(()=>{}); if(x.value!==''&&TEAM[+x.value].id) WA.updateMember(TEAM[+x.value].id,{role:'lead'}).catch(e=>toast(e.message)); } if(x.value==='') delete LEADS[x.dataset.lead]; else { LEADS[x.dataset.lead]=+x.value; toast(`${TEAM[+x.value].n} is now the ${dname(x.dataset.lead)} lead`); } render(); return; }
- if(x.dataset.dept!==undefined){ const m=TEAM[+x.dataset.dept]; m.d=x.value; if(LIVE()&&m.id) WA.updateMember(m.id,{department:x.value}).catch(e=>toast(e.message)); toast(`${m.n} moved to ${dname(m.d)}. ${(DEPTV[m.d]||[]).length} lessons tailored for them.`); render(); }
+ if(x.dataset.dept!==undefined){ const m=TEAM[+x.dataset.dept]; if(m.d!==x.value){ (m.hist=m.hist||[]).push({from:m.d,to:x.value,date:today()}); } m.d=x.value; if(LIVE()&&m.id) WA.updateMember(m.id,{department:x.value}).catch(e=>toast(e.message)); toast(`${m.n} moved to ${dname(m.d)}. ${(DEPTV[m.d]||[]).length} lessons tailored for them.`); render(); }
 });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); const pin=e.target.closest&&e.target.closest('.pin'); if(pin&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); expId=pin.dataset.exp; go('expert'); } });
 document.addEventListener('submit', e=>{ if(e.target.id==='cform'){ e.preventDefault(); const i=$('#cin'); const q=i.value; i.value=''; ask(q); } });
