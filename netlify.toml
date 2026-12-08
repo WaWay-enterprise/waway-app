@@ -1,0 +1,22 @@
+# Netlify builds the site from GitHub on every push.
+[build]
+  command = "node scripts/make-config.js"
+  publish = "."
+
+# Keys can change between deploys: never cache the generated config.
+[[headers]]
+  for = "/config.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Keep backend files and the guide out of the public website.
+[[redirects]]
+  from = "/supabase/*"
+  to = "/index.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/scripts/*"
+  to = "/index.html"
+  status = 404
+  force = true
