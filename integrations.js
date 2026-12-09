@@ -41,7 +41,7 @@
   WA.signInGoogle = intent => {
     try { localStorage.setItem('waway_intent', JSON.stringify(intent || {})); } catch (e) {}
     const scopes = C.useGoogleCalendar === false ? undefined :
-      'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.readonly';
+      'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/gmail.send';
     return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, scopes, queryParams: { prompt: 'consent' } } });
   };
   WA.intent = () => { try { const v = JSON.parse(localStorage.getItem('waway_intent') || '{}'); localStorage.removeItem('waway_intent'); return v; } catch (e) { return {}; } };
@@ -58,7 +58,7 @@
 
   /* ---------- Company and team ---------- */
   WA.saveCompany = async (co, invites, me) => {
-    const c = must(await sb.from('companies').insert({ name: co.name, form: co.form, stage: co.stage, industry: co.industry, area: co.area, size: co.size, departments: co.depts, goals: co.goals }).select().single());
+    const c = must(await sb.from('companies').insert({ name: co.name, form: co.form, stage: co.stage, industry: co.industry, area: co.area, size: co.size, departments: co.depts, goals: co.goals, biz: co.biz || null, launch_done: co.launch_done || {} }).select().single());
     WA.companyId = c.id;
     const rows = [{ company_id: c.id, user_id: WA.user.id, name: me.name, email: me.email.toLowerCase(), role: 'manager', status: 'active' }]
       .concat(invites.map(v => ({ company_id: c.id, name: v.n, email: v.e.toLowerCase(), department: v.d, role: v.r === 'Department lead' ? 'lead' : 'member' })));
@@ -123,7 +123,8 @@
     if (!t) throw new Error('Connect Google Calendar first (sign in with Google).');
     const r = await fetch(url, { ...opts, headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' } });
     if (r.status === 401) { store.del(TOK); throw new Error('Your Google session expired. Sign in with Google again.'); }
-    if (!r.ok) throw new Error('Google Calendar error ' + r.status);
+    if (r.status === 403) throw new Error('WaWay does not have permission for this yet. Sign out and sign in with Google again, and allow Calendar and sending email.');
+    if (!r.ok) throw new Error((url.includes('gmail') ? 'Gmail' : 'Google Calendar') + ' error ' + r.status);
     return r.status === 204 ? null : r.json();
   }
   const hourJST = d => Number(new Intl.DateTimeFormat('en-US', { hour: '2-digit', hourCycle: 'h23', timeZone: TZ }).format(d));
@@ -155,6 +156,26 @@
     return gfetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?sendUpdates=all', { method: 'POST', body: JSON.stringify({ summary, description, location, start: { dateTime: startISO, timeZone: TZ }, end: { dateTime: end, timeZone: TZ }, attendees: attendees.filter(Boolean).map(email => ({ email })) }) });
   };
   WA.saveBooking = async b => must(await sb.from('bookings').insert(b));
+
+  /* ---------- Gmail: send only (scope gmail.send — WaWay can never read the mailbox) ----------
+     The app always shows the full email first; nothing is sent until the user presses Send. */
+  const oneLine = v => String(v || '').replace(/[\r\n]+/g, ' ').trim();
+  const b64utf8 = v => btoa(unescape(encodeURIComponent(v)));
+  WA.sendGmail = async ({ to, subject, body }) => {
+    const addr = oneLine(to);
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(addr)) throw new Error('Enter one valid email address.');
+    const mime = [
+      'To: ' + addr,
+      'Subject: =?UTF-8?B?' + b64utf8(oneLine(subject)) + '?=',
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset="UTF-8"',
+      'Content-Transfer-Encoding: base64',
+      '',
+      b64utf8(String(body || '')).replace(/.{76}/g, '$&\r\n')
+    ].join('\r\n');
+    const raw = btoa(mime).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return gfetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', body: JSON.stringify({ raw }) });
+  };
 
   /* ---------- Google Maps ---------- */
   // Approximate coordinates. Public centres: ARK Mori Building (Akasaka) and Shibuya Dogenzaka. Sample firms: area centres.

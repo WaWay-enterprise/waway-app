@@ -112,6 +112,7 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
     <button class="btn full" id="signin" data-t="signin"></button>
     <button class="btn full sec" id="gsignin" style="display:none;margin-top:10px">Continue with Google</button>
     <p class="demo" data-t="demo"></p>
+    <p class="demo"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>
     </div>
   </div>
   </section>
@@ -1829,6 +1830,9 @@ async function afterAuth(p){
  const c=p.company||{};
  Object.assign(CO,{name:c.name||CO.name,short:c.name||CO.short,form:c.form||CO.form,stage:c.stage||CO.stage,industry:c.industry||CO.industry,area:c.area||CO.area,size:c.size||CO.size});
  if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false;
+ if(c.goals&&c.goals.length) product = c.goals.includes('launch')&&!c.goals.includes('etiquette') ? 'launch' : 'etiquette';
+ if(c.biz){ applyBiz(c.biz); }
+ if(c.launch_done){ ROAD.forEach((r,i)=>launch[i]=c.launch_done[r.t]?1:0); }
  const req=await WA.loadRequired(); if(req){ Object.keys(REQ).forEach(k=>REQ[k]=new Set()); Object.entries(req).forEach(([d,ids])=>REQ[d]=new Set(ids)); }
  watched.clear(); (await WA.loadProgress()).forEach(id=>watched.add(id));
  Object.keys(FILES).forEach(k=>delete FILES[k]); Object.assign(FILES, await WA.listDocs());
@@ -1853,7 +1857,7 @@ async function finishSignup(){
  try{
   if(!WA.user) await WA.signUpEmail(su.email.trim(), su.pw||'', su.me.trim());
   TEAM.length=0; Object.keys(FILES).forEach(k=>delete FILES[k]); watched.clear();
-  suFinish();
+  suFinish(); CO.launch_done = product==='launch' ? doneMap() : {};
   await WA.saveCompany(CO, invites.filter(v=>v.n.trim()&&v.e.trim()), {name:su.me.trim(), email:WA.user.email||su.email.trim()});
   await WA.saveRequired(REQ);
   TEAM.length=0; mapTeam(await WA.loadTeam()).forEach(m=>TEAM.push(m));
@@ -1863,6 +1867,32 @@ async function finishSignup(){
  }catch(e){ toast(e.message||String(e)); }
 }
 let nearWatch=null, rmSel=null;
+/* Email through the user's own Gmail (send-only permission). Only ever called from a Send button the user pressed. */
+const canGmail = () => LIVE() && window.WA && WA.sendGmail;
+async function gmailSend(b, {to, subject, body}){
+ to=String(to||'').trim();
+ if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(to)){ toast('Enter a valid email address'); return false; }
+ if(!WA.googleToken()){ toast('Connect Google first. After signing in, open this email again and press Send.'); WA.signInGoogle({role, auth:'login', product}); return false; }
+ try{ await busy(b, once('mail:'+to+'|'+subject, ()=>WA.sendGmail({to, subject, body}))); toast('Sent from your Gmail to '+to); return true; }
+ catch(e){ toast(e.message||String(e)); return false; }
+}
+/* Review-and-send window: To, subject and message are all editable before anything leaves */
+let composeAfter=null;
+function composeModal({to='', subject='', body='', title='Review and send', note='', after=null}){
+ composeAfter=after;
+ openModal(`<h2 style="font-size:22px;font-weight:900">${esc(title)}</h2>
+  <label for="cto">To</label><input class="inp" id="cto" type="email" autocomplete="email" inputmode="email" value="${esc(to)}" placeholder="office@example.jp">
+  <label for="csub">Subject</label><input class="inp" id="csub" value="${esc(subject)}">
+  <label for="cbody">Message</label><textarea class="inp" id="cbody">${esc(body)}</textarea>
+  ${note?`<p class="note">${note}</p>`:''}
+  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="composeSend">${canGmail()?'Send from my Gmail':'Send (demo)'}</button><button class="btn sec" data-act="composeCopy">Copy</button><a class="btn txt" id="cmailto" href="#">Open in my email app</a></div>
+  <p class="note">${canGmail()?'Sent from your own Gmail address, so replies come to your inbox. WaWay can send email but can never read your mailbox.':'Demo: nothing is sent.'}</p>
+  <div class="row"><button class="btn txt" data-act="close">Close</button></div>`);
+ const upd=()=>{ $('#cmailto').href=`mailto:${$('#cto').value}?subject=${encodeURIComponent($('#csub').value)}&body=${encodeURIComponent($('#cbody').value)}`; };
+ upd(); ['#cto','#csub','#cbody'].forEach(id=>$(id).oninput=upd);
+}
+/* Launch roadmap progress saved by step title, so it survives changing the business type */
+const doneMap = () => Object.fromEntries(ROAD.map((r,i)=>[r.t, launch[i]?1:0]).filter(x=>x[1]));
 /* One request per action: 'once' drops a repeat while the first is still on its way; 'busy' locks the button until it settles */
 const inflight = new Set();
 function once(key, fn){ if(inflight.has(key)){ toast('Already on its way…'); return Promise.resolve(); } inflight.add(key); return Promise.resolve().then(fn).finally(()=>inflight.delete(key)); }
@@ -1941,7 +1971,7 @@ function contactModal(i){
   <div class="sum"><b>What ${esc(first)} told us at onboarding</b><dl><dt>Japanese</dt><dd>${esc(m.sum[0])}</dd><dt>Strengths</dt><dd>${esc(m.sum[1])}</dd><dt>Finds hardest</dt><dd>${esc(m.sum[2])}</dd><dt>${t('dept')}</dt><dd>${dname(m.d)}</dd></dl></div>
   <label for="msub">Subject</label><input class="inp" id="msub" value="${esc(subj)}">
   <label for="mbody">Message</label><textarea class="inp" id="mbody">${esc(body)}</textarea>
-  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="sendmail" data-i="${i}">Send email</button><button class="btn sec" data-act="copymail">Copy message</button><a class="btn txt" id="mailto" href="#">Open in my email app</a></div>
+  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="sendmail" data-i="${i}">${canGmail()?'Send from my Gmail':'Send email'}</button><button class="btn sec" data-act="copymail">Copy message</button><a class="btn txt" id="mailto" href="#">Open in my email app</a></div>
   <label>Or book a 1-on-1 (adds to both calendars)</label><div class="slots">${(LIVE()&&Object.keys(SLOTISO).length?SLOTS:['Thu 16:30','Fri 10:00','Fri 15:00','Mon 9:30']).map(s=>`<button class="chip" data-slot="${s}">${s}</button>`).join('')}</div>
   <div class="row"><button class="btn txt" data-act="close">Close</button></div>`);
  const upd=()=>{ $('#mailto').href=`mailto:${m.e}?subject=${encodeURIComponent($('#msub').value)}&body=${encodeURIComponent($('#mbody').value)}`; };
@@ -2005,10 +2035,10 @@ document.addEventListener('click', e=>{
   case 'contact': contactModal(+d.i); break;
   case 'copyaddr': navigator.clipboard.writeText(TEAM[d.i].e).then(()=>toast('Address copied'),()=>toast(TEAM[d.i].e)); break;
   case 'copymail': navigator.clipboard.writeText(`Subject: ${$('#msub').value}\n\n${$('#mbody').value}`).then(()=>toast('Message copied'),()=>toast('Could not copy; select the text instead')); break;
-  case 'sendmail': closeModal(); toast(`Email to ${TEAM[d.i].e} sent through WaWay (demo)`); break;
+  case 'sendmail': if(canGmail()){ const m=TEAM[+d.i]; gmailSend(b,{to:m.e, subject:$('#msub').value, body:$('#mbody').value}).then(ok=>{ if(ok) closeModal(); }); break; } closeModal(); toast(`Email to ${TEAM[d.i].e} sent through WaWay (demo)`); break;
   case 'invite': if(LIVE()){ openModal(`<h2 style="font-size:22px;font-weight:900">Invite team member</h2><label for="in_n">Name</label><input class="inp" id="in_n"><label for="in_e">Work email</label><input class="inp" id="in_e" type="email"><label for="in_d">${t('dept')}</label><select class="sel" id="in_d">${DEPTS.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select><p class="note">They sign in with this email (Google or password) and join your workspace automatically.</p><div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="inviteSave">Save invite</button></div>`); break; } toast('Invite link created; new members answer the onboarding questions first (demo)'); break;
   case 'intro': if(!INTROS.includes(+d.i)) INTROS.push(+d.i); toast(`Introduction to ${TALENT[d.i].i} requested via our recruiting partner (demo)`); b.textContent='Requested ✓'; b.disabled=true; break;
-  case 'tick': { const i=+d.i; launch[i]=launch[i]?0:1; if(launch[i]){ const nx=launch.indexOf(0); if(nx>=0) rmSel=nx; } render(); const el=document.getElementById('rdet'); if(el&&page==='roadmap') el.scrollIntoView({behavior:'smooth',block:'center'}); break; }
+  case 'tick': { const i=+d.i; launch[i]=launch[i]?0:1; if(LIVE()) WA.updateCompany({launch_done:doneMap()}).catch(x=>{ launch[i]=launch[i]?0:1; render(); toast('Could not save that step. Check your connection and try again.'); }); if(launch[i]){ const nx=launch.indexOf(0); if(nx>=0) rmSel=nx; } render(); const el=document.getElementById('rdet'); if(el&&page==='roadmap') el.scrollIntoView({behavior:'smooth',block:'center'}); break; }
   case 'partner': toast('A licensed partner will contact you within 2 business days (demo)'); break;
   case 'assignOpen': assignModal(); break;
   case 'close': closeModal(); break;
@@ -2016,9 +2046,13 @@ document.addEventListener('click', e=>{
   case 'findpro': expT=d.pt; expQ=''; go('experts'); break;
   case 'askc': go('concierge'); ask(d.q); break;
   case 'bookOpen': bookModal(); break;
-  case 'bookSend': if(LIVE()&&SLOTISO[bookSlot]){ const e2=exp(expId), slot=bookSlot, body=$('#bbody').value, subj=$('#bsub').value; closeModal(); once('book:'+e2.id+slot, ()=>WA.createEvent({summary:'Consultation · '+e2.n, description:subj+'\n\n'+body, startISO:SLOTISO[slot], location:e2.addr||e2.area})).then(ev=>ev&&WA.saveBooking({expert_id:e2.id, starts_at:SLOTISO[slot], mode:bookMode, subject:subj, body, calendar_event_id:ev&&ev.id})).then(()=>{ addCase(e2.id,slot,bookMode); toast('Added to your Google Calendar. Send the email to the office to confirm.'); bookSlot=null; go('cases'); }).catch(e=>toast(e.message)); break; }
+  case 'bookSend': if(LIVE()&&SLOTISO[bookSlot]){ const e2=exp(expId), slot=bookSlot, body=$('#bbody').value, subj=$('#bsub').value; closeModal(); once('book:'+e2.id+slot, ()=>WA.createEvent({summary:'Consultation · '+e2.n, description:subj+'\n\n'+body, startISO:SLOTISO[slot], location:e2.addr||e2.area})).then(ev=>ev&&WA.saveBooking({expert_id:e2.id, starts_at:SLOTISO[slot], mode:bookMode, subject:subj, body, calendar_event_id:ev&&ev.id})).then(()=>{ addCase(e2.id,slot,bookMode); bookSlot=null; toast('Added to your Google Calendar'); composeModal({to:e2.email||'', subject:subj, body, title:'Send your request to '+e2.n, note:e2.email?'':'Add the office email address (from their website) before sending.', after:()=>go('cases')}); }).catch(e=>toast(e.message)); break; }
   { const e2=exp(expId); addCase(expId,bookSlot,bookMode); closeModal(); toast(`Request sent to ${e2.n} for ${bookSlot} (demo). Added to Cases.`); bookSlot=null; go('cases'); break; }
-  case 'cardok': { const c=chat[+d.i].card; addCase(c.expert_id,c.slot,c.mode||'Online'); c.sent=1; paintChat(); toast(`Request sent to ${exp(c.expert_id).n} (demo). Added to Cases.`); break; }
+  case 'cardok': { const c=chat[+d.i].card, e2=exp(c.expert_id)||{n:c.expert_id}; composeModal({to:e2.email||'', subject:c.subject||'', body:`${c.body_ja||''}${c.body_ja&&c.body_en?'\n\n———\n\n':''}${c.body_en||''}`, title:'Send to '+e2.n, note:e2.email?'':'Add the office email address (from their website) before sending.', after:()=>{ addCase(c.expert_id,c.slot,c.mode||'Online'); c.sent=1; paintChat(); toast('Added to Cases'); }}); break; }
+  case 'composeSend': { const to=$('#cto').value, subject=$('#csub').value, body=$('#cbody').value;
+    if(!canGmail()){ closeModal(); toast('Demo: email to '+(to||'the office')+' not sent'); if(composeAfter) composeAfter(); composeAfter=null; break; }
+    gmailSend(b,{to,subject,body}).then(ok=>{ if(ok){ closeModal(); if(composeAfter) composeAfter(); composeAfter=null; } }); break; }
+  case 'composeCopy': navigator.clipboard.writeText(`To: ${$('#cto').value}\nSubject: ${$('#csub').value}\n\n${$('#cbody').value}`).then(()=>toast('Email copied'),()=>toast('Could not copy; select the text instead')); break;
   case 'cardcopy': { const c=chat[+d.i].card; navigator.clipboard.writeText(`${c.subject}\n\n${c.body_ja||''}\n\n${c.body_en||''}`).then(()=>toast('Email copied'),()=>toast('Could not copy')); break; }
   case 'carddel': chat.splice(+d.i,1); paintChat(); break;
   case 'permdone': stage='app'; page=homePage(); startNav(); render(); window.scrollTo(0,0);
@@ -2062,7 +2096,7 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('input', e=>{
  const x=e.target;
- if(x.dataset.bizsel!==undefined){ applyBiz(x.value); toast('Roadmap updated for '+bizBy(x.value)[2]); render(); return; }
+ if(x.dataset.bizsel!==undefined){ applyBiz(x.value); if(LIVE()) WA.updateCompany({biz:x.value}).catch(e=>toast(e.message)); toast('Roadmap updated for '+bizBy(x.value)[2]); render(); return; }
  if(x.dataset.su){ su[x.dataset.su]=x.value; const nb=[...document.querySelectorAll('[data-act=sunext]')].pop(); if(nb) { const id=suFlow()[suStep]; nb.disabled = id==='acct' ? !(su.me.trim()&&/\S+@\S+\.\S+/.test(su.email)) : (id==='co'&&product!=='launch') ? !su.name.trim() : nb.disabled; } return; }
  if(x.dataset.inv!==undefined){ invites[+x.dataset.inv][x.dataset.f]=x.value; return; }
  if(x.id==='qtext'){ ans.from=x.value; const nb=document.querySelector('[data-ob="next"]'); if(nb) nb.disabled=!x.value.trim(); }
