@@ -1037,9 +1037,8 @@ function paintOb(){
  const box=$('#obox'), total=Q.length;
  if(obStep===-1){
   box.innerHTML = `<div class="logo" style="width:150px" aria-hidden="true"></div>
-  <h1 class="qh" style="text-align:center;margin-top:18px">${t('obTitle')}</h1><p class="lead" style="margin-top:6px">${t('obIntro')}</p>
-  <div class="langs">${LANGS.map(([k,n])=>`<button class="lg" data-lang="${k}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div>
-  <button class="btn full" data-ob="next">${t('start')}</button><p class="priv"><span aria-hidden="true">🔒</span>${t('privacy')}</p>`;
+  <h1 class="qh" style="text-align:center;margin-top:18px">${t('obTitle')}</h1><p class="lead" style="margin-top:6px">${t('obIntro')} ${t('privacy')}</p>
+  <button class="btn full" data-ob="next">${t('start')}</button>`;
   return;
  }
  if(obStep===total){
