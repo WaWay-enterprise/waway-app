@@ -999,10 +999,12 @@ const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='al
 /* ---------- login ---------- */
 let langPicked=false, rolePicked=false;
 function introScroll(){
- const h=$('#ihero'), inn=$('#iin'); if(!h||stage!=='login'||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const h=$('#ihero'), inn=$('#iin'); if(!h||!inn||stage!=='login') return;
  const p=Math.min(1,Math.max(0,scrollY/(h.offsetHeight-innerHeight||1)));
+ // The logo always fades out and hides. With "reduce motion" on, it fades without zooming.
  inn.style.animation='none';
- inn.style.transform=`scale(${1-.25*p}) translateY(${-60*p}px)`; inn.style.opacity=String(Math.max(0,1-p*1.7));
+ inn.style.transform = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : `scale(${1-.25*p}) translateY(${-60*p}px)`;
+ inn.style.opacity=String(Math.max(0,1-p*1.7));
  const cue=document.querySelector('.scrollcue'); if(cue) cue.style.opacity=String(Math.max(0,1-p*4));
  inn.closest('.istick').classList.toggle('gone', p>=.6);
 }
