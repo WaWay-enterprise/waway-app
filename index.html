@@ -413,6 +413,24 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 @media(max-width:900px){.dir .map{order:-1;position:static}.dir{display:flex;flex-direction:column}#gmap{height:300px!important}}
 .road .node-wrap{transform:translateX(calc(var(--x) * var(--k,1)))}
 @media(max-width:520px){.road{--k:.55}.road .ntitle{max-width:150px}}
+.hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.planchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);color:var(--ai);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.planchip:hover{border-color:var(--ai)}
+.hubsec{font-size:18px;margin:6px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.hubsec small{font-size:13px;color:var(--soft);font-weight:500}
+.hubcard .plantag{align-self:flex-start;position:relative;z-index:2}
+.hubcard.mini{min-height:0!important;height:auto!important;flex-direction:row;align-items:center;gap:14px;padding:16px}.hubcard.mini .hic{margin:0!important;border:0}.hubcard.mini h2{font-size:17px;margin:0}.hubcard.mini p{margin:2px 0 6px;font-size:14px}.hubcard.mini div{flex:1;text-align:left}
+.xtras{margin-top:0}.grid+.hubsec{margin-top:26px}
+.prodic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ai);color:#fff;font-size:14px;margin-right:8px;vertical-align:middle}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tier{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--paper)}
+.tier.pop{border:2px solid var(--shu)}.tier.cur{background:var(--aiPale,#eef0f5)}
+.tier b{font-size:18px}.tier .price{font-size:24px;font-weight:900;color:var(--ai)}.tier .price small{font-size:13px;font-weight:500;color:var(--soft)}
+.tier p{margin:0;color:var(--soft);font-size:14px}.tier ul{margin:4px 0 8px;padding-left:18px;font-size:14px;flex:1}.tier .tag,.tier .btn{align-self:flex-start}
+.upsell{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:var(--shu);margin-bottom:16px}.upsell .grow{display:flex;flex-direction:column;gap:2px}.upsell .grow span{color:var(--soft);font-size:14px}
+.rdet .upsell{margin:12px 0 0}
+.recs{margin-bottom:18px}.rec{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.rec .tag{align-self:flex-start}
+.holwarn{margin-top:8px;background:#FBEDEA;border-left:4px solid var(--shu);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}.holwarn b{color:var(--shu);font-size:14px}.holwarn span{font-size:13px;color:var(--soft)}
+.chip.holchip{border-color:var(--shu);color:var(--shu)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9;overflow-y:auto}
 .modal.on{display:grid}
 .mbox{background:var(--paper);border-radius:20px;padding:22px;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto}
@@ -616,11 +634,39 @@ const DOCS = [
  {id:'rousai',c:'Labour',n:'Labour insurance notice',jp:'労働保険 保険関係成立届'},
  {id:'licence',c:'Licences',n:'Trading or business licence (if your industry needs one)',jp:'営業許可証',orig:1,stamp:1}
 ];
+
+/* ---------- Japanese public holidays: official Cabinet Office list via /api/holidays (built-in copy as fallback) ---------- */
+const HOL_EN = {'元日':"New Year's Day",'成人の日':'Coming of Age Day','建国記念の日':'National Foundation Day','天皇誕生日':"Emperor's Birthday",'春分の日':'Vernal Equinox Day','昭和の日':'Shōwa Day','憲法記念日':'Constitution Day','みどりの日':'Greenery Day','こどもの日':"Children's Day",'海の日':'Marine Day','山の日':'Mountain Day','敬老の日':'Respect for the Aged Day','秋分の日':'Autumnal Equinox Day','スポーツの日':'Sports Day','文化の日':'Culture Day','勤労感謝の日':'Labour Thanksgiving Day','休日':'Substitute holiday'};
+const HOL_BUILTIN = '2026-01-01 元日|2026-01-12 成人の日|2026-02-11 建国記念の日|2026-02-23 天皇誕生日|2026-03-20 春分の日|2026-04-29 昭和の日|2026-05-03 憲法記念日|2026-05-04 みどりの日|2026-05-05 こどもの日|2026-05-06 休日|2026-07-20 海の日|2026-08-11 山の日|2026-09-21 敬老の日|2026-09-22 休日|2026-09-23 秋分の日|2026-10-12 スポーツの日|2026-11-03 文化の日|2026-11-23 勤労感謝の日|2027-01-01 元日|2027-01-11 成人の日|2027-02-11 建国記念の日|2027-02-23 天皇誕生日|2027-03-21 春分の日|2027-03-22 休日|2027-04-29 昭和の日|2027-05-03 憲法記念日|2027-05-04 みどりの日|2027-05-05 こどもの日|2027-07-19 海の日|2027-08-11 山の日|2027-09-20 敬老の日|2027-09-23 秋分の日|2027-10-11 スポーツの日|2027-11-03 文化の日|2027-11-23 勤労感謝の日'.split('|').map(x=>{const [date,ja]=x.split(' ');return {date,ja,en:HOL_EN[ja]||ja};});
+const yearEnd = ys => ys.map(y=>({from:`${y}-12-29`,to:`${y+1}-01-03`,ja:'年末年始（官公庁は休み）',en:'Year-end holidays: government offices closed (banks closed 31 Dec – 3 Jan)'}));
+let HOL = {src:'Cabinet Office of Japan (内閣府)', live:false, list:HOL_BUILTIN, closures:yearEnd([2025,2026,2027])};
+const p2 = n => String(n).padStart(2,'0');
+const isoD = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const MONS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD = d => d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','');
+function dayInfo(d){ const iso=isoD(d), h=HOL.list.find(x=>x.date===iso), c=HOL.closures.find(x=>iso>=x.from&&iso<=x.to), wd=d.getDay(), wk=wd===0||wd===6;
+ return {iso,h,c,wk,closed:!!(h||c||wk),label:h?`${h.en} (${h.ja})`:c?c.en:wk?(wd?'Saturday':'Sunday'):''}; }
+function parseWhen(s){ const now=new Date(); now.setHours(0,0,0,0); if(/^Today/i.test(s)) return now; if(/^Tomorrow/i.test(s)){ now.setDate(now.getDate()+1); return now; }
+ const m=String(s).match(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/); if(!m) return null;
+ const d=new Date(now.getFullYear(),MONS.indexOf(m[2]),+m[1]); if(now-d>60*864e5) d.setFullYear(d.getFullYear()+1); return d; }
+function nextOpen(d){ const x=new Date(d); do x.setDate(x.getDate()+1); while(dayInfo(x).closed); return x; }
+function closedWarn(when){ const d=parseWhen(when); if(!d) return ''; const i=dayInfo(d); if(!i.closed) return '';
+ return `<div class="holwarn"><b>⚠ Closed that day: ${esc(i.label)}</b><span>Public offices and banks are closed. Next open day: ${fmtD(nextOpen(d))}</span></div>`; }
+function upcomingHol(n=6){ const today=isoD(new Date());
+ const ev=[...HOL.list.filter(h=>h.date>=today).map(h=>({from:h.date,to:h.date,en:h.en,ja:h.ja})),...HOL.closures.filter(c=>c.to>=today)];
+ ev.sort((a,b)=>a.from<b.from?-1:1);
+ return ev.filter(e=>!ev.some(o=>o!==e&&o.from<=e.from&&o.to>=e.to&&o.from!==o.to&&e.from===e.to)).slice(0,n); }
+const dLabel = e => { const a=new Date(e.from+'T00:00'), b=new Date(e.to+'T00:00'); return e.from===e.to?fmtD(a):`${fmtD(a)} – ${fmtD(b)}`; };
+const holRow = e => `<div class="ev"><time>${dLabel(e)}</time><span>${esc(e.en)}<span class="k">${esc(e.ja)}</span></span></div>`;
+const holSrc = () => `<p class="note" style="margin:8px 0 0">Source: official list of the ${HOL.src}${HOL.live?', updated daily':' (built-in copy)'}. Offices may have their own closed days: check before you go.</p>`;
+function refreshSlots(){ if(Object.keys(SLOTISO||{}).length) return; const times=['10:00','14:00','11:00','16:00'], out=[]; let d=new Date(); d.setHours(0,0,0,0); while(out.length<4){ d=nextOpen(d); out.push(`${fmtD(d)} · ${times[out.length]}`); } SLOTS.length=0; SLOTS.push(...out); }
+function skippedClosed(){ if(!SLOTS.length) return []; const last=parseWhen(SLOTS[SLOTS.length-1]); if(!last) return []; const today=isoD(new Date()), to=isoD(last); return upcomingHol(20).filter(e=>e.from>today&&e.from<=to); }
+async function loadHolidays(){ try{ const r=await fetch('/api/holidays'); if(!r.ok) return; const j=await r.json(); if(j.holidays&&j.holidays.length){ HOL={src:j.source||HOL.src,live:true,list:j.holidays,closures:j.closures||HOL.closures}; refreshSlots(); if(stage==='app') render(); } }catch(e){} }
 const VISITS = [
  {place:'Legal Affairs Bureau',ll:{lat:35.6937,lng:139.7537},when:'Today · 14:00',why:'Company registration',docs:['articles','inkan','seal','deposit','pass']},
  {place:'Aoba Gyoseishoshi Office (Shinjuku)',when:'Thu 10 Dec · 10:00',why:'Visa documents check',docs:['pass','cv','degree','plan','planrev','funds','lease','jlpt']},
  {place:'Bank: corporate account',when:'Mon 14 Dec · 11:00',why:'Open the company account',docs:['touki','inkan','seal','pass','plan','lease']},
- {place:'Tax office',when:'Fri 18 Dec',why:'Notice of incorporation',docs:['setsuritsu','touki','articles']}
+ {place:'Tax office',when:'Tue 29 Dec',why:'Notice of incorporation',docs:['setsuritsu','touki','articles']}
 ];
 const FILES = {pass:{name:'passport_scan.pdf',date:'1 Dec'},cv:{name:'CV_Valeria_G.pdf',date:'1 Dec'},plan:{name:'business_plan_v3.pdf',date:'5 Dec'},lease:{name:'office_lease_Shibuya.pdf',date:'3 Dec'},articles:{name:'teikan_notarised.pdf',date:'5 Dec'},degree:{name:'MBA_certificate.pdf',date:'1 Dec'}};
 function docRow(d){
@@ -820,7 +866,21 @@ const HUBS = {
 };
 const PAGEHUB = {home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch',talent:'talent',intros:'talent',events:'network',places:'network',trips:'network'};
 const INTROS = [];
-let SEATS = 10; const PRICE = 99;
+let SEATS = 10; const PRICE = 14800;
+const yen = n => '¥'+n.toLocaleString('en-US');
+/* Two products, billed separately: Etiquette (per seat, yearly) and Launch (Free / Pro / Complete) */
+const LTIERS = [
+ ['free','Free',0,'','Your general roadmap and document checklist',['General roadmap for every business','Document checklist and uploads','Holiday and office-closure calendar','Directory of professionals and free public centres']],
+ ['pro','Pro',4980,'/ month','Roadmap tailored to your business, with the AI concierge',['Everything in Free','Licence steps for your type of business','AI concierge in any language','Appointment planner with closed-day warnings']],
+ ['complete','Complete',98000,'one-time','Pro, plus verified professionals and a human check',['Everything in Pro for 12 months','Professionals recommended for your business','Human review of your documents before each appointment','Priority support in English and Spanish']]
+];
+const PLAN = {launch:'pro'};
+const tierIx = k => LTIERS.findIndex(x=>x[0]===k);
+const hasL = k => tierIx(PLAN.launch)>=tierIx(k);
+const tierName = k => LTIERS[tierIx(k)][1];
+const tierCards = () => `<div class="tiers">${LTIERS.map(([k,n,pr,per,d,f])=>`<div class="tier ${PLAN.launch===k?'cur':''} ${k==='pro'?'pop':''}">${k==='pro'?'<span class="tag t-shu">Most popular</span>':''}<b>${n}</b><div class="price">${pr?yen(pr):'¥0'} <small>${per}</small></div><p>${d}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${PLAN.launch===k?'<span class="tag t-ok">Your plan</span>':`<button class="btn ${k==='pro'?'':'sec'} sm" data-ltier="${k}">${tierIx(k)>tierIx(PLAN.launch)?'Upgrade to':'Switch to'} ${n}</button>`}</div>`).join('')}</div>`;
+const upsell = (k,what) => `<div class="card upsell"><span class="pic" aria-hidden="true">⛩</span><div class="grow"><b>${what} is part of Launch ${tierName(k)}</b><span>You are on Launch ${tierName(PLAN.launch)}. Plans are billed separately from Etiquette.</span></div><button class="btn sm" data-act="plans">See Launch plans</button></div>`;
+const planChip = h => h==='launch' ? `<button class="planchip" data-act="plans"><span aria-hidden="true">⛩</span>Launch · ${tierName(PLAN.launch)}</button>` : `<button class="planchip" data-page="settings"><span aria-hidden="true">礼</span>Etiquette · ${SEATS} seats</button>`;
 const today = () => new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 let perms = {loc:null,mic:null,notif:null};
 function nav(){
@@ -1004,12 +1064,15 @@ const views = {
   <section class="card"><h3>Your business</h3><p class="note" style="margin-top:0">Changes the licence steps in your roadmap. Steps you already finished stay done.</p>
    <label class="fl" for="setbiz">Type of business</label><select class="sel inp" id="setbiz" data-bizsel>${BIZ.map(b=>`<option value="${b[0]}" ${b[0]===CO.biz?'selected':''}>${b[1]} ${b[2]}</option>`).join('')}</select>
    <button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button></section>
-  <section class="card"><h3>Plan and payments</h3>
-   <div class="sum" style="margin-top:0"><dl><dt>Plan</dt><dd>WaWay Business · $${PRICE} per seat per year</dd><dt>Seats</dt><dd>${TEAM.length} used of ${SEATS}</dd><dt>Yearly total</dt><dd><b>$${(SEATS*PRICE).toLocaleString('en-US')}</b></dd></dl></div>
+  <section class="card"><h3><span class="prodic" aria-hidden="true">礼</span>Etiquette plan</h3><p class="note" style="margin-top:0">Team training. Billed yearly, per seat.</p>
+   <div class="sum" style="margin-top:0"><dl><dt>Plan</dt><dd>WaWay Etiquette · ${yen(PRICE)} per seat per year</dd><dt>Seats</dt><dd>${TEAM.length} used of ${SEATS}</dd><dt>Yearly total</dt><dd><b>${yen(SEATS*PRICE)}</b></dd></dl></div>
    <div class="seats"><span>Seats</span><button class="btn sec sm" data-act="seatminus" aria-label="Remove a seat">−</button><b>${SEATS}</b><button class="btn sec sm" data-act="seatplus" aria-label="Add a seat">+</button></div>
-   <div class="drow"><span class="pic" aria-hidden="true">💳</span><div class="grow"><b>Payment method</b><span>No card added yet</span></div><button class="btn sm" data-act="paymethod">Add payment method</button></div>
-   <div class="drow"><span class="pic" aria-hidden="true">🧾</span><div class="grow"><b>Invoices</b><span>No invoices yet. They will include your company name and tax details.</span></div></div>
-   <p class="note">Payments will be processed by Stripe. WaWay never stores card numbers.</p>
+  </section>
+  <section class="card setwide" id="launchplan"><h3><span class="prodic" aria-hidden="true">⛩</span>Launch plan</h3><p class="note" style="margin-top:0">Company, visa and licences. Billed separately from Etiquette.</p>${tierCards()}</section>
+  <section class="card"><h3>Billing</h3>
+   <div class="drow"><span class="pic" aria-hidden="true">💳</span><div class="grow"><b>Payment method</b><span>No card added yet. One card can pay for both products.</span></div><button class="btn sm" data-act="paymethod">Add payment method</button></div>
+   <div class="drow"><span class="pic" aria-hidden="true">🧾</span><div class="grow"><b>Invoices</b><span>Separate invoices for Etiquette and Launch, with your company name and tax details.</span></div></div>
+   <p class="note">Payments will be processed by Stripe. WaWay never stores card numbers. Demo: changing plans takes no payment.</p>
   </section>
   <section class="card setwide"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Employees</h3><span class="tag t-ai">${TEAM.length} of ${SEATS} seats</span></div>
    <div style="margin-top:8px">${TEAM.length?TEAM.map((m,i)=>`<div class="emp"><span class="av">${esc(m.n[0])}</span><div class="grow"><b>${esc(m.n)}</b><span>${esc(m.e)}${m.emailUpd?` · <span class="tag t-ai">Email updated ${esc(m.emailUpd)}</span>`:''}</span>${(m.hist||[]).length?`<span class="hist">${m.hist.map(h=>`${esc(h.date)}: ${dname(h.from)} → ${dname(h.to)}`).join(' · ')}</span>`:''}</div>
@@ -1052,7 +1115,7 @@ const views = {
   }
   if(!TEAM.length) return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette.</p></div></div><div class="card empty" style="padding:32px"><b style="color:var(--ink)">Invite your team to start</b><p>Each person answers the onboarding questions and gets the lessons for their department.</p><button class="btn" data-act="invite">Invite team member</button></div>`;
   const risk = TEAM.find(m=>m.s==='risk'), prog=Math.round(TEAM.reduce((a,m)=>a+m.p,0)/TEAM.length);
-  return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette.</p></div><button class="btn" data-act="assignOpen">${t('assign')}</button></div>
+  return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette.</p></div><div class="hbtns">${planChip('etiquette')}<button class="btn" data-act="assignOpen">${t('assign')}</button></div></div>
   ${risk?`<div class="alert"><span class="av" style="background:var(--paper);color:var(--shu)">!</span><div><b>${esc(risk.n)} may be at risk of leaving</b><br><span style="font-size:14px">${esc(risk.why)}. If they are your required full-time local hire, losing them affects your visa renewal.</span></div><button class="btn sm" data-act="contact" data-i="${TEAM.indexOf(risk)}">${t('contact')} ${esc(risk.n.split(' ')[0])}</button></div>`:''}
   <div class="grid g3">
    <div class="card stat"><b>${prog}%</b><span>Average team progress</span><div class="meter"><i style="width:${prog}%"></i></div></div>
@@ -1124,19 +1187,21 @@ const views = {
    ['network','events',`${NETEVENTS.length}`,'Events picked for your departments',TRIPS.length?`${TRIPS.length} team trip${TRIPS.length>1?'s':''} planned`:'No team trips yet','t-ai']
   ].filter(c=>CO.goals.includes(c[0]));
   return `<div class="head"><div><h1>Good morning, ${esc(CO.first)}</h1><p>${esc(CO.name)} · ${esc(CO.stage)} · choose what you want to work on.</p></div></div>
-  <div class="grid ${C.length>3||C.length===2?'g2':'g3'}">${C.map(c=>`<button class="hubcard" data-hub="${c[0]}"><span class="hubimg">${img(PH(HUBIMG[c[0]]))}</span><span class="hic" aria-hidden="true">${HUBS[c[0]].ic}</span><h2>${t(c[0])}</h2><p>${HUBS[c[0]].d}</p><div class="stat"><b>${c[2]}</b><span>${c[3]}</span></div><span class="tag ${c[5]}">${esc(c[4])}</span><span class="go">${t('open')} →</span></button>`).join('')}</div>`;
+  ${(()=>{ const P=C.filter(c=>c[0]==='etiquette'||c[0]==='launch'), X=C.filter(c=>c[0]!=='etiquette'&&c[0]!=='launch'), plan=k=>k==='launch'?`<span class="tag t-ai plantag">⛩ Launch ${tierName(PLAN.launch)}</span>`:`<span class="tag t-ai plantag">礼 ${SEATS} seats · yearly</span>`, cardH=c=>`<button class="hubcard" data-hub="${c[0]}"><span class="hubimg">${img(PH(HUBIMG[c[0]]))}</span><span class="hic" aria-hidden="true">${HUBS[c[0]].ic}</span>${plan(c[0])}<h2>${t(c[0])}</h2><p>${HUBS[c[0]].d}</p><div class="stat"><b>${c[2]}</b><span>${c[3]}</span></div><span class="tag ${c[5]}">${esc(c[4])}</span><span class="go">${t('open')} →</span></button>`;
+   return `${P.length?`<h3 class="hubsec">Your products <small>Each has its own plan and billing</small></h3><div class="grid ${P.length===2?'g2':''}">${P.map(cardH).join('')}</div>`:''}${X.length?`<h3 class="hubsec">Included with any plan</h3><div class="grid g2 xtras">${X.map(c=>`<button class="hubcard mini" data-hub="${c[0]}"><span class="hic" aria-hidden="true">${HUBS[c[0]].ic}</span><div><h2>${t(c[0])}</h2><p>${HUBS[c[0]].d}</p><span class="tag ${c[5]}">${esc(c[4])}</span></div><span class="go">→</span></button>`).join('')}</div>`:''}`; })()}`;
  },
  launchhome(){
   const n=launch.indexOf(0), v=VISITS[0], vr=v.docs.filter(id=>FILES[id]).length, up=DOCS.filter(d=>FILES[d.id]).length, done=launch.filter(Boolean).length;
-  return `<div class="head"><div><h1>${t('launch')}</h1><p>Company, visa and paperwork, step by step.</p></div><button class="btn" data-page="concierge">${t('concierge')}</button></div>
-  <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px;border-color:var(--ai)"><span class="av" aria-hidden="true">⌖</span><div class="grow"><b>${esc(v.when)} · ${esc(v.place)}</b><span>${esc(v.why)} · ${vr} of ${v.docs.length} documents ready</span></div><button class="btn sm" data-act="arrive" data-i="0">What to bring</button></div>
+  return `<div class="head"><div><h1>${t('launch')}</h1><p>Company, visa and paperwork, step by step.</p></div><div class="hbtns">${planChip('launch')}${hasL('pro')?`<button class="btn" data-page="concierge">${t('concierge')}</button>`:''}</div></div>
+  <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px;border-color:var(--ai)"><span class="av" aria-hidden="true">⌖</span><div class="grow"><b>${esc(v.when)} · ${esc(v.place)}</b><span>${esc(v.why)} · ${vr} of ${v.docs.length} documents ready</span>${closedWarn(v.when)}</div><button class="btn sm" data-act="arrive" data-i="0">What to bring</button></div>
   <div class="grid g3">
    <div class="card stat"><b>${done}/${ROAD.length}</b><span>Roadmap steps done</span><div class="meter"><i style="width:${done/ROAD.length*100}%"></i></div></div>
    <div class="card stat"><b>${up}/${DOCS.length}</b><span>Documents uploaded</span><div class="meter"><i style="width:${up/DOCS.length*100}%;background:var(--ok)"></i></div></div>
    <div class="card stat"><b>${CASES.length}</b><span>Open cases with professionals</span><div class="meter"><i style="width:100%;background:var(--amb)"></i></div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-   <div class="card"><h3>Licences for your business</h3><p class="note" style="margin-top:0">${bizBy(CO.biz)[1]} ${esc(bizBy(CO.biz)[2])}</p>${ROAD.map((r,i)=>r.p.startsWith('7')?`<div class="ev"><time>${launch[i]?'✓':PROS[r.w][1]}</time><span>${esc(r.t)}<span class="k">${PROS[r.w][0]}</span></span></div>`:'').join('')}<button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button></div>
+   <div class="card"><h3>Licences for your business ${hasL('pro')?'':'<span class="tag t-amb">🔒 Pro</span>'}</h3><p class="note" style="margin-top:0">${bizBy(CO.biz)[1]} ${esc(bizBy(CO.biz)[2])}</p>${ROAD.map((r,i)=>r.p.startsWith('7')?`<div class="ev"><time>${launch[i]?'✓':PROS[r.w][1]}</time><span>${esc(r.t)}<span class="k">${PROS[r.w][0]}</span></span></div>`:'').join('')}<button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button></div>
+   <div class="card"><h3>Holidays and office closures</h3>${upcomingHol(5).map(holRow).join('')}<button class="btn sec sm" data-act="holall" style="margin-top:10px">Full calendar</button>${holSrc()}</div>
    <div class="card"><h3>Next step</h3>${n>=0?`<p style="margin:0"><b>${esc(ROAD[n].t)}</b></p><p class="note" style="margin-top:6px">${esc(ROAD[n].d)}</p><button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button>`:'<p>All steps done.</p>'}</div>
    <div class="card"><h3>Waiting on you</h3>${CASES.filter(c=>c.tag==='t-shu'||c.tag==='t-amb').map(c=>`<div class="ev"><time>${esc(c.due)}</time><span>${esc(c.next)}<span class="k">${esc(c.title)}</span></span></div>`).join('')||'<p class="note">Nothing right now.</p>'}<button class="btn sec sm" data-page="cases" style="margin-top:10px">Open cases</button></div>
   </div>`;
@@ -1151,16 +1216,16 @@ const views = {
   const n=launch.indexOf(0), phases=[...new Set(ROAD.map(r=>r.p))], done=launch.filter(Boolean).length, b=bizBy(CO.biz);
   if(rmSel==null||rmSel>=ROAD.length) rmSel=n>=0?n:ROAD.length-1;
   const off=[0,70,105,70,0,-70,-105,-70]; let k=0;
-  const detail=i=>{const r=ROAD[i]; return `<div class="rdet" id="rdet"><div class="rdh"><span class="tag ${launch[i]?'t-ok':i===n?'t-shu':'t-ai'}">${launch[i]?'Done':i===n?'Next step':'Step '+(i+1)}</span><span class="note" style="margin:0">${esc(r.p)}</span></div>
+  const detail=i=>{const r=ROAD[i]; if(r.p.startsWith('7')&&!hasL('pro')) return `<div class="rdet" id="rdet"><span class="tag t-amb">🔒 Pro</span><h3>${esc(r.t)}</h3><p>The licence steps for ${esc(b[2].toLowerCase())}: what to file, where and who can help.</p>${upsell('pro','Licences for your business')}</div>`; return `<div class="rdet" id="rdet"><div class="rdh"><span class="tag ${launch[i]?'t-ok':i===n?'t-shu':'t-ai'}">${launch[i]?'Done':i===n?'Next step':'Step '+(i+1)}</span><span class="note" style="margin:0">${esc(r.p)}</span></div>
    <h3>${esc(r.t)}</h3><p>${esc(r.d)}</p>
    <div class="rwho"><span class="pk" aria-hidden="true">${PROS[r.w][1][0]}</span><div><b>${PROS[r.w][0]}</b><span>${PROS[r.w][2]}</span></div></div>
    <b style="font-size:14px">What to bring</b><ul>${r.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    <div class="badges"><button class="btn sm ${launch[i]?'sec':''}" data-act="tick" data-i="${i}">${launch[i]?'Mark as not done':'✓ Mark as done'}</button>${['you','wa'].includes(r.w)?'':`<button class="btn sec sm" data-act="findpro" data-pt="${r.w}">Find a ${PROS[r.w][0].toLowerCase()}</button>`}<button class="btn txt sm" data-act="askc" data-q="${esc('Explain this step simply and tell me what to prepare: '+r.t)}">Ask the concierge</button></div></div>`;};
-  return `<div class="head"><div><h1>${t('roadmap')}</h1><p>From idea to a registered company with a visa, a team and your first invoice.</p></div><button class="bizchip" data-page="settings" title="Change business type"><span aria-hidden="true">${b[1]}</span>${esc(b[2])}</button></div>
+  return `<div class="head"><div><h1>${t('roadmap')}</h1><p>From idea to a registered company with a visa, a team and your first invoice.</p></div><div class="hbtns">${planChip('launch')}<button class="bizchip" data-page="settings" title="Change business type"><span aria-hidden="true">${b[1]}</span>${esc(b[2])}</button></div></div>
   <div class="pstats"><div><b>${done}</b><span>steps done</span></div><div><b>${ROAD.length-done}</b><span>to go</span></div><div><b>${Math.round(done/ROAD.length*100)}%</b><span>to open for business</span></div></div>
   <div class="trail road">${phases.map((ph,pi)=>{const ids=ROAD.map((r,i)=>r.p===ph?i:-1).filter(i=>i>=0), dn=ids.filter(i=>launch[i]).length, [num,...rest]=ph.split(' · ');
    return `<div class="unit ${dn===ids.length?'ok':''}"><span>Stage ${num}</span><b>${esc(rest.join(' · '))}</b><em>${dn}/${ids.length}</em></div>
-   ${ids.map(i=>{const r=ROAD[i], st=launch[i]?'done':i===n?'cur':'next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="--x:${x}px">${st==='cur'?'<span class="bubble">Next</span>':''}<button class="node rnode ${st} ${i===rmSel?'sel':''}" data-rsel="${i}" aria-expanded="${i===rmSel}" aria-label="${esc(r.t)} (${st==='done'?'done':st==='cur'?'next step':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':PROS[r.w][1][0]}</span></button><span class="ntitle">${esc(r.t)}</span></div>${i===rmSel?detail(i):''}`;}).join('')}`;}).join('')}
+   ${ids.map(i=>{const r=ROAD[i], st=launch[i]?'done':i===n?'cur':'next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="--x:${x}px">${st==='cur'?'<span class="bubble">Next</span>':''}<button class="node rnode ${st} ${i===rmSel?'sel':''}" data-rsel="${i}" aria-expanded="${i===rmSel}" aria-label="${esc(r.t)} (${st==='done'?'done':st==='cur'?'next step':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':r.p.startsWith('7')&&!hasL('pro')?'🔒':PROS[r.w][1][0]}</span></button><span class="ntitle">${esc(r.t)}</span></div>${i===rmSel?detail(i):''}`;}).join('')}`;}).join('')}
    <div class="node-wrap"><span class="hanko big" aria-hidden="true">Open for<br>business</span><span class="ntitle">${n<0?'Every step done. おめでとう!':'Finish every stage to open for business'}</span></div>
   </div>
   <p class="note">Node letters show who does each step: 行 gyoseishoshi, 司 judicial scrivener, 税 tax accountant, 社 labour consultant, 弁 lawyer, 公 public centre, 自 you. General information, not legal advice. Rules change; confirm your case with a licensed professional.</p>`;
@@ -1169,6 +1234,10 @@ const views = {
   const list=EXPERTS.filter(e=>(expT==='all'||e.t===expT)&&(expLang==='all'||e.langs.includes(expLang))&&(!expFF||e.ff)&&(!expQ||(e.n+' '+e.area+' '+e.svc.join(' ')).toLowerCase().includes(expQ.toLowerCase())));
   if(window.WA&&WA.me) list.sort((a,b)=>(WA.km(a.id)??1e9)-(WA.km(b.id)??1e9));
   return `<div class="head"><div><h1>${t('experts')}</h1><p>Foreigner-friendly professionals and free public centres in Tokyo.</p></div><button class="btn sec" data-page="guide">How to visit a professional</button></div>
+  ${(()=>{ if(!hasL('complete')) return `<div class="card upsell"><span class="pic" aria-hidden="true">★</span><div class="grow"><b>Get professionals matched to your business</b><span>Launch Complete recommends verified experts for your next steps as ${esc(bizBy(CO.biz)[2].toLowerCase())}, and checks your documents before each visit.</span></div><button class="btn sm" data-act="plans">See Launch plans</button></div>`;
+    const need=[...new Set(ROAD.filter((r,i)=>!launch[i]).map(r=>r.w))].filter(w=>!['you','wa'].includes(w));
+    const rec=need.map(w=>EXPERTS.filter(e=>e.t===w&&!e.pub).sort((a,b)=>(b.ff?1:0)-(a.ff?1:0))[0]).filter(Boolean).slice(0,3);
+    return rec.length?`<h3 class="hubsec">Recommended for ${esc(bizBy(CO.biz)[2].toLowerCase())} <small>Matched to your next roadmap steps</small></h3><div class="grid g3 recs">${rec.map(e=>`<button class="card rec" data-exp="${e.id}"><span class="tag t-ok">★ Recommended</span><b>${esc(e.n)}</b><span>${PROS[e.t][0]} · ${esc(e.area)}</span><span class="note" style="margin:0">For: ${esc((ROAD.find((r,i)=>!launch[i]&&r.w===e.t)||{t:''}).t)}</span></button>`).join('')}</div>`:''; })()}
   <div class="filters"><input class="search" id="eq" type="search" placeholder="Search: visa, registration, Shibuya…" value="${esc(expQ)}" aria-label="Search experts">
   <select class="sel" id="elang" aria-label="Language">${['all','English','Español','हिन्दी','日本語'].map(l=>`<option value="${l}" ${l===expLang?'selected':''}>${l==='all'?'Any language':l}</option>`).join('')}</select>
   <label class="tgl"><input type="checkbox" id="eff" ${expFF?'checked':''}>Foreigner-friendly only</label>${window.WA&&WA.locateMe?`<button class="btn sec sm" data-act="nearme" style="min-height:46px">${WA.me?'✓ Sorted by distance':'⌖ Near me'}</button>`:''}</div>
@@ -1192,7 +1261,7 @@ const views = {
    <div class="card"><h3>Book a consultation</h3>
     <div class="cats" role="group" aria-label="Meeting type">${['Online','In person'].map(m=>`<button class="chip" data-mode="${m}" aria-pressed="${bookMode===m}">${m}</button>`).join('')}</div>
     <p class="lbl" style="margin-top:4px">Available times (from your connected calendar)</p>
-    <div class="slots" role="group" aria-label="Times">${SLOTS.map(s=>`<button class="chip" data-bslot="${s}" aria-pressed="${bookSlot===s}">${s}</button>`).join('')}</div>
+    <div class="slots" role="group" aria-label="Times">${SLOTS.map(s=>{const dd=parseWhen(s), i=dd?dayInfo(dd):{}; return `<button class="chip ${i.closed?'holchip':''}" data-bslot="${s}" aria-pressed="${bookSlot===s}" ${i.closed?`title="${esc(i.label)}"`:''}>${s}${i.closed?' · ⚠ '+esc(i.h?i.h.en:i.c?'Year-end':'Weekend'):''}</button>`;}).join('')}</div>${skippedClosed().length?`<p class="note" style="margin:6px 0 0">Skipped because offices are closed: ${skippedClosed().map(e=>`${dLabel(e)} (${esc(e.en.split(':')[0])})`).join(', ')}.</p>`:''}
     <button class="btn full" data-act="bookOpen" ${bookSlot?'':'disabled'}>${bookSlot?'Review request for '+bookSlot:'Choose a time first'}</button>
     <button class="btn txt" data-act="askc" data-q="${esc('Write a polite first email in Japanese and English to '+e.n+' asking for a consultation about my Business Manager visa and company setup.')}" style="width:100%">Ask the concierge to write the email</button>
    </div>
@@ -1214,6 +1283,7 @@ const views = {
   <div class="card" style="margin-top:16px"><h3>Free help first</h3><p style="margin:0;color:var(--soft)">The Tokyo One-Stop Business Establishment Center (Akasaka, Shibuya, Yurakucho) handles incorporation, registration, tax, social insurance and immigration procedures in one place, with free interpretation. Reservation is requested.</p><button class="btn sec sm" data-act="findpro" data-pt="pub" style="margin-top:10px">See public centres</button></div></div></div>`;
  },
  concierge(){
+  if(!hasL('pro')) return `<div class="head"><div><h1>${t('concierge')}</h1><p>Ask anything about launching in Japan, in any language.</p></div>${planChip('launch')}</div>${upsell('pro','The AI concierge')}`;
   if(!chat.length) chat.push({r:'a',c:'こんにちは. I’m the WaWay concierge. I can explain any roadmap step, find a foreigner-friendly professional, write emails in Japanese and English, and prepare appointment requests for you to confirm.\n\nI give general information, not legal advice. For anything specific to your case, I’ll point you to a licensed professional.'});
   const sug=['What do I need for the Business Manager visa?','Find an English-speaking gyoseishoshi near Shinjuku','Write an email to a tax accountant to review my business plan','Book a consultation with a judicial scrivener this week'];
   return `<div class="head"><div><h1>${t('concierge')}</h1><p>Ask anything about launching in Japan. Nothing is sent or booked until you confirm.</p></div></div>
@@ -1236,7 +1306,7 @@ const views = {
   const cats=[...new Set(DOCS.map(d=>d.c))], up=DOCS.filter(d=>FILES[d.id]).length;
   return `<div class="head"><div><h1>${t('docs')}</h1><p>Keep copies of every document organised. When you visit a place, WaWay shows exactly what to bring.</p></div><span class="tag t-ai">${up} of ${DOCS.length} uploaded</span></div>
   <h3 style="font-size:18px;margin:0 0 10px">Upcoming visits</h3>
-  <div class="grid g2" style="margin-bottom:20px">${VISITS.map((v,i)=>{const r=v.docs.filter(id=>FILES[id]).length;return `<div class="card visit"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:17px">${esc(v.place)}</b><div class="note" style="margin:2px 0 0">${esc(v.when)} · ${esc(v.why)}</div></div><span class="tag ${r===v.docs.length?'t-ok':'t-amb'}">${r}/${v.docs.length} ready</span></div><div class="meter"><i style="width:${r/v.docs.length*100}%;background:${r===v.docs.length?'var(--ok)':'var(--amb)'}"></i></div><div class="badges" style="margin-top:10px"><button class="btn sm" data-act="arrive" data-i="${i}">I’m here: show documents</button></div></div>`;}).join('')}</div>
+  <div class="grid g2" style="margin-bottom:20px">${VISITS.map((v,i)=>{const r=v.docs.filter(id=>FILES[id]).length;return `<div class="card visit"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:17px">${esc(v.place)}</b><div class="note" style="margin:2px 0 0">${esc(v.when)} · ${esc(v.why)}</div>${closedWarn(v.when)}</div><span class="tag ${r===v.docs.length?'t-ok':'t-amb'}">${r}/${v.docs.length} ready</span></div><div class="meter"><i style="width:${r/v.docs.length*100}%;background:${r===v.docs.length?'var(--ok)':'var(--amb)'}"></i></div><div class="badges" style="margin-top:10px"><button class="btn sm" data-act="arrive" data-i="${i}">I’m here: show documents</button></div></div>`;}).join('')}</div>
   ${cats.map(c=>`<section class="phase"><h2>${c} <small>${DOCS.filter(d=>d.c===c&&FILES[d.id]).length}/${DOCS.filter(d=>d.c===c).length}</small></h2><div class="card" style="padding:4px 16px">${DOCS.filter(d=>d.c===c).map(d=>docRow(d)).join('')}</div></section>`).join('')}
   <p class="note">WaWay stores copies so you can organise and find them. It does not certify, stamp or replace official documents: bring the originals wherever an original or official seal is required. In this prototype, uploads stay in this browser tab and are not saved.</p>`;
  },
@@ -1343,6 +1413,7 @@ Rules:
 - Emails: write Japanese in polite business keigo, plus an English version. Sign as Valeria G, founder of Andes Trading (in setup).
 - Reply in the user's language. Be concise: short paragraphs or a short list, no headings.`;
 const TOOLS = [
+ {name:'japan_holidays',description:'Official Japanese public holidays and year-end office closures from today on (Cabinet Office list). Use it before suggesting a date for any appointment at a public office, bank or professional.',inputSchema:{type:'object',properties:{}},execute:()=>({source:HOL.src,upcoming:upcomingHol(40).map(e=>({from:e.from,to:e.to,name:e.en,ja:e.ja}))})},
  {name:'search_experts',description:'Search the WaWay directory of Tokyo professionals and free public centres. Types: gyo (gyoseishoshi), shiho (judicial scrivener), zei (tax accountant), sha (labour consultant), ben (lawyer), pub (public centre).',inputSchema:{type:'object',properties:{type:{type:'string'},language:{type:'string'},area:{type:'string'}}},execute:i=>EXPERTS.filter(e=>(!i.type||e.t===i.type)&&(!i.language||e.langs.join(' ').toLowerCase().includes(String(i.language).toLowerCase()))&&(!i.area||e.area.toLowerCase().includes(String(i.area).toLowerCase()))).map(e=>({id:e.id,name:e.n,type:PROS[e.t][0],area:e.area,languages:e.langs,services:e.svc,fee:e.fee,foreigner_friendly:!!e.ff}))},
  {name:'roadmap_steps',description:'The user\'s launch roadmap with done/not done status and who does each step.',inputSchema:{type:'object',properties:{}},execute:()=>ROAD.map((r,i)=>({step:i+1,phase:r.p,title:r.t,who:PROS[r.w][0],done:!!launch[i],details:r.d,bring:r.b}))},
  {name:'free_times',description:'Free times in the user\'s connected calendar for a consultation.',inputSchema:{type:'object',properties:{}},execute:()=>SLOTS},
@@ -1511,6 +1582,7 @@ document.addEventListener('click', e=>{
  const pin=e.target.closest('.pin'); if(pin){ expId=pin.dataset.exp; bookSlot=null; go('expert'); return; }
  const b=e.target.closest('button'); if(!b) return;
  const d=b.dataset;
+ if(d.ltier){ PLAN.launch=d.ltier; toast('Launch plan: '+tierName(d.ltier)+' (demo, no payment taken)'); if($('#modal').classList.contains('on')) closeModal(); render(); return; }
  if(d.rsel!==undefined){ rmSel=+d.rsel; render(); const el=document.getElementById('rdet'); if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
  if(d.subiz){ su.biz=d.subiz; su.industry=bizBy(d.subiz)[2]; paintSignup(); return; }
  if(d.sudept){ const k=d.sudept; su.depts=su.depts.includes(k)?su.depts.filter(x=>x!==k):[...su.depts,k]; paintSignup(); return; }
@@ -1578,6 +1650,8 @@ document.addEventListener('click', e=>{
   case 'clearf': catF='all'; lvlF='all'; depF='all'; q=''; render(); break;
   case 'seatplus': SEATS++; render(); break;
   case 'seatminus': if(SEATS>TEAM.length){ SEATS--; render(); } else toast('Remove an employee first: all seats are in use'); break;
+  case 'holall': openModal(`<h2 style="margin:0 0 4px">Japanese holidays and office closures</h2><p class="note" style="margin:0 0 12px">Public offices, the Legal Affairs Bureau, immigration and banks are closed on these days and at weekends.</p><div class="card" style="padding:4px 16px">${upcomingHol(40).map(holRow).join('')}</div>${holSrc()}`); break;
+  case 'plans': openModal(`<h2 style="margin:0 0 4px">Launch plans</h2><p class="note" style="margin:0 0 14px">Billed separately from Etiquette. Demo: no payment is taken.</p>${tierCards()}`); break;
   case 'paymethod': toast('Payments will open with Stripe soon. No card is stored in WaWay.'); break;
   case 'saveEmail': { const v=$('#newemail').value.trim(); if(!/^\S+@\S+\.\S+$/.test(v)){ toast('Enter a valid email'); break; }
     if(role==='manager'){ CO.email=v; } else { const m=TEAM[meIdx()]; m.e=v; m.emailUpd=today(); if(LIVE()&&m.id) WA.updateMember(m.id,{email:v.toLowerCase()}).catch(e=>toast(e.message)); }
@@ -1621,6 +1695,7 @@ document.addEventListener('change', e=>{
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); const pin=e.target.closest&&e.target.closest('.pin'); if(pin&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); expId=pin.dataset.exp; go('expert'); } });
 document.addEventListener('submit', e=>{ if(e.target.id==='cform'){ e.preventDefault(); const i=$('#cin'); const q=i.value; i.value=''; ask(q); } });
 $('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
+refreshSlots(); loadHolidays();
 render();
 if(window.WA&&WA.on){ WA.init().then(p=>{ if(p) afterAuth(p).catch(e=>toast(e.message||String(e))); }).catch(e=>{ console.warn(e); toast('Could not connect: '+(e.message||e)); }); }
 }
