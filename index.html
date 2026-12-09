@@ -40,10 +40,20 @@ button{cursor:pointer}
 .lg[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--aiInk);font-weight:700}
 .lbl{font-size:14px;color:var(--soft);margin:0 0 8px}
 .roles{display:grid;gap:10px}
-.role{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:18px;padding:14px 16px;min-height:72px}
+.role{display:flex;gap:18px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:20px;padding:20px 22px;min-height:96px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.role:hover{border-color:var(--ai);transform:translateY(-2px)}
 .role[aria-pressed=true]{border-color:var(--ai);background:var(--aiPale)}
-.role .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--aiPale);color:var(--ai);font-weight:900;flex:none}
-.role b{display:block}.role span{font-size:14px;color:var(--soft)}
+.role .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--aiPale);color:var(--ai);font-size:20px;font-weight:900;flex:none}
+.role[aria-pressed=true] .ic{background:var(--ai);color:var(--aiInk)}
+.role .rtx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.role .rtx b{font-size:clamp(19px,2.4vw,22px);font-weight:800;line-height:1.2;color:var(--ink)}
+.role .rtx span{font-size:15px;line-height:1.45;color:var(--soft)}
+.roles{gap:14px}
+.rolesub{font-size:17px;margin:12px 0 26px}
+.authbox{margin-top:28px;animation:authin .45s cubic-bezier(.2,.7,.2,1) both}
+.authh{font-size:20px;font-weight:800;margin:0;text-align:center}
+@keyframes authin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.authbox{animation:none}.role{transition:none}}
 .inp{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--paper);font-size:16px;margin-top:12px}
 textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
 .btn{min-height:48px;border:0;border-radius:14px;background:var(--ai);color:var(--aiInk);font-weight:700;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
@@ -63,7 +73,7 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
         <h1 class="motto">Do business<br>the Japanese way.</h1>
         <p class="motto-ja" lang="ja">日本流で、ビジネスを。</p>
       </div>
-      <a class="scrollcue" href="#ilang" aria-label="Scroll down to start"><span>Scroll to start</span><i aria-hidden="true"></i></a>
+      <a class="scrollcue" href="#ilang" aria-label="Scroll down to start"><i aria-hidden="true"></i></a>
     </div>
   </section>
   <section class="istep reveal" id="ilang">
@@ -75,21 +85,24 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
   <section class="istep ilogin" id="ilogin" hidden>
     <p class="inum">2</p>
   <div class="box">
-    <h2 data-t="signinAs" class="ih2"></h2>
-    <p class="lead" data-t="tag"></p>
+    <h2 data-t="roleQ" class="ih2" id="roleq"></h2>
+    <p class="lead rolesub" data-t="roleSub"></p>
     <p class="langnow"><span id="langnow"></span> <button class="btn txt sm" data-act="changelang" id="chlang">Change language</button></p>
     <div class="langs" id="langs" role="group" aria-label="Language" hidden></div>
-    <div class="roles" role="group">
-      <button class="role" data-role="manager" aria-pressed="true"><span class="ic">M</span><span><b data-t="mgr"></b><span data-t="mgrD"></span></span></button>
-      <button class="role" data-role="lead" aria-pressed="false"><span class="ic">L</span><span><b data-t="lead"></b><span data-t="leadD"></span></span></button>
-      <button class="role" data-role="worker" aria-pressed="false"><span class="ic">W</span><span><b data-t="wkr"></b><span data-t="wkrD"></span></span></button>
+    <div class="roles" role="group" aria-labelledby="roleq">
+      <button class="role" data-role="manager" aria-pressed="false"><span class="ic" aria-hidden="true">M</span><span class="rtx"><b data-t="mgr"></b><span data-t="mgrD"></span></span></button>
+      <button class="role" data-role="lead" aria-pressed="false"><span class="ic" aria-hidden="true">L</span><span class="rtx"><b data-t="lead"></b><span data-t="leadD"></span></span></button>
+      <button class="role" data-role="worker" aria-pressed="false"><span class="ic" aria-hidden="true">W</span><span class="rtx"><b data-t="wkr"></b><span data-t="wkrD"></span></span></button>
     </div>
+    <div class="authbox" id="authbox" hidden>
+    <p class="authh" id="authh"></p>
     <div class="authtabs" id="authtabs" role="group" aria-label="Log in or sign up"><button data-auth="login" aria-pressed="true" data-t="login"></button><button data-auth="signup" aria-pressed="false" data-t="signup"></button></div>
     <input class="inp" type="email" id="em" value="valeria.g@andes-trading.example" data-tp="email">
     <input class="inp" type="password" id="pw0" value="password" data-tp="pass">
     <button class="btn full" id="signin" data-t="signin"></button>
     <button class="btn full sec" id="gsignin" style="display:none;margin-top:10px">Continue with Google</button>
     <p class="demo" data-t="demo"></p>
+    </div>
   </div>
   </section>
 </div>
@@ -587,6 +600,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .ihero{height:150vh;position:relative}
 #ilang{margin-top:-55vh;position:relative;z-index:1;background:linear-gradient(180deg,rgba(244,242,236,0) 0,var(--bg) 22%)}
 #ilang,#ilogin{background-color:transparent}
+.istick.gone .iin,.istick.gone .scrollcue{visibility:hidden}
 [hidden]{display:none!important}
 .istick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fff 0%,var(--bg) 62%)}
 .iin{text-align:center;padding:0 20px;will-change:transform,opacity;animation:iup 1s cubic-bezier(.2,.7,.2,1) both}
@@ -635,7 +649,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const LANGS = [['en','English'],['es','Español'],['ja','日本語'],['hi','हिन्दी']];
 const T = {
  tag:['Japanese business etiquette for your team, and a guided path to launch and hire in Japan.','Etiqueta empresarial japonesa para tu equipo y una ruta guiada para lanzar y contratar en Japón.','チームのための日本のビジネスマナーと、日本での起業・採用をガイドするロードマップ。','आपकी टीम के लिए जापानी बिज़नेस शिष्टाचार, और जापान में कंपनी शुरू करने व भर्ती करने का गाइडेड रास्ता।'],
- signinAs:['Sign in as','Entrar como','ログインの種類','इस रूप में साइन इन करें'],
+ signinAs:['Sign in as','Entrar como','ログイン：','इस रूप में साइन इन करें:'],
+ roleQ:['What is your role?','¿Cuál es tu rol?','あなたの役割は？','आपकी भूमिका क्या है?'],
+ roleSub:['Choose the option that best describes you.','Elige la opción que mejor te describe.','最も当てはまるものを1つ選んでください。','वह विकल्प चुनें जो आपका सबसे सही वर्णन करता है।'],
  mgr:['Manager / Founder','Gerente / Fundador','マネージャー／創業者','मैनेजर / संस्थापक'],
  mgrD:['Assign training, track your team, hire bilingual staff, launch your company','Asigna formación, sigue a tu equipo, contrata personal bilingüe y lanza tu empresa','研修の割り当て、チーム管理、バイリンガル人材の採用、会社設立','ट्रेनिंग दें, टीम ट्रैक करें, द्विभाषी स्टाफ़ रखें, कंपनी शुरू करें'],
  wkr:['Team member','Miembro del equipo','チームメンバー','टीम सदस्य'],
@@ -981,12 +997,14 @@ const img = (src,cls='') => `<img ${cls?`class="${cls}" `:''}src="${src}" alt=""
 const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
-let langPicked=false;
+let langPicked=false, rolePicked=false;
 function introScroll(){
  const h=$('#ihero'), inn=$('#iin'); if(!h||stage!=='login'||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
  const p=Math.min(1,Math.max(0,scrollY/(h.offsetHeight-innerHeight||1)));
- inn.style.transform=`scale(${1-.22*p}) translateY(${-40*p}px)`; inn.style.opacity=String(1-p*1.1);
- const cue=document.querySelector('.scrollcue'); if(cue) cue.style.opacity=String(1-p*3);
+ inn.style.animation='none';
+ inn.style.transform=`scale(${1-.25*p}) translateY(${-60*p}px)`; inn.style.opacity=String(Math.max(0,1-p*1.7));
+ const cue=document.querySelector('.scrollcue'); if(cue) cue.style.opacity=String(Math.max(0,1-p*4));
+ inn.closest('.istick').classList.toggle('gone', p>=.6);
 }
 addEventListener('scroll',introScroll,{passive:true});
 const revealObs = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target);} }),{threshold:.12}) : null;
@@ -1000,6 +1018,9 @@ function paintLogin(){
  $('#mlang').innerHTML = LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp);e.setAttribute('aria-label',t(e.dataset.tp));});
+ document.querySelectorAll('.role').forEach(r=>r.setAttribute('aria-pressed',String(rolePicked&&r.dataset.role===role)));
+ $('#authbox').hidden = !rolePicked;
+ $('#authh').textContent = rolePicked ? t('signinAs')+' '+t(role==='manager'?'mgr':role==='lead'?'lead':'wkr') : '';
  const su2 = role==='manager'&&auth==='signup';
  $('#authtabs').style.display = role==='manager'?'':'none';
  document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.auth===auth));
@@ -1809,7 +1830,7 @@ document.addEventListener('click', e=>{
  if(d.ilang){ lang=d.ilang; langPicked=true; render(); const el=$('#ilogin'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
  if(d.lang){ lang=d.lang; render(); return; }
  if(d.auth){ auth=d.auth; paintLogin(); return; }
- if(d.role){ role=d.role; document.querySelectorAll('.role').forEach(r=>r.setAttribute('aria-pressed',r===b)); setTimeout(paintLogin); $('#em').value = role==='manager'?CO.email:TEAM[meIdx()].e; return; }
+ if(d.role){ const first=!rolePicked; role=d.role; rolePicked=true; paintLogin(); if(!(window.WA&&WA.on)) $('#em').value = role==='manager'?CO.email:TEAM[meIdx()].e; if(first){ const ab=$('#authbox'); requestAnimationFrame(()=>ab.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})); } return; }
  if(b.id==='homebtn'){ go(role==='manager'?'hub':'home'); return; }
  if(b.id==='gsignin'){ WA.signInGoogle({role, auth}); return; }
  if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } b.disabled=true; WA.signInEmail(em,pw).then(afterAuth).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
