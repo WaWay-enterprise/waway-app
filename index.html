@@ -692,6 +692,28 @@ h1,h2,h3{letter-spacing:-.01em}
 .ucopt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;min-height:40px;cursor:pointer}
 .ucopt input{margin-top:5px;accent-color:var(--ai)}
 .ucfb{margin:4px 0 0;font-size:14px;color:var(--soft)}.ucfb:empty{display:none}
+
+/* ---------- Depth and touch feedback ----------
+   Only filled action buttons get a shadow (secondary, text and small buttons stay flat, so screens don't get busy).
+   Pressing pushes the button down: the shadow shrinks, it scales slightly, and an ink ripple spreads from the finger. */
+.btn{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;
+ transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,filter .2s,background .2s}
+.btn:not(.sec):not(.txt):not(.sm):not(:disabled){box-shadow:0 1px 2px rgba(27,38,64,.14),0 6px 14px -6px rgba(27,38,64,.45)}
+.hero .btn.big,.cb .btn.big,#signin,.btn.shu{box-shadow:0 1px 2px rgba(120,30,15,.2),0 8px 18px -8px rgba(200,67,43,.75)!important}
+.hero .btn.sec{box-shadow:none!important}
+@media(hover:hover){.btn:not(.sec):not(.txt):not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 2px 4px rgba(27,38,64,.14),0 10px 20px -8px rgba(27,38,64,.5)}}
+.btn:not(:disabled):active,.btn.pressed{transform:translateY(1px) scale(.97);filter:brightness(.96);box-shadow:0 1px 1px rgba(27,38,64,.18)!important}
+.btn.sec:not(:disabled):active,.btn.txt:not(:disabled):active{transform:scale(.97)}
+.btn:disabled{box-shadow:none!important}
+/* cards you tap: a gentle press */
+.role,.iprod,.bizopt,.prod,.tier,.hubcard,.rqi,.vc{-webkit-tap-highlight-color:transparent}
+.role:active,.iprod:active,.bizopt:active,.prod:active,.rqi:active,.vc:active{transform:scale(.985);transition-duration:.1s}
+.role,.iprod,.bizopt,.rqi{position:relative;overflow:hidden;isolation:isolate}
+/* ink ripple */
+.rip{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;background:currentColor;opacity:.22;transform:scale(0);animation:rip .55s cubic-bezier(.2,.8,.2,1) forwards}
+.btn .rip{z-index:0}.btn>*:not(.rip){position:relative;z-index:1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.btn,.btn:active,.btn.pressed,.role:active,.iprod:active,.bizopt:active,.prod:active,.rqi:active,.vc:active{transform:none!important;transition:none}.rip{display:none}}
 </style>
 
 <div class="app" id="app">
@@ -2029,6 +2051,24 @@ function assignModal(){
 }
 
 /* ---------- events ---------- */
+/* ---------- Touch feedback: ripple from the finger, a tiny vibration on Android ---------- */
+{
+ const RIP='.btn,.role,.iprod,.bizopt,.rqi';
+ const calm=matchMedia('(prefers-reduced-motion: reduce)');
+ document.addEventListener('pointerdown', e=>{
+  if(e.button>0) return;
+  const el=e.target.closest(RIP); if(!el||el.disabled||el.getAttribute('aria-disabled')==='true') return;
+  if(!calm.matches){
+   const r=el.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.2, sp=document.createElement('span');
+   sp.className='rip'; sp.setAttribute('aria-hidden','true');
+   sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+   el.appendChild(sp); setTimeout(()=>sp.remove(),600);
+  }
+  if(e.pointerType==='touch'&&el.matches('.btn:not(.sec):not(.txt)')&&navigator.vibrate){ try{ navigator.vibrate(8); }catch(_){} }
+ }, {passive:true});
+ /* keyboard: Enter/Space show the same press */
+ document.addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.btn')){ e.target.classList.add('pressed'); setTimeout(()=>e.target.classList.remove('pressed'),140); } });
+}
 document.addEventListener('click', e=>{
  const pin=e.target.closest('.pin'); if(pin){ expId=pin.dataset.exp; bookSlot=null; go('expert'); return; }
  const b=e.target.closest('button'); if(!b) return;
