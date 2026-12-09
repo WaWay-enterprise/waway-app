@@ -36,7 +36,10 @@ waway-app/
   scripts/make-config.js ← crea config.js en Netlify con tus claves
   supabase/
     migrations/001_waway_schema.sql   ← base de datos
-    functions/concierge/index.ts      ← servidor para Claude
+  netlify/functions/
+    concierge.mjs       ← servidor para Claude (instrucciones, límites)
+    holidays.mjs        ← festivos oficiales de Japón
+  package.json          ← paquetes que Netlify instala para las funciones
   GUIA.md               ← esta guía
 ```
 
@@ -122,10 +125,16 @@ El concierge usa una **función de Netlify** (`netlify/functions/concierge.mjs`)
    - **Marca "Contains secret values"** (esta sí es secreta; nunca aparece en la página).
 4. Haz un nuevo deploy (o sube cualquier cambio a GitHub).
 5. Opcional: la variable `ANTHROPIC_MODEL` cambia el modelo (por defecto `claude-sonnet-5-5`).
+6. Opcional: la variable `CONCIERGE_DAILY_LIMIT` fija cuántas preguntas responde el concierge al día en todo el sitio (por defecto 300). Al llegar al límite se pausa hasta el día siguiente (hora de Japón).
+
+**Protecciones que ya trae el concierge** (en `netlify/functions/concierge.mjs`):
+- Las instrucciones de Claude y la lista de herramientas están en el servidor; el navegador no puede cambiarlas.
+- Solo acepta preguntas de texto (máx. 2000 caracteres) y las herramientas de WaWay.
+- Solo responde a peticiones desde tu propia web (o `localhost`).
+- Máximo 20 peticiones por minuto por persona, y el límite diario de arriba.
+- Solo responde sobre negocios en Japón, etiqueta empresarial y WaWay.
 
 ✅ **Prueba:** *Launch → Concierge* → "Find an English-speaking gyoseishoshi".
-
-*Alternativa con Supabase:* también puedes usar `supabase/functions/concierge` con `npx supabase secrets set ANTHROPIC_API_KEY=...` y `npx supabase functions deploy concierge`.
 
 ---
 
@@ -204,7 +213,7 @@ Usa 3 emails de prueba (agrégalos como *Test users* en Google):
 | La web publicada sigue en modo demo | Faltan las *Environment variables* en Netlify o no hiciste *Trigger deploy* después de agregarlas. |
 | El deploy de Netlify falla | Abre el registro del deploy: si dice que no encuentra `scripts/make-config.js`, sube también la carpeta `scripts` a GitHub. |
 | "Check your inbox to confirm your email" | Desactiva *Confirm email* mientras pruebas (Paso 1.6). |
-| El concierge no responde | Ejecuta de nuevo `secrets set` y `functions deploy`. Revisa los logs en Supabase → **Edge Functions → concierge → Logs**. |
+| El concierge no responde | Revisa que `ANTHROPIC_API_KEY` esté en Netlify y haz un nuevo deploy. Mira los registros en Netlify → **Logs → Functions → concierge**. Si dice que llegó al máximo del día, sube `CONCIERGE_DAILY_LIMIT`. |
 | Un empleado no ve su empresa | El manager debe invitarlo con **el mismo email** con el que inicia sesión. |
 
 ---
@@ -213,7 +222,7 @@ Usa 3 emails de prueba (agrégalos como *Test users* en Google):
 
 - En la web publicada, `config.js` lo crea Netlify con tus *Environment variables*; nunca está en GitHub.
 - `config.js` solo tiene claves públicas: Supabase protege los datos con reglas por usuario (*row level security*) y las claves de mapas quedan limitadas a tu web.
-- La clave de Claude y el *Client secret* de Google **solo** viven en Supabase y en Google, nunca en el código del navegador.
+- La clave de Claude **solo** vive en Netlify (variable secreta) y el *Client secret* de Google **solo** en Supabase y en Google; nunca en el código del navegador.
 - Los documentos son privados: cada persona solo puede abrir sus propios archivos, con enlaces que caducan en 2 minutos.
 - No guarden el **My Number** (número personal japonés) ni datos de tarjetas en la app.
 - Si subes el proyecto a GitHub, **no subas `config.js`**: el archivo `.gitignore` ya lo excluye.

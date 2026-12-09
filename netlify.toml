@@ -3,6 +3,10 @@
   command = "node scripts/make-config.js"
   publish = "."
 
+# Node 22 for the build and the functions (needed by @netlify/blobs, the concierge daily counter).
+[build.environment]
+  NODE_VERSION = "22"
+
 # Keys can change between deploys: never cache the generated config.
 [[headers]]
   for = "/config.js"

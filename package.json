@@ -1,0 +1,8 @@
+{
+  "name": "waway-app",
+  "private": true,
+  "description": "WaWay Business web app. Netlify installs these packages for the functions in netlify/functions.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

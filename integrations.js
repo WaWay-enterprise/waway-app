@@ -231,19 +231,24 @@
   };
   WA.directionsUrl = id => { const p = WA.LATLNG[id]; return p ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=transit` : null; };
 
-  /* ---------- Claude concierge (through the Supabase Edge Function) ---------- */
-  WA.concierge = async ({ system, history, tools, onText }) => {
-    const msgs = history.map(m => ({ role: m.role, content: m.content }));
-    const defs = tools.map(t => ({ name: t.name, description: t.description, input_schema: t.inputSchema || { type: 'object', properties: {} } }));
+  /* ---------- Claude concierge (through the Netlify Function at /api/concierge) ----------
+     The instructions and the tool list live on the server (netlify/functions/concierge.mjs).
+     The browser sends the chat plus name, role and company for the email signature,
+     and runs the tools Claude asks for with the user's own data. */
+  WA.concierge = async ({ profile, history, tools, onText }) => {
+    // The server needs user and assistant turns to alternate: join any back-to-back turns.
+    const msgs = [];
+    for (const m of history) {
+      const last = msgs[msgs.length - 1];
+      if (last && last.role === m.role) last.content += '\n\n' + m.content;
+      else msgs.push({ role: m.role, content: m.content });
+    }
+    // Long chats: keep only the most recent turns, so the server's size limits are never hit.
+    while (msgs.length > 1 && (msgs.length > 20 || JSON.stringify(msgs).length > 30000 || msgs[0].role !== 'user')) msgs.shift();
+    msgs.forEach(m => { if (m.role === 'user' && m.content.length > 2000) m.content = m.content.slice(-2000); });
     for (let i = 0; i < 6; i++) {
-      let data;
-      if (C.aiProxy) {
-        const r = await fetch('/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ system, messages: msgs, tools: defs }) });
-        data = await r.json().catch(() => ({ error: 'The concierge is not reachable (' + r.status + ')' }));
-      } else {
-        const res = await sb.functions.invoke('concierge', { body: { system, messages: msgs, tools: defs } });
-        if (res.error) throw res.error; data = res.data;
-      }
+      const r = await fetch('/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ profile, messages: msgs }) });
+      const data = await r.json().catch(() => ({ error: r.status === 429 ? 'Too many questions. Please wait a minute and try again.' : 'The concierge is not reachable (' + r.status + ')' }));
       if (data && data.error) throw new Error(data.error.message || data.error);
       const content = data.content || [];
       msgs.push({ role: 'assistant', content });
