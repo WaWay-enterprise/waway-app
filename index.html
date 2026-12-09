@@ -12,17 +12,17 @@ if(window.WAWAY_CONFIG&&WAWAY_CONFIG.supabaseUrl&&WAWAY_CONFIG.supabaseAnonKey) 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shippori+Mincho:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, trustworthy, omotenashi: the app asks first, then tailors, then reminds.
    IDEA: a well-run Japanese office: a welcome interview, tidy shelves of lessons, one shared calendar.
    PICTURE: the working web app: logo login, onboarding interview, calendar link, dashboard, library, team.
-   COLOUR and TYPE: washi white, sumi ink, ai-iro navy from the logo for primary actions, shu vermilion as the hanko accent. Zen Kaku Gothic New.
+   COLOUR and TYPE: washi white, sumi ink, ai-iro navy from the logo for primary actions, shu vermilion as the hanko accent. Shippori Mincho headings, Inter UI, Noto Sans JP kanji (design system H).
    LAYOUT: centred single column for login and onboarding; sidebar app on desktop, bottom tabs on phones. */
 :root{color-scheme:light only;--bg:light-dark(#F4F2EC,#111316);--paper:light-dark(#FFFFFF,#1b1e23);--ink:light-dark(#1B2640,#ecebe6);--soft:light-dark(#5F6470,#a2a5a9);--line:light-dark(#E2DFD6,#2b2f35);--ai:light-dark(#1B2640,#a9b8ef);--aiInk:light-dark(#FFFFFF,#0e1430);--aiPale:light-dark(#E8EBF4,#1f2742);--shu:light-dark(#C8432B,#f08a6e);--shuText:light-dark(#A3341F,#f08a6e);--shuPale:light-dark(#FBEBE6,#3a201a);--ok:light-dark(#4F7A3A,#9ccc85);--okText:light-dark(#3B5C2B,#9ccc85);--okPale:light-dark(#E6EFDF,#1f3318);--amb:light-dark(#B9811A,#f1c36b);--ambText:light-dark(#7A5410,#f1c36b);--ambPale:light-dark(#F7EDD6,#3a2e12)}
 
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Noto Sans JP","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -518,7 +518,7 @@ button,a,.chip,.vc,input,select{touch-action:manipulation}
 .addr code{font-family:inherit;font-weight:700;color:var(--ai);overflow-wrap:anywhere}
 
 /* ===== Redesign: one product at a time, one next step ===== */
-body{font-family:"Plus Jakarta Sans","Zen Kaku Gothic New","Noto Sans Devanagari",system-ui,sans-serif}
+body{font-family:var(--f-ui)}
 h1,h2,h3{letter-spacing:-.01em}
 .mtop .hl,.mtop .hr{display:flex;align-items:center;gap:8px}
 #crumb:empty{display:none}
@@ -659,7 +659,7 @@ h1,h2,h3{letter-spacing:-.01em}
 @keyframes iup{from{opacity:0;transform:translateY(24px)}}
 .ilogo{width:min(260px,62vw);margin:0 auto 26px}
 .motto{font-size:clamp(38px,8vw,84px);font-weight:800;line-height:1.02;letter-spacing:-.035em;margin:0;color:var(--ink)}
-.motto-ja{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(17px,2.4vw,22px);color:var(--shu);font-weight:700;margin:18px 0 0;letter-spacing:.08em}
+.motto-ja{font-family:"Noto Sans JP",sans-serif;font-size:clamp(17px,2.4vw,22px);color:var(--shu);font-weight:700;margin:18px 0 0;letter-spacing:.08em}
 .scrollcue{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--soft);font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.06em;text-transform:uppercase}
 .scrollcue i{width:24px;height:38px;border:2px solid var(--soft);border-radius:14px;position:relative}
 .scrollcue i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--shu);animation:cue 1.6s ease-in-out infinite}
@@ -679,6 +679,198 @@ h1,h2,h3{letter-spacing:-.01em}
 .reveal,.ilogin{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in,.ilogin.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal,.ilogin{opacity:1;transform:none;transition:none}.iin,.scrollcue i::after{animation:none}}
+
+/* ===== WaWay design system v0.1 · direction F "Washi Editorial" + D (AI voice) · see canvas H =====
+   washi ground, ai navy text, ONE shu action per screen, fuji violet only when the AI speaks, matsu green for done.
+   Corners 2px (chips stay round). No drop shadows: depth comes from paper vs. ai. Calm motion, never bouncy. */
+:root{--bg:#F4F2EC;--panel:#FAF8F3;--paper:#FFFFFF;--ink:#1B2640;--soft:#5A6275;--line:#E4E0D4;
+ --fuji:#5B4BB0;--fujiText:#3E318A;--fujiPale:#F4F2FB;--fujiLine:#D7D2E9;
+ --ok:#2E7D5B;--okText:#23613F;--okPale:#E4F0E9;
+ --r:2px;--ease:cubic-bezier(.16,1,.3,1);--t-fast:150ms;--t-base:400ms;
+ --f-head:"Shippori Mincho","Noto Sans JP",serif;--f-ui:"Inter","Noto Sans JP","Noto Sans Devanagari",system-ui,sans-serif;--f-jp:"Noto Sans JP",sans-serif;--f-num:"JetBrains Mono",ui-monospace,monospace}
+body{font-family:var(--f-ui);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,.qh,.ih2,.hero h2,.howcard h2,.tier .tn{font-family:var(--f-head);font-weight:700;letter-spacing:0}
+.head h1{font-size:clamp(28px,3.4vw,36px);font-weight:800}
+h3{font-family:var(--f-ui);font-weight:600}
+b,strong{font-weight:600}
+[lang=ja],.jp,.kanji,.bic,.hic,.prodic,.tic,.dic{font-family:var(--f-jp)}
+.money,.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.eyebrow,.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.alert,
+.authtabs,
+.authtabs button,
+.bar,
+.bizopt,
+.bizopt .bic,
+.bk,
+.bk pre,
+.btn,
+.btn.sm,
+.bub,
+.bubble,
+.cal,
+.cal .ci,
+.card,
+.chat,
+.cimg,
+.compose input,
+.dd div,
+.dic,
+.ecard,
+.geocard #gmap,
+.hchk li,
+.holwarn,
+.hubcard,
+.hubcard .hic,
+.hubimg,
+.hubseg,
+.hubseg button,
+.ilang,
+.inp,
+.iprod,
+.iprod .ipk,
+.lockchip,
+.logobtn,
+.map,
+.mbox,
+.mem select,
+.morei,
+.mtop select,
+.nav,
+.opt,
+.opt.multi::before,
+.pbar,
+.pbar i,
+.pic,
+.pimgw .pk,
+.player,
+.prod,
+.prodic,
+.prodname .prodic,
+.pstats div,
+.qz,
+.ratio,
+.rdet,
+.role,
+.role .ic,
+.rqi,
+.rwho,
+.rwho .pk,
+.search,
+.seg2,
+.seg2 button,
+.sel,
+.side .backall,
+.step,
+.sum,
+.sw,
+.thumb .kanji,
+.thumb .len,
+.thumb .rq,
+.tier,
+.tier .tcur,
+.tile .tic,
+.toast,
+.unit,
+.vc,
+.who select,
+.hero,
+.howcard,
+.cont,
+details.st{border-radius:var(--r)}
+.bizopt:hover,
+.dock,
+.dock .tabbar,
+.hubcard:hover,
+.hubseg button[aria-pressed=true],
+.ilang:hover,
+.iprod:hover,
+.node,
+.node:active,
+.prod:hover,
+.rdet,
+.rnode.next,
+.seg2 button[aria-pressed=true],
+.tier:hover,
+.vc:hover,
+.hero,
+.cont{box-shadow:none}
+.chip,.tag,.who2,.lockchip{border-radius:999px}
+.hero{background:var(--ai)}
+.side,.topbar,.dock{background:var(--panel)}
+.btn{font-weight:600;transition:background var(--t-fast),border-color var(--t-fast),transform var(--t-fast)}
+.btn.sec{background:transparent;border:1px solid var(--ai);color:var(--ai)}
+.btn:active{transform:translateY(1px)}
+/* the one shu action per screen */
+.btn.pri,#signin,.hero .btn.big,.nav2 .btn:last-child,#cform .btn{background:var(--shu);color:#fff}
+.btn.pri:hover,#signin:hover,.hero .btn.big:hover,.nav2 .btn:last-child:hover,#cform .btn:hover{background:#B33A24}
+.btn:disabled,.btn[disabled]{background:var(--line)!important;color:var(--soft)!important;border-color:var(--line)!important}
+/* cards lift 2–3px and the border darkens to ai: slow, calm */
+.card,.prod,.hubcard,.vc,.tier,.iprod,.ilang,.bizopt,.role,.rqi,.ecard{transition:transform var(--t-base) var(--ease),border-color .3s}
+.prod:hover,.hubcard:hover,.vc:hover,.tier:hover,.iprod:hover,.ilang:hover,.bizopt:hover{transform:translateY(-3px);border-color:var(--ai)}
+.node{box-shadow:none;border:2px solid transparent}.node:active{transform:translateY(1px)}
+.rnode.next{box-shadow:none;border-color:var(--ai)}
+.hubseg button[aria-pressed=true],.seg2 button[aria-pressed=true]{box-shadow:0 0 0 1px var(--line)}
+.inp,.sel,.search,.compose input,.mem select,.who select,.mtop select{border-color:var(--line);transition:border-color var(--t-fast)}
+.inp:focus,.sel:focus,.search:focus-within,.compose input:focus{border-color:var(--ai);outline:none}
+/* matsu = done / verified */
+.t-ok{background:var(--okPale);color:var(--okText)}
+/* text soaks in like ink: blur 6px → 0 */
+@keyframes inkIn{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes brush{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.head h1,.qh{animation:inkIn 1s var(--ease) both}
+.head h1::after{content:"";display:block;width:72px;height:3px;margin-top:10px;background:var(--shu);border-radius:3px;transform-origin:left;animation:brush .9s cubic-bezier(.65,0,.35,1) .4s both}
+@media (prefers-reduced-motion:reduce){.head h1,.qh{animation:none}.head h1::after{animation:none}}
+
+/* ===== Concierge · canvas G (F + D): Wa speaks in fuji violet ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);min-height:calc(100vh - 140px)}
+.cgrid .chat{border:0;border-radius:0;background:none;max-height:calc(100vh - 140px);min-height:0}
+.chead{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.chead p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.ctitle{font-size:20px!important;animation:none!important}.ctitle::after{display:none!important}
+.wav{width:46px;height:46px;border-radius:50%;background:var(--panel);border:2px solid var(--fuji);display:grid;place-items:center;font-family:var(--f-jp);font-size:20px;color:var(--ink);flex:none}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(91,75,176,.35)}50%{box-shadow:0 0 0 8px rgba(91,75,176,0)}}
+.wav.live{animation:breathe 2.4s ease-in-out infinite}
+.cstat{font-size:12px;font-weight:600;color:var(--fuji);white-space:nowrap}
+.msgs{gap:18px}
+.bub{font-size:15px;line-height:1.6;border-radius:var(--r)!important}
+.bub.u{background:var(--ai);color:#F4F2EC;max-width:min(480px,88%)}
+@keyframes msgIn{from{opacity:0;filter:blur(4px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+.amsg{align-self:flex-start;max-width:min(560px,92%);display:flex;flex-direction:column;gap:8px;animation:msgIn .6s var(--ease) both}
+.amsg .wlbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fuji);font-weight:600}
+.amsg .bub.a{max-width:none;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--fuji)}
+.amsg.think .bub.a{color:var(--soft)}
+.nudge{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#FBF1EE;border:1px solid #F0D3CB;border-radius:var(--r);padding:10px 12px;font-size:13px;color:#7A2A1A}
+.nudge .btn{background:transparent!important;border:1px solid #7A2A1A;color:#7A2A1A!important;min-height:40px}
+.sugg .chip{background:var(--paper);border:1px solid var(--line);font-size:13px;font-weight:500}
+.compose{align-items:center;margin:0 16px 16px;border:1px solid var(--ai)!important;border-radius:var(--r);padding:6px 6px 6px 14px;background:var(--paper)}
+.compose input{border:0!important;min-height:44px;padding:0;background:transparent}
+.compose input:focus{outline:none}
+.compose:focus-within{box-shadow:0 0 0 3px var(--fujiPale)}
+.cwave{display:none;gap:3px;align-items:center;height:30px}
+.cwave i{display:block;width:4px;height:24px;border-radius:2px;background:var(--fuji);animation:wave 1s ease-in-out infinite}
+.cwave i:nth-child(2){animation-delay:.15s}.cwave i:nth-child(3){animation-delay:.3s}.cwave i:nth-child(4){animation-delay:.45s}.cwave i:nth-child(5){animation-delay:.6s}
+@keyframes wave{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.compose.listening .cwave{display:flex}
+.mic{width:44px;height:44px;flex:none;border:1px solid var(--fujiLine);border-radius:var(--r);background:var(--fujiPale);color:var(--fuji);display:grid;place-items:center}
+.mic[aria-pressed=true]{background:var(--fuji);color:#fff;border-color:var(--fuji)}
+.compose .btn{min-height:44px}
+.cctx{border-left:1px solid var(--line);background:var(--panel);padding:22px 20px;display:flex;flex-direction:column;gap:10px;font-size:13px;overflow:auto}
+.cctx .eyebrow{margin-top:8px}
+.ctxroad{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--ai);color:#F4F2EC;border:1px solid var(--ai);border-radius:var(--r);padding:14px;font:inherit;transition:transform var(--t-base) var(--ease)}
+.ctxroad span{color:#B9BFCC;font-size:12px}.ctxroad .k{font-family:var(--f-jp);font-size:18px;color:#F4F2EC}
+.cbar{display:block;height:6px;background:#3A4566;border-radius:3px;margin-top:4px}.cbar i{display:block;height:6px;background:#F4F2EC;border-radius:3px}
+.ctxi,.ctxp{display:flex;gap:10px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;font:inherit;color:var(--ink);transition:transform var(--t-base) var(--ease),border-color .3s}
+.ctxroad:hover,.ctxi:hover,.ctxp:hover{transform:translateY(-2px);border-color:var(--ai)}
+.ctxi .k{font-family:var(--f-jp);font-size:16px;min-width:20px;text-align:center}.ctxi .k.fuji{color:var(--fuji)}
+.ctxp{justify-content:space-between}.ctxp .ok{color:var(--ok);font-weight:600;font-size:12px;white-space:nowrap}
+.cdis{margin:auto 0 0;font-size:11px;line-height:1.5;color:var(--soft);padding-top:12px}
+@media(max-width:1100px){.cgrid{grid-template-columns:1fr;min-height:0}.cgrid .chat{max-height:none;height:calc(100vh - 230px)}.cctx{border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.wav.live,.cwave i,.amsg{animation:none}}
+.hero .btn.sec,.cont .btn.sec{border-color:rgba(244,242,236,.55);color:#F4F2EC;background:transparent}
+.hero .btn.sec:hover,.cont .btn.sec:hover{background:rgba(244,242,236,.12)}
+@media(max-width:600px){.chead{padding:12px 14px;gap:10px}.chead p{display:none}.ctitle{font-size:17px!important}.wav{width:38px;height:38px;font-size:17px}.compose{margin:0 10px 10px}}
 </style>
 
 <div class="app" id="app">
@@ -1623,13 +1815,17 @@ const views = {
  },
  concierge(){
   if(!hasL('pro')) return `<div class="head"><div><h1>${t('concierge')}</h1><p>Ask anything about launching in Japan, in any language.</p></div>${planChip('launch')}</div>${upsell('pro','The AI concierge')}`;
-  if(!chat.length) chat.push({r:'a',c:'こんにちは. I’m the WaWay concierge. I can explain any roadmap step, find a foreigner-friendly professional, write emails in Japanese and English, and prepare appointment requests for you to confirm.\n\nI give general information, not legal advice. For anything specific to your case, I’ll point you to a licensed professional.'});
+  if(!chat.length) chat.push({r:'a',c:'こんにちは. I’m Wa, your WaWay concierge. I can explain any roadmap step, find a foreigner-friendly professional, write emails in Japanese and English, and prepare appointment requests for you to confirm.\n\nI give general information, not legal advice. For anything specific to your case, I’ll point you to a licensed professional.'});
   const sug=['What do I need for the Business Manager visa?','Find an English-speaking gyoseishoshi near Shinjuku','Write an email to a tax accountant to review my business plan','Book a consultation with a judicial scrivener this week'];
-  return `<div class="head"><div><h1>${t('concierge')}</h1><p>Ask anything about launching in Japan. Nothing is sent or booked until you confirm.</p></div></div>
-  <div class="chat"><div class="msgs" id="msgs">${chat.map(chatHTML).join('')}</div>
-  <div class="sugg">${sug.map(s=>`<button class="chip" data-act="askc" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-  <form class="compose" id="cform"><input id="cin" maxlength="2000" autocomplete="off" placeholder="Ask in any language…" aria-label="Message the concierge"><button class="btn" ${chatBusy?'disabled':''}>Send</button></form></div>
-  <p class="note">AI answers can be wrong. Check important details with the professional.</p>`;
+  return `<div class="cgrid">
+  <section class="chat" aria-label="Conversation with Wa">
+   <div class="chead"><span class="wav ${chatBusy?'live':''}" aria-hidden="true">和</span><div class="grow"><h1 class="ctitle">Wa · your Japan concierge</h1><p>Answers from WaWay lessons and launch guides. Nothing is sent or booked until you confirm.</p></div><span class="cstat" id="cstat" role="status">${chatBusy?'● Thinking':'● Ready'}</span></div>
+   <div class="msgs" id="msgs">${chat.map(chatHTML).join('')}</div>
+   <div class="sugg">${sug.map(s=>`<button class="chip" data-act="askc" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+   <form class="compose" id="cform"><label for="cin" class="sr">Ask Wa</label><input id="cin" maxlength="2000" autocomplete="off" placeholder="Ask about your launch, meetings or etiquette…"><span class="cwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>${SR?`<button type="button" class="mic" data-act="cmic" aria-pressed="false" aria-label="Speak your question"><svg aria-hidden="true" width="16" height="20" viewBox="0 0 16 20"><rect x="4" y="1" width="8" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1 9a7 7 0 0014 0M8 16v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`:''}<button class="btn" ${chatBusy?'disabled':''}>Send</button></form>
+  </section>
+  ${ctxAside()}
+  </div>`;
  },
  cases(){
   return `<div class="head"><div><h1>${t('cases')}</h1><p>Every professional, document, fee and deadline in one place.</p></div><button class="btn" data-page="experts">Start a new case</button></div>
@@ -1722,9 +1918,43 @@ function mapSVG(list){
  </svg>`;
 }
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let srOn=null;
+function micToggle(btn){
+ if(!SR) return;
+ if(srOn){ srOn.stop(); return; }
+ const r=new SR(); r.lang={en:'en-US',es:'es-ES',ja:'ja-JP',hi:'hi-IN'}[lang]||'en-US'; r.interimResults=true; r.continuous=false;
+ const f=$('#cform'), inp=$('#cin'), base=inp.value?inp.value+' ':'';
+ r.onresult=e=>{ inp.value=base+[...e.results].map(x=>x[0].transcript).join(''); };
+ r.onend=()=>{ srOn=null; f&&f.classList.remove('listening'); btn.setAttribute('aria-pressed','false'); const st=$('#cstat'); if(st) st.textContent=chatBusy?'● Thinking':'● Ready'; inp.focus(); };
+ r.onerror=e=>{ if(e.error==='not-allowed') toast('Allow the microphone to speak to Wa.'); };
+ srOn=r; f.classList.add('listening'); btn.setAttribute('aria-pressed','true'); const st=$('#cstat'); if(st) st.textContent='● Listening';
+ try{ r.start(); }catch(e){ srOn=null; f.classList.remove('listening'); }
+}
+function legalNudge(c){
+ const t2=String(c||'');
+ const k=/visa|immigration|residence status|licen[cs]e|permit/i.test(t2)?['gyo','your visa or licence']:/\btax|consumption tax|invoice system|accountant/i.test(t2)?['zei','your taxes']:/registration|incorporat|articles of|legal affairs bureau/i.test(t2)?['shiho','your company registration']:/contract|lawsuit|dispute|liabilit/i.test(t2)?['ben','a contract']:null;
+ if(!k) return '';
+ return `<div class="nudge"><span>This touches ${k[1]}. A ${PROS[k[0]][0].toLowerCase()} can confirm it for your case.</span><button class="btn sm" data-act="findpro" data-pt="${k[0]}">Find a ${PROS[k[0]][0].toLowerCase()}</button></div>`;
+}
+function ctxAside(){
+ const n=launch.indexOf(0), done=launch.filter(Boolean).length, tot=ROAD.length, r=n>=0?ROAD[n]:null;
+ const pros=[...new Set(CASES.map(c=>c.pro))].map(exp).filter(Boolean).slice(0,3);
+ return `<aside class="cctx" aria-label="What Wa knows">
+  <span class="eyebrow">Context Wa is using</span>
+  <button class="ctxroad" data-page="roadmap"><span class="k" aria-hidden="true">道</span><b>Roadmap · ${done} of ${tot} steps done</b><span>${r?'Next: '+esc(r.t):'Every step is done'}</span><span class="cbar"><i style="width:${Math.round(done/tot*100)}%"></i></span></button>
+  ${r?`<span class="eyebrow">Suggested next</span>
+  <button class="ctxi" data-rgo="${n}"><span class="k" aria-hidden="true">${r.p.split(' · ')[0]}</span><span><b>Step:</b> ${esc(r.t)}</span></button>
+  ${['you','wa'].includes(r.w)?'':`<button class="ctxi" data-act="findpro" data-pt="${r.w}"><span class="k" aria-hidden="true">${PROS[r.w][1].slice(0,1)}</span><span><b>Find:</b> ${PROS[r.w][0]} · ${PROS[r.w][2].toLowerCase()}</span></button>`}
+  <button class="ctxi" data-act="askc" data-q="${esc('Explain the roadmap step "'+r.t+'" simply, and what I should bring.')}"><span class="k fuji" aria-hidden="true">問</span><span><b>Ask Wa:</b> explain this step</span></button>`:''}
+  ${pros.length?`<span class="eyebrow">Your human partners</span>${pros.map(e=>`<button class="ctxp" data-exp="${e.id}"><span>${esc(e.n)}</span><span class="ok">In your cases</span></button>`).join('')}`:''}
+  <p class="cdis">Wa is not a lawyer or visa agent. Answers are general guidance from WaWay content.</p>
+ </aside>`;
+}
 function chatHTML(m,i){
  if(m.card){ const e=exp(m.card.expert_id)||{n:m.card.expert_id,id:''}; return `<div class="bk"><span class="tag t-ai" style="justify-self:start">Appointment request · needs your OK</span><b>${esc(e.n)}</b><span style="color:var(--soft);font-size:14px">${esc(m.card.slot)} · ${esc(m.card.mode||'Online')}</span><b style="font-size:14px">${esc(m.card.subject)}</b><pre>${esc(m.card.body_ja||'')}${m.card.body_ja&&m.card.body_en?'\n\n———\n\n':''}${esc(m.card.body_en||'')}</pre><div class="badges">${m.card.sent?'<span class="tag t-ok">Sent and added to Cases</span>':`<button class="btn sm" data-act="cardok" data-i="${i}">Confirm and send</button><button class="btn sec sm" data-act="cardcopy" data-i="${i}">Copy email</button><button class="btn txt sm" data-act="carddel" data-i="${i}">Discard</button>`}</div></div>`; }
- return `<div class="bub ${m.r} ${m.think?'think':''}">${fmt(m.c)}</div>`;
+ if(m.r==='u') return `<div class="bub u">${fmt(m.c)}</div>`;
+ return `<div class="amsg ${m.think?'think':''}"><span class="wlbl">Wa</span><div class="bub a">${fmt(m.c)}</div>${!m.think&&i>0?legalNudge(m.c):''}</div>`;
 }
 function emailFor(e, purpose, slot){
  const ja=`${e.n} ご担当者様\n\nはじめてご連絡いたします。${CO.short}（設立準備中）の${CO.me}と申します。\n${purpose}について、ご相談させていただきたくご連絡いたしました。\n\n${slot?`${slot} にお時間をいただくことは可能でしょうか。`:'ご都合のよい日時をお知らせいただけますと幸いです。'}\nまた、初回相談の費用についても教えていただけますでしょうか。\n\nどうぞよろしくお願いいたします。\n\n${CO.me}\n${CO.email}`;
@@ -1794,6 +2024,7 @@ function paintChat(){
  const m=$('#msgs'); if(!m){ render(); return; }
  m.innerHTML=chat.map(chatHTML).join(''); m.scrollTop=m.scrollHeight;
  const b=document.querySelector('#cform .btn'); if(b) b.disabled=chatBusy;
+ const st=$('#cstat'); if(st&&!srOn) st.textContent=chatBusy?'● Thinking':'● Ready'; const wv=document.querySelector('.wav'); if(wv) wv.classList.toggle('live',chatBusy);
 }
 
 /* ---------- Live mode (Supabase + Google + Claude). Ignored in demo mode. ---------- */
@@ -2044,6 +2275,7 @@ document.addEventListener('click', e=>{
   case 'assignOpen': assignModal(); break;
   case 'close': closeModal(); break;
   case 'assign': closeModal(); toast(`"${$('#mp').value}" assigned to ${$('#mw').value.split(' · ')[0]}`); break;
+  case 'cmic': micToggle(b); break;
   case 'findpro': expT=d.pt; expQ=''; go('experts'); break;
   case 'askc': go('concierge'); ask(d.q); break;
   case 'bookOpen': bookModal(); break;
