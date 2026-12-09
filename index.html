@@ -679,6 +679,19 @@ h1,h2,h3{letter-spacing:-.01em}
 .reveal,.ilogin{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in,.ilogin.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal,.ilogin{opacity:1;transform:none;transition:none}.iin,.scrollcue i::after{animation:none}}
+
+/* path order + unit checks */
+.ucheck{width:64px;height:64px;border-radius:14px;border:2px dashed var(--line);background:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:900;color:var(--soft);transform:rotate(45deg)}
+.ucheck span{transform:rotate(-45deg)}
+.ucheck.open{border:2px solid var(--shu);color:var(--shu);background:var(--shuPale)}
+.ucheck.done{border:2px solid var(--ok);background:var(--ok);color:#fff}
+.ucheck.lock{cursor:default}
+.ucq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.ucq legend{padding:0 4px;font-weight:600}
+.ucq.ok{border-color:var(--ok);background:var(--okPale)}.ucq.bad{border-color:var(--shu);background:var(--shuPale)}
+.ucopt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;min-height:40px;cursor:pointer}
+.ucopt input{margin-top:5px;accent-color:var(--ai)}
+.ucfb{margin:4px 0 0;font-size:14px;color:var(--soft)}.ucfb:empty{display:none}
 </style>
 
 <div class="app" id="app">
@@ -1039,7 +1052,7 @@ function tripModal(i){
 
 TEAM.push({n:'Haruto S.',r:'Sales associate · Japan',e:'haruto.s@andes-trading.example',d:'sales',p:55,last:'Yesterday',s:'ok',sum:['Native','Customer care, Teamwork','Working with a very direct founder']});
 const REQ = {}; Object.keys(DEPTV).forEach(k=>REQ[k]=new Set(DEPTV[k].slice(0,2)));
-let week1On = true;
+let week1On = true, inOrder = false;
 const WEEK1 = PATHS[0][1];
 const LEADS = {sales:0};
 const meIdx = () => (role==='lead' || (window.WA&&WA.user)) ? 0 : ME;
@@ -1093,6 +1106,33 @@ function lessonOrder(){
  return [...WEEK1, ...V.map(v=>v[0]).filter(id=>!WEEK1.includes(id))];
 }
 const lessonNo = id => lessonOrder().indexOf(id)+1;
+/* ---------- Path order: guide by default, strict only if the manager turns it on ---------- */
+const myPath = () => role==='manager' ? [] : pathUnits(TEAM[meIdx()].d).flatMap(u=>u[2]);
+const pathNext = () => myPath().find(id=>!watched.has(id));
+const isAhead = id => { const p=myPath(), i=p.indexOf(id), n=p.indexOf(pathNext()); return i>=0 && n>=0 && i>n && !watched.has(id); };
+const ucKey = u => 'check:'+u[1].toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function orderGuard(id){
+ if(role==='manager' || !isAhead(id)) return false;
+ const nx=vby(pathNext()), v=vby(id);
+ if(inOrder){
+  openModal(`<h2 style="font-size:22px;font-weight:900">Lessons go in order</h2><p>Your manager asks the team to follow the path in order. Next up is lesson ${lessonNo(nx[0])}: <b>${esc(nx[2])}</b> (${nx[3]} min).</p><p class="note" style="margin:0">“${esc(v[2])}” opens when you reach it.</p><div class="badges" style="margin-top:16px"><button class="btn" data-act="gonext" data-id="${nx[0]}">Go to lesson ${lessonNo(nx[0])}</button><button class="btn txt" data-act="close">Close</button></div>`);
+ } else {
+  openModal(`<h2 style="font-size:22px;font-weight:900">This builds on an earlier lesson</h2><p>“${esc(v[2])}” is lesson ${lessonNo(id)} of your path. You haven’t done lesson ${lessonNo(nx[0])} yet: <b>${esc(nx[2])}</b> (${nx[3]} min).</p><p class="note" style="margin:0">You can still open it now. It counts toward your path either way.</p><div class="badges" style="margin-top:16px"><button class="btn" data-act="gonext" data-id="${nx[0]}">Watch lesson ${lessonNo(nx[0])} first</button><button class="btn sec" data-act="gonext" data-id="${id}">Continue anyway</button></div>`);
+ }
+ return true;
+}
+let ucAns={};
+function unitCheckModal(ui){
+ const u=pathUnits(TEAM[meIdx()].d)[ui]; if(!u) return;
+ const qs=u[2].filter(id=>LESSONS[id]&&LESSONS[id].q).slice(0,5); ucAns={};
+ if(!qs.length){ markUnit(u); return; }
+ openModal(`<span class="tag t-ai">${esc(u[0])} · check</span><h2 style="font-size:22px;font-weight:900;margin-top:8px">${esc(u[1])}</h2><p class="note">${qs.length} question${qs.length>1?'s':''} from this unit. Get ${Math.ceil(qs.length*0.8)} right to pass. You can retry as many times as you like.</p>
+  <form id="ucform" data-u="${ui}">${qs.map((id,qi)=>{const q=LESSONS[id].q; return `<fieldset class="ucq"><legend><b>${qi+1}.</b> ${esc(q[0])}</legend>${q[1].map((o,oi)=>`<label class="ucopt"><input type="radio" name="q${qi}" value="${oi}" data-uq="${id}"> ${esc(o)}</label>`).join('')}<p class="ucfb" id="ucfb${qi}" aria-live="polite"></p></fieldset>`;}).join('')}
+  <div class="badges" style="margin-top:14px"><button class="btn" type="submit">Check my answers</button><button class="btn txt" type="button" data-act="close">Close</button></div></form>`);
+}
+function markUnit(u){
+ const k=ucKey(u); watched.add(k); if(LIVE()) once('done:'+k, ()=>WA.saveProgress(k)).catch(()=>{});
+}
 const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><span class="lno">Lesson ${lessonNo(v[0])}</span><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
@@ -1419,8 +1459,9 @@ const views = {
   let k=0;
   return `<div class="head"><div><h1>${t('progress')}</h1><p>Your learning path · ${dname(d)}</p></div></div>
   <div class="pstats"><div><b>${done}</b><span>lessons done</span></div><div><b>${mins}</b><span>minutes learned</span></div><div><b>${all.length?Math.round(done/all.length*100):0}%</b><span>to Business Ready</span></div></div>
-  <div class="trail">${units.map(([un,title,ids])=>`<div class="unit"><span>${un}</span><b>${esc(title)}</b><em>${ids.filter(id=>watched.has(id)).length}/${ids.length}</em></div>
-   ${ids.map(id=>{const v=vby(id), st=watched.has(id)?'done':id===cur?'cur':'next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="transform:translateX(${x}px)">${st==='cur'?`<span class="bubble">Start</span>`:''}<button class="node ${st}" data-vid="${id}" aria-label="${esc(v[2])} (${st==='done'?'done':st==='cur'?'next up':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':st==='cur'?'★':cat(v[1])[2]}</span></button><span class="ntitle"><em class="nno">${lessonNo(id)}</em>${esc(v[2])}</span></div>`;}).join('')}`).join('')}
+  <div class="trail">${units.map(([un,title,ids],ui)=>`<div class="unit"><span>${un}</span><b>${esc(title)}</b><em>${ids.filter(id=>watched.has(id)).length}/${ids.length}</em></div>
+   ${ids.map(id=>{const v=vby(id), st=watched.has(id)?'done':id===cur?'cur':'next', lk=inOrder&&st==='next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="transform:translateX(${x}px)">${st==='cur'?`<span class="bubble">Start</span>`:''}<button class="node ${st}" data-vid="${id}" aria-label="${esc(v[2])} (${st==='done'?'done':st==='cur'?'next up':lk?'locked until earlier lessons are done':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':st==='cur'?'★':lk?'🔒':cat(v[1])[2]}</span></button><span class="ntitle"><em class="nno">${lessonNo(id)}</em>${esc(v[2])}</span></div>`;}).join('')}
+   ${(()=>{const left=ids.filter(id=>!watched.has(id)).length, ok=watched.has(ucKey([un,title,ids])); return `<div class="node-wrap"><button class="ucheck ${ok?'done':left?'lock':'open'}" data-act="ucheck" data-u="${ui}" aria-label="${esc(un)} check: ${ok?'passed':left?'opens after '+left+' more lesson'+(left>1?'s':''):'ready'}"><span aria-hidden="true">${ok?'✓':left?'🔒':'問'}</span></button><span class="ntitle">${ok?'Unit check passed':left?`Unit check · opens after ${left} more lesson${left>1?'s':''}`:'Unit check · ready'}</span></div>`;})()}`).join('')}
    <div class="node-wrap"><span class="hanko big" aria-hidden="true">Business<br>Ready</span><span class="ntitle">${done===all.length&&all.length?'Badge earned!':'Finish the path to earn your badge'}</span></div>
   </div>`;
  },
@@ -1673,6 +1714,7 @@ const views = {
   return `<div class="head"><div><h1>${t('plan')}</h1><p>Set required lessons once per department. Every new person in that department gets them automatically.</p></div></div>
   <div class="card" style="border-color:var(--ai)"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><span class="tag t-ai">Company-wide</span><h3 style="margin:8px 0 2px;font-size:20px;font-weight:900">${PATHS[0][0]}</h3><p class="note" style="margin:0">For every new hire, in every department · due within 7 days of joining · ${WEEK1.reduce((a,id)=>a+vby(id)[3],0)} min</p></div><label class="tgl"><input type="checkbox" id="wk1" ${week1On?'checked':''}>Assign automatically</label></div>
   <div class="badges" style="margin-top:10px">${WEEK1.map(id=>`<span class="tag t-ai">${esc(vby(id)[2])}</span>`).join('')}</div></div>
+  <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0 0 2px;font-size:18px;font-weight:800">Require lessons in order</h3><p class="note" style="margin:0">${inOrder?'On: team members unlock each lesson after finishing the one before it.':'Off: team members can open any lesson. WaWay suggests the next one and notes when a lesson builds on an earlier one.'} Unit checks always open once a unit is finished.</p></div><label class="tgl"><input type="checkbox" id="inord" ${inOrder?'checked':''}>In order</label></div></div>
   ${depts.map(d=>{const ids=DEPTV[d]||[], rq=ids.filter(id=>REQ[d].has(id)), members=TEAM.filter(m=>m.d===d);return `<section class="phase"><h2>${dname(d)} <small>${rq.length} required · ${ids.length-rq.length} optional · ${rq.reduce((a,id)=>a+vby(id)[3],0)} min required</small></h2><div class="card">
    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><label class="note" for="ld_${d}" style="margin:0">${t('lead')}</label><select class="sel" id="ld_${d}" data-lead="${d}" style="min-height:40px"><option value="">No lead yet</option>${members.map(m=>`<option value="${TEAM.indexOf(m)}" ${LEADS[d]===TEAM.indexOf(m)?'selected':''}>${esc(m.n)}</option>`).join('')}</select><span class="note" style="margin:0">${members.length} ${members.length===1?'person':'people'}</span></div>
    ${ids.map(id=>{const v=vby(id), r=REQ[d].has(id);return `<div class="drow"><div class="grow"><b>${esc(v[2])}</b><span>${esc(cat(v[1])[1])} · ${v[3]} min${v[6]?' · made for '+dname(v[6]):''}</span></div><div class="seg2" role="group" aria-label="Required or optional"><button data-req="${d}|${id}|1" aria-pressed="${r}">${t('required')}</button><button data-req="${d}|${id}|0" aria-pressed="${!r}">${t('optional')}</button></div></div>`;}).join('')}
@@ -1830,7 +1872,7 @@ async function afterAuth(p){
  }
  const c=p.company||{};
  Object.assign(CO,{name:c.name||CO.name,short:c.name||CO.short,form:c.form||CO.form,stage:c.stage||CO.stage,industry:c.industry||CO.industry,area:c.area||CO.area,size:c.size||CO.size});
- if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false;
+ if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true;
  if(c.goals&&c.goals.length) product = c.goals.includes('launch')&&!c.goals.includes('etiquette') ? 'launch' : 'etiquette';
  if(c.biz){ applyBiz(c.biz); }
  if(c.launch_done){ ROAD.forEach((r,i)=>launch[i]=c.launch_done[r.t]?1:0); }
@@ -2022,7 +2064,7 @@ document.addEventListener('click', e=>{
  if(d.cal&&window.WA&&WA.on){ if(d.cal!=='google'){ toast('Outlook and Apple Calendar are coming soon. Use Google for now.'); return; } if(WA.googleToken()){ loadCalendar().then(()=>{ loadSlots(); paintOb(); }); } else WA.signInGoogle({role, auth:'login'}); return; }
  if(d.cal){ calc=d.cal; paintOb(); toast(`${CALS.find(c=>c[0]===d.cal)[1]} connected (demo)`); return; }
  if(d.page){ go(d.page); return; }
- if(d.vid){ vid=d.vid; go('video'); return; }
+ if(d.vid){ if(orderGuard(d.vid)) return; vid=d.vid; go('video'); return; }
  if(d.cat){ catF=d.cat; render(); return; }
  if(d.libtab){ libTab=d.libtab; catF='all'; render(); return; }
  if(d.rgo!==undefined){ rmSel=+d.rgo; go('roadmap'); return; }
@@ -2044,6 +2086,8 @@ document.addEventListener('click', e=>{
   case 'assignOpen': assignModal(); break;
   case 'close': closeModal(); break;
   case 'assign': closeModal(); toast(`"${$('#mp').value}" assigned to ${$('#mw').value.split(' · ')[0]}`); break;
+  case 'gonext': closeModal(); vid=d.id; go('video'); break;
+  case 'ucheck': { const u=pathUnits(TEAM[meIdx()].d)[+d.u]; const left=u[2].filter(id=>!watched.has(id)).length; if(left){ toast(`Finish the ${left} lesson${left>1?'s':''} left in this unit to open the unit check.`); break; } unitCheckModal(+d.u); break; }
   case 'findpro': expT=d.pt; expQ=''; go('experts'); break;
   case 'askc': go('concierge'); ask(d.q); break;
   case 'bookOpen': bookModal(); break;
@@ -2114,6 +2158,7 @@ document.addEventListener('change', e=>{
  if(x.id==='eff'){ expFF=x.checked; render(); }
  if(x.id==='mlang'||x.dataset.langsel!==undefined){ lang=x.value; render(); }
  if(x.dataset.doc&&x.files&&x.files[0]){ const id=x.dataset.doc, f=x.files[0]; if(LIVE()){ toast('Uploading…'); WA.uploadDoc(id,f).then(r=>{ FILES[id]=r; toast('Uploaded: '+f.name); render(); }).catch(e=>toast(e.message)); return; } FILES[id]={name:f.name,date:'Today'}; toast('Uploaded: '+f.name); render(); return; }
+ if(x.id==='inord'){ inOrder=x.checked; if(LIVE()) WA.updateCompany({in_order:inOrder}).catch(e=>toast(e.message)); toast(inOrder?'Lessons now unlock in order for your team':'Your team can open any lesson again'); render(); return; }
  if(x.id==='wk1'){ week1On=x.checked; if(LIVE()) WA.updateCompany({week1_on:week1On}).catch(e=>toast(e.message)); toast(week1On?'Week 1 path will be assigned to every new hire':'Week 1 path turned off'); render(); return; }
  if(x.dataset.lead!==undefined){ if(LIVE()){ const old=LEADS[x.dataset.lead]; if(old!==undefined&&TEAM[old]&&TEAM[old].id) WA.updateMember(TEAM[old].id,{role:'member'}).catch(()=>{}); if(x.value!==''&&TEAM[+x.value].id) WA.updateMember(TEAM[+x.value].id,{role:'lead'}).catch(e=>toast(e.message)); } if(x.value==='') delete LEADS[x.dataset.lead]; else { LEADS[x.dataset.lead]=+x.value; toast(`${TEAM[+x.value].n} is now the ${dname(x.dataset.lead)} lead`); } render(); return; }
  if(x.dataset.dept!==undefined){ const m=TEAM[+x.dataset.dept]; if(m.d!==x.value){ (m.hist=m.hist||[]).push({from:m.d,to:x.value,date:today()}); } m.d=x.value; if(LIVE()&&m.id) WA.updateMember(m.id,{department:x.value}).catch(e=>toast(e.message)); toast(`${m.n} moved to ${dname(m.d)}. ${(DEPTV[m.d]||[]).length} lessons tailored for them.`); render(); }
@@ -2125,7 +2170,14 @@ document.addEventListener('keydown', e=>{
   if(sub&&!sub.disabled){ e.preventDefault(); sub.click(); }
  }
  if(e.key==='Escape') closeModal(); const pin=e.target.closest&&e.target.closest('.pin'); if(pin&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); expId=pin.dataset.exp; go('expert'); } });
-document.addEventListener('submit', e=>{ if(e.target.id==='cform'){ e.preventDefault(); const i=$('#cin'); const q=i.value; i.value=''; ask(q); } });
+document.addEventListener('submit', e=>{ if(e.target.id==='ucform'){ e.preventDefault(); const f=e.target, ui=+f.dataset.u, u=pathUnits(TEAM[meIdx()].d)[ui];
+  const sets=[...f.querySelectorAll('fieldset')]; let right=0;
+  sets.forEach((fs,qi)=>{ const sel=fs.querySelector('input:checked'), id=fs.querySelector('input').dataset.uq, q=LESSONS[id].q, ok=sel&&+sel.value===q[2]; if(ok) right++; fs.classList.toggle('ok',!!ok); fs.classList.toggle('bad',!ok); $('#ucfb'+qi).textContent = ok?'Right.':(sel?'Not quite. ':'No answer. ')+q[3]; });
+  const need=Math.ceil(sets.length*0.8);
+  if(right>=need){ markUnit(u); closeModal(); render(); toast(`${u[0]} check passed: ${right} of ${sets.length}. Well done.`); }
+  else toast(`${right} of ${sets.length} right. You need ${need}. Read the notes and try again.`);
+  return; }
+ if(e.target.id==='cform'){ e.preventDefault(); const i=$('#cin'); const q=i.value; i.value=''; ask(q); } });
 $('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
 addEventListener('offline', ()=>toast('You are offline. You can keep reading; changes will need a connection.'));
 addEventListener('online', ()=>toast('Back online'));
