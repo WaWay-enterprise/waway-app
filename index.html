@@ -1498,7 +1498,7 @@ const views = {
   return `<div class="head"><div><h1>${t('concierge')}</h1><p>Ask anything about launching in Japan. Nothing is sent or booked until you confirm.</p></div></div>
   <div class="chat"><div class="msgs" id="msgs">${chat.map(chatHTML).join('')}</div>
   <div class="sugg">${sug.map(s=>`<button class="chip" data-act="askc" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-  <form class="compose" id="cform"><input id="cin" autocomplete="off" placeholder="Ask in any language…" aria-label="Message the concierge"><button class="btn" ${chatBusy?'disabled':''}>Send</button></form></div>
+  <form class="compose" id="cform"><input id="cin" maxlength="2000" autocomplete="off" placeholder="Ask in any language…" aria-label="Message the concierge"><button class="btn" ${chatBusy?'disabled':''}>Send</button></form></div>
   <p class="note">AI answers can be wrong. Check important details with the professional.</p>`;
  },
  cases(){
@@ -1644,8 +1644,8 @@ async function ask(q){
  if(LIVE()||(window.WA&&WA.ai)){
   const hist2=chat.filter(m=>!m.card&&!m.think&&m.c&&m!==th).map(m=>({role:m.r==='u'?'user':'assistant',content:m.c}));
   while(hist2.length&&hist2[0].role!=='user') hist2.shift();
-  try{ const txt=await WA.concierge({system:SYS.replace('Valeria G, founder of Andes Trading (in setup)',CO.me+', '+CO.role+' of '+CO.short), history:hist2, tools:TOOLS, onText:x=>{ th.c=x; th.think=0; paintChat(); }}); th.c=txt||th.c; th.think=0; }
-  catch(e){ chat.splice(chat.indexOf(th),1); chat.push({r:'a',c:'The concierge is not available right now ('+(e.message||e)+'). Check the ANTHROPIC_API_KEY in Netlify.'}); }
+  try{ const txt=await WA.concierge({profile:{name:CO.me,role:CO.role,company:CO.short}, history:hist2, tools:TOOLS, onText:x=>{ th.c=x; th.think=0; paintChat(); }}); th.c=txt||th.c; th.think=0; }
+  catch(e){ chat.splice(chat.indexOf(th),1); chat.push({r:'a',c:'The concierge is not available right now: '+(e.message||e)}); }
   chatBusy=false; paintChat(); return;
  }
  const s = await Promise.race([sampleP, new Promise(r=>setTimeout(()=>r(null),3000))]);
