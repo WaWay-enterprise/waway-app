@@ -118,14 +118,14 @@ Ya no necesitas Google Maps: el mapa usa **Geoapify** (Paso 5). Si algún día p
 El concierge usa una **función de Netlify** (`netlify/functions/concierge.mjs`) que guarda tu clave en el servidor. No necesitas Supabase para esto.
 
 1. **console.anthropic.com → API Keys → Create key** → cópiala.
-2. **Pon un límite de gasto:** *Settings → Limits* (por ejemplo 10 USD al mes), por si alguien abusa del concierge.
+2. **Pon un límite de gasto:** *Settings → Limits* (por ejemplo 20 USD al mes), por si alguien abusa del concierge.
 3. Netlify → tu sitio → **Keys and secrets / Environment variables → Add a key**:
    - Nombre: `ANTHROPIC_API_KEY`
    - Valor: tu clave
    - **Marca "Contains secret values"** (esta sí es secreta; nunca aparece en la página).
 4. Haz un nuevo deploy (o sube cualquier cambio a GitHub).
 5. Opcional: la variable `ANTHROPIC_MODEL` cambia el modelo (por defecto `claude-sonnet-5-5`).
-6. Opcional: la variable `CONCIERGE_DAILY_LIMIT` fija cuántas preguntas responde el concierge al día en todo el sitio (por defecto 300). Al llegar al límite se pausa hasta el día siguiente (hora de Japón).
+6. Opcional: la variable `CONCIERGE_DAILY_LIMIT` fija cuántas preguntas responde el concierge al día en todo el sitio (por defecto 100). Al llegar al límite se pausa hasta el día siguiente (hora de Japón).
 
 **Protecciones que ya trae el concierge** (en `netlify/functions/concierge.mjs`):
 - Las instrucciones de Claude y la lista de herramientas están en el servidor; el navegador no puede cambiarlas.

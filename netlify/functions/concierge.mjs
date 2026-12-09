@@ -7,7 +7,7 @@
 // 2. Every message is checked: only plain text from the user, and only WaWay tools and their results.
 // 3. Only requests from the WaWay site itself (or localhost while testing) are answered.
 // 4. Rate limit per visitor: 20 requests a minute (Netlify, see config at the bottom).
-// 5. Daily limit for the whole site: CONCIERGE_DAILY_LIMIT requests (default 300), counted in Netlify Blobs.
+// 5. Daily limit for the whole site: CONCIERGE_DAILY_LIMIT requests (default 100), counted in Netlify Blobs.
 //    When it is reached, the concierge pauses until the next day (Japan time).
 
 import { getStore } from '@netlify/blobs';
@@ -84,7 +84,7 @@ function checkMessages(messages) {
 // Counts today's requests (Japan date). Returns false when the daily limit is reached.
 // If Netlify Blobs is unavailable, the concierge keeps working (the per-visitor limit still applies).
 async function underDailyLimit() {
-  const limit = Number(process.env.CONCIERGE_DAILY_LIMIT) || 300;
+  const limit = Number(process.env.CONCIERGE_DAILY_LIMIT) || 100;
   const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   try {
     const store = getStore('concierge-usage');
