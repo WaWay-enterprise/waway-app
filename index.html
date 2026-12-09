@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="integrations.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, trustworthy, omotenashi: the app asks first, then tailors, then reminds.
    IDEA: a well-run Japanese office: a welcome interview, tidy shelves of lessons, one shared calendar.
@@ -444,12 +444,128 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .sum dt{color:var(--soft)}.sum dd{margin:0}
 .addr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 .addr code{font-family:inherit;font-weight:700;color:var(--ai);overflow-wrap:anywhere}
+
+/* ===== Redesign: one product at a time, one next step ===== */
+body{font-family:"Plus Jakarta Sans","Zen Kaku Gothic New","Noto Sans Devanagari",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.01em}
+.mtop .hl,.mtop .hr{display:flex;align-items:center;gap:8px}
+#crumb:empty{display:none}
+.prodswitch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px 6px 6px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.prodswitch span{width:28px;height:28px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:14px}
+.prodswitch em{font-style:normal;color:var(--soft);font-size:13px}
+.hbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-weight:800;font-size:17px;color:var(--ai);cursor:pointer}
+.app.noside .dock{display:none}
+.side .backall{border:0;background:none;color:var(--soft);font:inherit;font-size:14px;text-align:left;padding:4px 10px;cursor:pointer;border-radius:8px}
+.side .backall:hover{color:var(--ai);background:var(--aiPale)}
+.prodname{display:flex;gap:10px;align-items:center;padding:12px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.prodname b{display:block;font-size:18px}.prodname span:not(.prodic){display:block;font-size:12px;color:var(--soft);line-height:1.3}
+.prodname .prodic{width:40px;height:40px;border-radius:12px;font-size:18px;margin:0;flex:none}
+.navlist{display:grid;gap:2px}
+.navlist .nav{min-height:46px;font-size:15px}
+.navlist .nav i{width:22px;text-align:center;font-style:normal}
+@media(min-width:900px){
+ .app.on:not(.noside){display:grid!important;grid-template-columns:248px minmax(0,1fr)}
+ .app.on:not(.noside) .side{display:flex!important;padding:16px 12px;height:100vh;position:sticky;top:0}
+ .dock{display:none!important}
+ .main{padding-bottom:64px!important}
+}
+.dock .tabbar .nav span{display:block}
+.morei{display:flex;gap:12px;align-items:center;width:100%;min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-weight:700;margin-bottom:8px;padding:0 16px;cursor:pointer;color:var(--ink)}
+.morei i{font-style:normal;width:24px;text-align:center;color:var(--ai)}
+.eyebrow{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--shu)}
+.sech{font-size:18px;margin:28px 0 12px}
+/* chooser */
+.choose{max-width:1040px;margin:0 auto;padding-top:8px}
+.choose h1{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:0}
+.choose .sub{color:var(--soft);margin:8px 0 22px}
+.prodgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.prod{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:24px;padding:0;overflow:hidden;font:inherit;color:var(--ink);cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(27,38,64,.45);border-color:var(--ai)}
+.prod:hover .pimgw img{transform:scale(1.05)}
+.pimgw{position:relative;height:190px;background:var(--aiPale);overflow:hidden;display:block}
+.pimgw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:transform .6s,opacity .4s}.pimgw img.ld{opacity:1}
+.pimgw .pk{position:absolute;left:20px;bottom:-22px;width:56px;height:56px;border-radius:16px;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900;border:4px solid var(--paper);z-index:2}
+.pb{display:flex;flex-direction:column;gap:8px;padding:34px 22px 22px}
+.pb .plan{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.pb h2{font-size:30px;font-weight:800;margin:0}
+.pb .pd{color:var(--soft)}
+.pst{display:flex;flex-direction:column;gap:6px;padding:12px 0 4px;border-top:1px solid var(--line);margin-top:4px}
+.pst .tag{align-self:flex-start;white-space:normal}
+.pcta{margin-top:10px;align-self:stretch;justify-content:center}
+.also{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;color:var(--soft);font-size:14px}
+.also span{margin-right:4px}
+/* hero = the one next step */
+.hero{background:linear-gradient(135deg,var(--ai),#2b3d66);color:#fff;border-radius:24px;padding:24px;margin-bottom:8px;box-shadow:0 24px 48px -30px rgba(27,38,64,.8)}
+.hero .eyebrow{color:#F3B7A9}
+.hero h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 6px;color:#fff}
+.hero>p{margin:0 0 16px;color:rgba(255,255,255,.82);max-width:62ch}
+.hero .btn.big{background:var(--shu);color:#fff;border-color:var(--shu)}
+.hero .btn.sec{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.heroacts{display:flex;gap:10px;flex-wrap:wrap}
+.btn.big{min-height:54px;padding:0 26px;font-size:17px;font-weight:800}
+.heromini{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14px;color:rgba(255,255,255,.8)}
+.heromini .meter{flex:1;background:rgba(255,255,255,.18);margin:0}.heromini .meter i{background:#fff}
+.stages{display:flex;gap:4px;margin-bottom:18px;overflow-x:auto;padding-bottom:2px}
+.sg{flex:1;min-width:38px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.sg::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:rgba(255,255,255,.25);z-index:0}.sg:first-child::before{display:none}
+.sg.done::before,.sg.cur::before{background:#fff}
+.sg i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);position:relative;z-index:1}
+.sg.done i{background:#fff;color:var(--ai)}.sg.cur i{background:var(--shu);color:#fff;box-shadow:0 0 0 4px rgba(200,67,43,.35)}
+.sg em{font-style:normal;font-size:11px;color:rgba(255,255,255,.7);text-align:center;line-height:1.2;max-width:96px}
+@media(max-width:700px){.sg em{display:none}.sg.cur em{display:block;position:absolute;top:38px;white-space:nowrap;color:#fff}.stages{padding-bottom:18px}}
+.hchk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.hchk li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.08);border-radius:14px;padding:12px}
+.hchk li.cur{background:#fff;color:var(--ink)}.hchk li.cur .grow span{color:var(--soft)}
+.hchk .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.18);flex:none}
+.hchk li.done .n{background:var(--ok);color:#fff}.hchk li.cur .n{background:var(--shu);color:#fff}
+.hchk .grow b{display:block}.hchk .grow span{font-size:13px;color:rgba(255,255,255,.75)}
+.hchk li.done{opacity:.75}
+.hchk li .btn{margin-left:auto}
+/* tiles */
+.tile{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--ai)}
+.tile .tic{width:38px;height:38px;border-radius:10px;background:var(--aiPale);color:var(--ai);display:grid;place-items:center;font-weight:800;margin-bottom:6px}
+.tile b{font-size:26px;font-weight:800}.tile span:last-child{color:var(--soft);font-size:14px}
+/* how it works */
+.howcard{background:var(--paper);border:1px dashed var(--ai);border-radius:20px;padding:16px 18px;margin:0 0 16px}
+.howh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.howcard ol,.howlist{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:h}
+.howlist{grid-template-columns:1fr;margin-bottom:16px}
+.howcard li,.howlist li{counter-increment:h;display:flex;flex-direction:column;gap:2px;padding-left:40px;position:relative}
+.howcard li::before,.howlist li::before{content:counter(h);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--aiPale);color:var(--ai);display:grid;place-items:center;font-weight:800;font-size:14px}
+.howcard li span,.howlist li span{font-size:14px;color:var(--soft)}
+/* worker home */
+.cont{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:0;border-radius:24px;overflow:hidden;background:var(--ai);color:#fff;text-align:left;font:inherit;cursor:pointer;padding:0;width:100%;box-shadow:0 24px 48px -30px rgba(27,38,64,.8);transition:transform .25s}
+.cont:hover{transform:translateY(-3px)}.cont:hover .cimg2 img{transform:scale(1.05)}
+.cimg2{position:relative;min-height:220px;background:#2b3d66;overflow:hidden}
+.cimg2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s,transform .6s}.cimg2 img.ld{opacity:1}
+.cb{display:flex;flex-direction:column;gap:8px;padding:24px;justify-content:center}
+.cb .eyebrow{color:#F3B7A9}.cb b{font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.25}.cb .note{color:rgba(255,255,255,.75)}
+.cb .btn.big{background:var(--shu);color:#fff;align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center}
+@media(max-width:700px){.cont{grid-template-columns:1fr}.cimg2{min-height:170px}}
+.rqh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rqlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rqi{display:flex;gap:12px;align-items:center;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.rqi:hover{border-color:var(--ai)}
+.rqi .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);color:var(--soft);flex:none}
+.rqi.done .n{background:var(--ok);color:#fff}.rqi.nx{border-color:var(--shu);background:var(--shuPale)}.rqi.nx .n{background:var(--shu);color:#fff}
+.rqi .grow b{display:block}.rqi .grow span{font-size:13px;color:var(--soft)}
+.rqi .go{font-weight:700;color:var(--ai);font-size:14px}.rqi.nx .go{color:var(--shu)}
+/* library */
+.libtabs{display:inline-grid;margin-bottom:14px}.libtabs button{min-height:42px;font-size:14px;padding:0 18px}
+.libtabs button[aria-pressed=true]:first-child,.libtabs button[aria-pressed=true]{background:var(--ai);color:var(--aiInk)}
+.resbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-weight:700}
+.cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.cats .chip{flex:none}
+
+@media(max-width:600px){.mtop .logobtn{font-size:0;gap:0;padding:0 4px}.mtop .logobtn .minilogo{width:40px}.mtop{flex-wrap:nowrap!important}.prodswitch{padding:4px 10px 4px 4px;font-size:14px}.hbtn,.mtop .gear{width:40px;height:40px}}
+.app.noside .mtop .logobtn{font-size:20px}
 </style>
 
 <div class="app" id="app">
   <nav class="side" id="side" aria-label="Main"></nav>
   <div>
-    <header class="mtop"><button class="logobtn" id="homebtn" aria-label="Main dashboard"><span class="minilogo" aria-hidden="true"></span>Waway</button><select id="mlang" aria-label="Language"></select><button class="gear" id="gearbtn" data-page="settings" aria-label="Settings">⚙</button></header>
+    <header class="mtop"><div class="hl"><button class="logobtn" id="homebtn" aria-label="Home"><span class="minilogo" aria-hidden="true"></span>Waway</button><div id="crumb"></div></div><div class="hr"><select id="mlang" aria-label="Language"></select><button class="hbtn" data-act="howto" aria-label="How it works">?</button><button class="gear" id="gearbtn" data-page="settings" aria-label="Settings">⚙</button></div></header>
     <main class="main" id="view"></main>
   </div>
   <nav class="dock" aria-label="Main"><div class="in"><div id="mhub"></div><div class="tabbar" id="tabbar"></div></div></nav>
@@ -792,6 +908,7 @@ const EVENTS = [['Thu 10 Dec · 16:00','1-on-1 with Valeria (30 min)','Google Me
 
 let role='manager', stage='login', obStep=-1, ans={}, calc=null, page='home', catF='all', lvlF='all', depF='all', q='', vid=null, launch=LAUNCH.map(l=>l[2]);
 applyBiz(CO.biz);
+let planSeen=false, libTab='mine';
 const watched = new Set(V.filter(v=>v[5]).map(v=>v[0]));
 
 const toast = m => { const e=$('#toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),2400); };
@@ -884,20 +1001,31 @@ const planChip = h => h==='launch' ? `<button class="planchip" data-act="plans">
 const today = () => new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 let perms = {loc:null,mic:null,notif:null};
 function nav(){
- const me = role==='manager'?[CO.me, CO.role+' · '+CO.name]:[TEAM[meIdx()].n, dname(TEAM[meIdx()].d)+(role==='lead'?' lead':'')+' · '+CO.name];
- const hub = PAGEHUB[page];
+ const hub = PAGEHUB[page], prod = role==='manager' && hub;
  const list = role==='manager' ? (hub?HUBS[hub].pages:[]) : (NAV[role]||NAV.worker);
  const cur = id => page===id||(page==='video'&&id==='library')||(page==='expert'&&id==='experts')||(page==='guide'&&id==='experts');
- const items = list.map(([id,ic,k])=>`<button class="nav" data-page="${id}" ${cur(id)?'aria-current="page"':''}><i aria-hidden="true">${ic}</i>${t(k)}</button>`).join('');
- const seg = role==='manager' ? `<div class="hubseg" role="group" aria-label="Areas">${Object.values(HUBS).filter(h=>CO.goals.includes(h.k)).map(h=>`<button data-hub="${h.k}" aria-pressed="${hub===h.k}"><span aria-hidden="true">${h.ic}</span>${t(h.k)}</button>`).join('')}</div>` : '';
- const homeBtn = role==='manager' ? `<button class="nav" data-page="hub" ${page==='hub'?'aria-current="page"':''}><i aria-hidden="true">◫</i>${t('allAreas')}</button>` : '';
- $('#side').innerHTML = `<div class="sb"><span class="minilogo" aria-hidden="true"></span>Waway</div>${homeBtn}${seg}${hub&&role==='manager'?`<p class="hubname">${t(hub)}</p>`:''}${items}<div class="who">${role==='manager'?`<button class="nav" data-page="brand" ${page==='brand'?'aria-current="page"':''} style="padding:0;min-height:36px"><i aria-hidden="true">◇</i>${t('brand')}</button>`:''}<b>${me[0]}</b>${me[1]}<select data-langsel aria-label="Language">${LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('')}</select><button class="out" data-act="out">${t('out')}</button></div>`;
- $('#mhub').innerHTML = seg;
- $('#tabbar').innerHTML = items;
+ const lbl = k => ({overview:'Overview',library:'Lessons',plan:'Learning plan',dash:'Home'}[k]||t(k));
+ const btn = ([id,ic,k]) => `<button class="nav" data-page="${id}" ${cur(id)?'aria-current="page"':''}><i aria-hidden="true">${ic}</i><span>${lbl(k)}</span></button>`;
+ $('#app').classList.toggle('noside', !list.length);
+ $('#side').innerHTML = list.length ? `${prod?`<button class="backall" data-page="hub">← All products</button><div class="prodname"><span class="prodic" aria-hidden="true">${HUBS[hub].ic}</span><div><b>${t(hub)}</b><span>${HUBS[hub].d}</span></div></div>`:`<div class="prodname"><span class="prodic" aria-hidden="true">礼</span><div><b>${esc(TEAM[meIdx()].n.split(' ')[0])}’s learning</b><span>${dname(TEAM[meIdx()].d)} · ${esc(CO.short||CO.name)}</span></div></div>`}<div class="navlist">${list.map(btn).join('')}</div>` : '';
+ const mob = list.length>5 ? [...list.slice(0,4).map(btn), `<button class="nav" data-act="more" ${list.slice(4).some(x=>cur(x[0]))?'aria-current="page"':''}><i aria-hidden="true">⋯</i><span>More</span></button>`] : list.map(btn);
+ $('#mhub').innerHTML = '';
+ $('#tabbar').innerHTML = mob.join('');
+ $('#crumb').innerHTML = prod ? `<button class="prodswitch" data-page="hub" aria-label="Switch product"><span aria-hidden="true">${HUBS[hub].ic}</span>${t(hub)}<em>⇄</em></button>` : '';
  if(page==='settings') $('#gearbtn').setAttribute('aria-current','page'); else $('#gearbtn').removeAttribute('aria-current');
  $('#mlang').value = lang;
- const tb=$('#tabbar'), ac=tb.querySelector('[aria-current]'); if(ac) tb.scrollLeft = ac.offsetLeft - tb.clientWidth/2 + ac.clientWidth/2;
 }
+const HOWTO = {
+ hub:['How WaWay works',[['Pick a product','Etiquette trains your team. Launch sets up your company in Japan. Each has its own plan.'],['Follow “Your next step”','Every product opens on one clear next step. Do it, and the next one appears.'],['Tap the logo to come back','The WaWay logo always brings you back to this screen.']]],
+ etiquette:['How Etiquette works',[['Invite your team','Each person gets an email and answers a few questions.'],['Lessons are matched to each department','Sales, engineering and marketing each get the lessons they need. You can change them in Learning plan.'],['Follow up here','The overview shows who is on track and who needs a word from you.']]],
+ launch:['How Launch works',[['Follow the roadmap','One step at a time, from choosing your company type to your first invoice.'],['Bring the right documents','Upload copies once. Before each visit, WaWay shows what to bring and warns you about closed days.'],['Get help when you are stuck','Ask the concierge, or book a foreigner-friendly professional.']]],
+ talent:['How Talent works',[['Browse candidates','Pre-screened bilingual people who finished the Bridge role path.'],['Request an introduction','Our licensed recruiting partner introduces you.'],['Train them on day one','Assign the Bridge role path in Etiquette.']]],
+ network:['How Network works',[['Find events','Seminars and meetups picked for your departments.'],['See where they are','Every place is on the map.'],['Plan team trips','Immersion trips for your team.']]],
+ worker:['How your lessons work',[['Start with “Continue”','Your home always shows the next lesson to do.'],['2–5 minutes each','Watch, read the key phrases, then answer one quick question.'],['Your manager sees progress','Finish your required lessons first; the rest are optional.']]]
+};
+let howSeen = {};
+const howKey = () => role!=='manager' ? 'worker' : (PAGEHUB[page]||'hub');
+const howCard = k => howSeen[k] ? '' : `<div class="howcard"><div class="howh"><b>${HOWTO[k][0]}</b><button class="btn txt sm" data-act="howok" data-k="${k}">Got it</button></div><ol>${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>`;
 const PERMS = [
  ['loc','⌖','permLoc','permLocD'],
  ['mic','🎙','permMic','permMicD'],
@@ -1105,27 +1233,33 @@ const views = {
 
  home(){
   if(role!=='manager'){
-   const me=TEAM[meIdx()], rq=reqIds(me.d).map(vby), rqd=rq.filter(v=>watched.has(v[0])).length, dv=(DEPTV[me.d]||[]).map(vby), next=rq.find(v=>!watched.has(v[0]))||dv.find(v=>!watched.has(v[0]))||V.find(v=>!watched.has(v[0]));
-   return `<div class="head"><div><h1>${t('welcome')}, ${me.n.split(' ')[0]}</h1><p>${dname(me.d)} · ${t('subs')}</p></div></div>
-   <div class="card" style="margin-bottom:16px;border-color:var(--ai)"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><b style="font-size:18px">${t('reqForYou')}</b><div class="note" style="margin:2px 0 0">${week1On?PATHS[0][0]+' + ':''}${dname(me.d)} essentials · set by your manager</div></div><span class="tag ${rqd===rq.length?'t-ok':'t-amb'}">${rqd}/${rq.length} done</span></div><div class="meter"><i style="width:${rq.length?rqd/rq.length*100:0}%;background:${rqd===rq.length?'var(--ok)':'var(--ai)'}"></i></div><div class="badges" style="margin-top:10px">${rq.map(v=>`<button class="chip" data-vid="${v[0]}" aria-pressed="${watched.has(v[0])}">${watched.has(v[0])?'✓ ':''}${esc(v[2])}</button>`).join('')}</div></div>
-   <div class="grid g2"><div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="tag t-ai" style="align-self:flex-start">${t('upNext')} · ${next[3]} min</span><h2 style="font-size:24px;font-weight:900">${esc(next[2])}</h2><p style="color:var(--soft);margin:0">Assigned by Valeria · due Friday</p><button class="btn" data-vid="${next[0]}" style="margin-top:auto">${t('cont')}</button></div>
-   <div class="card"><h3>${t('week')}</h3>${calc?EVENTS.slice(0,3).map(e=>`<div class="ev"><time>${e[0]}</time><span>${esc(e[1])}<span class="k">${esc(e[2])}</span></span></div>`).join(''):`<p style="color:var(--soft);margin:0 0 12px">${t('calD')}</p><button class="btn sec" data-act="calhome">${t('calBtn')}</button>`}</div></div>
-   <h3 style="margin:28px 0 12px;font-size:18px">${t('forDept')}: ${dname(me.d)}</h3><div class="vgrid">${dv.map(card).join('')}</div>
-   <h3 style="margin:28px 0 12px;font-size:18px">${t('picked')}</h3><div class="vgrid">${tailored().map(card).join('')}</div>`;
+   const me=TEAM[meIdx()], rq=reqIds(me.d).map(vby), rqd=rq.filter(v=>watched.has(v[0])).length, dv=(DEPTV[me.d]||[]).map(vby).filter(v=>!rq.includes(v)), next=rq.find(v=>!watched.has(v[0]))||dv.find(v=>!watched.has(v[0]))||V.find(v=>!watched.has(v[0]));
+   const isReq = next&&rq.includes(next);
+   return `<div class="head"><div><h1>${t('welcome')}, ${me.n.split(' ')[0]}</h1><p>${rqd===rq.length?'Your required lessons are done. Nice work.':`${rq.length-rqd} required lesson${rq.length-rqd>1?'s':''} left · set by your manager`}</p></div></div>
+   ${howCard('worker')}
+   ${next?`<button class="cont" data-vid="${next[0]}"><span class="cimg2">${img(lessonImg(next))}</span><span class="cb"><span class="eyebrow">${isReq?`Required · lesson ${rq.indexOf(next)+1} of ${rq.length}`:'Up next'} · ${next[3]} min</span><b>${esc(next[2])}</b><span class="note" style="margin:0">${esc(cat(next[1])[1])}</span><span class="btn big">▶ Continue</span></span></button>`:''}
+   <div class="card" style="margin-top:16px"><div class="rqh"><h3 style="margin:0">Your required lessons</h3><span class="tag ${rqd===rq.length?'t-ok':'t-amb'}">${rqd}/${rq.length} done</span></div><div class="meter" style="margin:8px 0 6px"><i style="width:${rq.length?rqd/rq.length*100:0}%;background:${rqd===rq.length?'var(--ok)':'var(--ai)'}"></i></div>
+   <ol class="rqlist">${rq.map((v,i)=>{const d=watched.has(v[0]), nx=v===next; return `<li><button class="rqi ${d?'done':''} ${nx?'nx':''}" data-vid="${v[0]}"><span class="n" aria-hidden="true">${d?'✓':i+1}</span><span class="grow"><b>${esc(v[2])}</b><span>${v[3]} min · ${esc(cat(v[1])[1])}</span></span><span class="go">${d?'Review':nx?'Start':'Open'}</span></button></li>`;}).join('')}</ol></div>
+   ${dv.length?`<h3 class="sech">More for ${dname(me.d)}</h3><div class="vgrid">${dv.map(card).join('')}</div>`:''}
+   <button class="btn sec" data-page="library" style="margin-top:20px">Browse all lessons</button>`;
   }
-  if(!TEAM.length) return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette.</p></div></div><div class="card empty" style="padding:32px"><b style="color:var(--ink)">Invite your team to start</b><p>Each person answers the onboarding questions and gets the lessons for their department.</p><button class="btn" data-act="invite">Invite team member</button></div>`;
-  const risk = TEAM.find(m=>m.s==='risk'), prog=Math.round(TEAM.reduce((a,m)=>a+m.p,0)/TEAM.length);
-  return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette.</p></div><div class="hbtns">${planChip('etiquette')}<button class="btn" data-act="assignOpen">${t('assign')}</button></div></div>
+  if(!TEAM.length) return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette.</p></div></div>${howCard('etiquette')}<section class="hero"><p class="eyebrow">Step 1 of 3</p><h2>Invite your team</h2><p>Each person answers a few questions and gets the lessons for their department.</p><div class="heroacts"><button class="btn big" data-act="invite">Invite team member</button></div></section>`;
+  const risk = TEAM.find(m=>m.s==='risk'), behind=TEAM.filter(m=>m.s==='behind'||m.s==='risk'), prog=Math.round(TEAM.reduce((a,m)=>a+m.p,0)/TEAM.length);
+  const steps=[
+   ['Invite your team',`${TEAM.length} people invited`,true,'invite','Invite more'],
+   ['Check each department’s lessons','Sales, engineering and marketing get different required lessons',planSeen,'plan','Open learning plan'],
+   ['Follow up with people who are behind',behind.length?`${behind.length} need a word from you`:'Everyone is on track',behind.length===0&&planSeen,'follow',behind.length?`Contact ${esc(behind[0].n.split(' ')[0])}`:'Open team']
+  ];
+  const ci=steps.findIndex(x=>!x[2]);
+  return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette.</p></div><div class="hbtns">${planChip('etiquette')}</div></div>
+  ${howCard('etiquette')}
+  <section class="hero"><p class="eyebrow">${ci<0?'All set':`Step ${ci+1} of 3`}</p><h2>${ci<0?'Your team is on track':esc(steps[ci][0])}</h2>
+   <ol class="hchk">${steps.map((x,i)=>`<li class="${x[2]?'done':i===ci?'cur':''}"><span class="n" aria-hidden="true">${x[2]?'✓':i+1}</span><div class="grow"><b>${x[0]}</b><span>${x[1]}</span></div>${i===ci?`<button class="btn" ${x[3]==='plan'?'data-page="plan"':x[3]==='invite'?'data-act="invite"':behind.length?`data-act="contact" data-i="${TEAM.indexOf(behind[0])}"`:'data-page="team"'}>${x[4]} →</button>`:''}</li>`).join('')}</ol>
+   <div class="heromini"><span>Average team progress ${prog}%</span><div class="meter"><i style="width:${prog}%"></i></div></div>
+  </section>
   ${risk?`<div class="alert"><span class="av" style="background:var(--paper);color:var(--shu)">!</span><div><b>${esc(risk.n)} may be at risk of leaving</b><br><span style="font-size:14px">${esc(risk.why)}. If they are your required full-time local hire, losing them affects your visa renewal.</span></div><button class="btn sm" data-act="contact" data-i="${TEAM.indexOf(risk)}">${t('contact')} ${esc(risk.n.split(' ')[0])}</button></div>`:''}
-  <div class="grid g3">
-   <div class="card stat"><b>${prog}%</b><span>Average team progress</span><div class="meter"><i style="width:${prog}%"></i></div></div>
-   <div class="card stat"><b>${TEAM.filter(m=>m.s==='ok').length}/${TEAM.length}</b><span>People on track</span><div class="meter"><i style="width:${TEAM.filter(m=>m.s==='ok').length/TEAM.length*100}%;background:var(--ok)"></i></div></div>
-   <div class="card stat"><b>${V.length}</b><span>Lessons in your library</span><div class="meter"><i style="width:100%;background:var(--amb)"></i></div></div>
-  </div>
-  <div class="grid g2" style="margin-top:16px">
-   <div class="card"><h3>Team activity</h3><div class="list">${TEAM.map(m=>`<div class="li"><span class="av">${m.n[0]}</span><div class="grow"><b>${m.n}</b><span>${dname(m.d)} · ${m.p}% · last active ${m.last}</span></div></div>`).join('')}</div></div>
-   <div class="card"><h3>Upcoming 1-on-1s</h3>${[['Thu 10 Dec · 16:00','1-on-1 with Priya'],['Thu 10 Dec · 16:30','1-on-1 with Kenji (suggested)']].map(e=>`<div class="ev"><time>${e[0]}</time><span>${e[1]}</span></div>`).join('')}<button class="btn sec sm" data-page="team" style="margin-top:10px">Open team</button></div>
-  </div>`;
+  <h3 class="sech">Your team</h3>
+  <div class="card"><div class="list">${TEAM.map((m,i)=>`<div class="li"><span class="av">${m.n[0]}</span><div class="grow"><b>${m.n}</b><span>${dname(m.d)} · last active ${m.last}</span><div class="meter" style="margin-top:6px"><i style="width:${m.p}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':'var(--ai)'}"></i></div></div><span class="tag ${m.s==='ok'?'t-ok':m.s==='invited'?'t-ai':m.s==='risk'?'t-shu':'t-amb'}">${m.s==='ok'?m.p+'%':m.s==='invited'?'Invited':m.s==='risk'?'Needs a talk':'Behind'}</span></div>`).join('')}</div><div class="badges" style="margin-top:12px"><button class="btn sec sm" data-page="team">Manage team</button><button class="btn sec sm" data-act="assignOpen">${t('assign')}</button></div></div>`;
  },
  team(){
   const st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Retention risk','t-shu'],invited:['Invite sent','t-ai']};
@@ -1142,17 +1276,17 @@ const views = {
  library(){
   const mine = role==='manager' ? null : TEAM[meIdx()].d;
   const base = mine ? V.filter(v=>!v[6]||v[6]===mine) : V;
-  const filtering = catF!=='all'||lvlF!=='all'||depF!=='all'||!!q;
-  const list = base.filter(v=>(catF==='all'||v[1]===catF)&&(lvlF==='all'||v[4]===lvlF)&&(depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&(!q||(v[2]+' '+cat(v[1])[1]).toLowerCase().includes(q.toLowerCase())));
-  return `<div class="head"><div><h1>${t('library')}</h1><p>${base.length} short lessons, 2–5 minutes each${mine?', for '+dname(mine)+' and everyone':', organised by real situations and departments'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>
-  <div class="filters"><input class="search" id="q" type="search" placeholder="Search: meishi, keigo, nomikai…" value="${esc(q)}" aria-label="Search lessons">
-  ${mine?`<span class="lockchip">${dname(mine)} · set by your manager</span>`:`<select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>`}${filtering?`<button class="btn sec sm" data-act="clearf" style="min-height:46px">Clear filters</button>`:''}
-  <select class="sel" id="lvl" aria-label="Level">${['all','Basics','Working','Client-facing'].map(l=>`<option value="${l}" ${l===lvlF?'selected':''}>${l==='all'?'All levels':l}</option>`).join('')}</select></div>
-  <div class="cats" role="group" aria-label="Categories"><button class="chip" data-cat="all" aria-pressed="${catF==='all'}">All</button>${CATS.filter(c=>base.some(v=>v[1]===c[0])).map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${catF===c[0]}">${c[1]}</button>`).join('')}</div>
-  ${filtering?'':`<h3 style="font-size:18px;margin:4px 0 12px">Learning paths</h3>
-  <div class="grid g3" style="margin-bottom:24px">${PATHS.filter(p=>!mine||p[1].every(id=>base.some(v=>v[0]===id))).map(p=>`<div class="card path">${ring(pct(p[1]))}<div class="grow"><b>${p[0]}</b><span>${p[1].length} lessons · ${p[1].reduce((a,id)=>a+vby(id)[3],0)} min</span></div></div>`).join('')}</div>`}
-  <h3 style="font-size:18px;margin:4px 0 12px">${filtering?'Results':catF==='all'?'All lessons':esc(cat(catF)[1])} <span style="color:var(--soft);font-weight:400">· ${list.length}</span></h3>
-  ${list.length?`<div class="vgrid">${list.map(card).join('')}</div>`:'<p class="empty">No lessons match. Try another word, level or department.</p>'}
+  const forMe = mine ? [...new Set([...reqIds(mine),...(DEPTV[mine]||[])])] : null;
+  const pool = mine&&libTab==='mine' ? base.filter(v=>forMe.includes(v[0])) : base;
+  const filtering = catF!=='all'||(!mine&&depF!=='all')||!!q;
+  const list = pool.filter(v=>(catF==='all'||v[1]===catF)&&(mine||depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&(!q||(v[2]+' '+cat(v[1])[1]).toLowerCase().includes(q.toLowerCase())));
+  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>
+  ${mine?`<div class="seg2 libtabs" role="tablist"><button role="tab" data-libtab="mine" aria-pressed="${libTab==='mine'}">For you · ${forMe.length}</button><button role="tab" data-libtab="all" aria-pressed="${libTab==='all'}">All lessons · ${base.length}</button></div>`:''}
+  <div class="filters"><input class="search" id="q" type="search" placeholder="Search lessons: bowing, business cards, email…" value="${esc(q)}" aria-label="Search lessons">${mine?'':`<select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>`}</div>
+  <div class="cats" role="group" aria-label="Topics"><button class="chip" data-cat="all" aria-pressed="${catF==='all'}">All topics</button>${CATS.filter(c=>pool.some(v=>v[1]===c[0])).map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${catF===c[0]}">${c[1]}</button>`).join('')}</div>
+  ${filtering?`<div class="resbar"><span>${list.length} lesson${list.length===1?'':'s'} found</span><button class="btn txt sm" data-act="clearf">✕ Clear search and topic</button></div>`:''}
+  ${!mine&&!filtering?`<h3 class="sech">Learning paths</h3><div class="grid g3" style="margin-bottom:24px">${PATHS.map(p=>`<div class="card path">${ring(pct(p[1]))}<div class="grow"><b>${p[0]}</b><span>${p[1].length} lessons · ${p[1].reduce((a,id)=>a+vby(id)[3],0)} min</span></div></div>`).join('')}</div><h3 class="sech">All lessons</h3>`:''}
+  ${list.length?`<div class="vgrid">${list.map(card).join('')}</div>`:`<div class="card empty" style="padding:28px"><b style="color:var(--ink)">No lessons match</b><p>Try another word or topic.</p><button class="btn sec" data-act="clearf">Show all lessons</button></div>`}
   <p class="photocredit">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>`;
  },
  video(){
@@ -1179,31 +1313,40 @@ const views = {
  },
  hub(){
   const risk=TEAM.filter(m=>m.s==='risk').length, prog=TEAM.length?Math.round(TEAM.reduce((a,m)=>a+m.p,0)/TEAM.length):0;
-  const done=launch.filter(Boolean).length, v=VISITS[0], vr=v.docs.filter(id=>FILES[id]).length;
-  const C=[
-   ['etiquette','home',`${prog}%`,'Team progress',risk?`${risk} person at retention risk`:'Everyone on track',risk?'t-shu':'t-ok'],
-   ['launch','launchhome',`${done}/${ROAD.length}`,'Roadmap steps done',`${v.when}: ${v.place} · ${vr}/${v.docs.length} documents ready`,vr===v.docs.length?'t-ok':'t-amb'],
-   ['talent','talent',`${TALENT.length}`,'Bilingual candidates match',INTROS.length?`${INTROS.length} introduction${INTROS.length>1?'s':''} requested`:'No introductions requested yet','t-ai'],
-   ['network','events',`${NETEVENTS.length}`,'Events picked for your departments',TRIPS.length?`${TRIPS.length} team trip${TRIPS.length>1?'s':''} planned`:'No team trips yet','t-ai']
+  const n=launch.indexOf(0), done=launch.filter(Boolean).length, v=VISITS[0];
+  const P=[
+   ['etiquette',`${prog}% team progress`,risk?`${risk} person needs a follow-up`:'Everyone on track',risk?'t-shu':'t-ok','Open Etiquette'],
+   ['launch',`Step ${Math.min(done+1,ROAD.length)} of ${ROAD.length}`,n>=0?'Next: '+ROAD[n].t:'Every step done','t-ai','Open Launch']
   ].filter(c=>CO.goals.includes(c[0]));
-  return `<div class="head"><div><h1>Good morning, ${esc(CO.first)}</h1><p>${esc(CO.name)} · ${esc(CO.stage)} · choose what you want to work on.</p></div></div>
-  ${(()=>{ const P=C.filter(c=>c[0]==='etiquette'||c[0]==='launch'), X=C.filter(c=>c[0]!=='etiquette'&&c[0]!=='launch'), plan=k=>k==='launch'?`<span class="tag t-ai plantag">⛩ Launch ${tierName(PLAN.launch)}</span>`:`<span class="tag t-ai plantag">礼 ${SEATS} seats · yearly</span>`, cardH=c=>`<button class="hubcard" data-hub="${c[0]}"><span class="hubimg">${img(PH(HUBIMG[c[0]]))}</span><span class="hic" aria-hidden="true">${HUBS[c[0]].ic}</span>${plan(c[0])}<h2>${t(c[0])}</h2><p>${HUBS[c[0]].d}</p><div class="stat"><b>${c[2]}</b><span>${c[3]}</span></div><span class="tag ${c[5]}">${esc(c[4])}</span><span class="go">${t('open')} →</span></button>`;
-   return `${P.length?`<h3 class="hubsec">Your products <small>Each has its own plan and billing</small></h3><div class="grid ${P.length===2?'g2':''}">${P.map(cardH).join('')}</div>`:''}${X.length?`<h3 class="hubsec">Included with any plan</h3><div class="grid g2 xtras">${X.map(c=>`<button class="hubcard mini" data-hub="${c[0]}"><span class="hic" aria-hidden="true">${HUBS[c[0]].ic}</span><div><h2>${t(c[0])}</h2><p>${HUBS[c[0]].d}</p><span class="tag ${c[5]}">${esc(c[4])}</span></div><span class="go">→</span></button>`).join('')}</div>`:''}`; })()}`;
+  const X=['talent','network'].filter(k=>CO.goals.includes(k));
+  return `<div class="choose"><p class="eyebrow">Good morning, ${esc(CO.first)}</p><h1>What do you want to work on?</h1><p class="sub">${esc(CO.name)} · two products, each with its own plan. Tap the WaWay logo any time to come back here.</p>
+  ${howCard('hub')}
+  <div class="prodgrid">${P.map(([k,st,nx,tg,cta])=>`<button class="prod" data-hub="${k}"><span class="pimgw">${img(PH(HUBIMG[k]))}<span class="pk" aria-hidden="true">${HUBS[k].ic}</span></span><span class="pb"><span class="plan">${k==='launch'?'Launch '+tierName(PLAN.launch):SEATS+' seats · yearly'}</span><h2>${t(k)}</h2><span class="pd">${HUBS[k].d}</span><span class="pst"><b>${esc(st)}</b><span class="tag ${tg}">${esc(nx)}</span></span><span class="btn pcta">${cta} →</span></span></button>`).join('')}</div>
+  ${X.length?`<div class="also"><span>Also included with any plan</span>${X.map(k=>`<button class="chip" data-hub="${k}"><span aria-hidden="true">${HUBS[k].ic}</span> ${t(k)}</button>`).join('')}</div>`:''}</div>`;
  },
  launchhome(){
   const n=launch.indexOf(0), v=VISITS[0], vr=v.docs.filter(id=>FILES[id]).length, up=DOCS.filter(d=>FILES[d.id]).length, done=launch.filter(Boolean).length;
-  return `<div class="head"><div><h1>${t('launch')}</h1><p>Company, visa and paperwork, step by step.</p></div><div class="hbtns">${planChip('launch')}${hasL('pro')?`<button class="btn" data-page="concierge">${t('concierge')}</button>`:''}</div></div>
-  <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px;border-color:var(--ai)"><span class="av" aria-hidden="true">⌖</span><div class="grow"><b>${esc(v.when)} · ${esc(v.place)}</b><span>${esc(v.why)} · ${vr} of ${v.docs.length} documents ready</span>${closedWarn(v.when)}</div><button class="btn sm" data-act="arrive" data-i="0">What to bring</button></div>
-  <div class="grid g3">
-   <div class="card stat"><b>${done}/${ROAD.length}</b><span>Roadmap steps done</span><div class="meter"><i style="width:${done/ROAD.length*100}%"></i></div></div>
-   <div class="card stat"><b>${up}/${DOCS.length}</b><span>Documents uploaded</span><div class="meter"><i style="width:${up/DOCS.length*100}%;background:var(--ok)"></i></div></div>
-   <div class="card stat"><b>${CASES.length}</b><span>Open cases with professionals</span><div class="meter"><i style="width:100%;background:var(--amb)"></i></div></div>
+  const phases=[...new Set(ROAD.map(r=>r.p))], curP=n>=0?ROAD[n].p:phases[phases.length-1], ci=phases.indexOf(curP);
+  const nm = ph => ph.split(' · ').slice(1).join(' · ');
+  return `<div class="head"><div><h1>${t('launch')}</h1><p>Company, visa and paperwork, one step at a time.</p></div><div class="hbtns">${planChip('launch')}</div></div>
+  ${howCard('launch')}
+  <section class="hero">
+   <div class="stages" aria-label="Stages">${phases.map((ph,i)=>`<span class="sg ${i<ci?'done':i===ci?'cur':''}" title="${esc(nm(ph))}"><i>${i<ci?'✓':i+1}</i><em>${esc(nm(ph))}</em></span>`).join('')}</div>
+   <p class="eyebrow">Stage ${ci+1} of ${phases.length} · ${esc(nm(curP))}</p>
+   ${n>=0?`<h2>Your next step: ${esc(ROAD[n].t)}</h2><p>${esc(ROAD[n].d)}</p>
+   <div class="heroacts"><button class="btn big" data-rgo="${n}">Start this step →</button>${hasL('pro')?`<button class="btn sec" data-page="concierge">Ask the concierge</button>`:''}</div>`:`<h2>Every step is done. おめでとう!</h2><p>Your company is ready for business in Japan.</p>`}
+   <div class="heromini"><span>${done} of ${ROAD.length} steps done</span><div class="meter"><i style="width:${done/ROAD.length*100}%"></i></div></div>
+  </section>
+  <h3 class="sech">Coming up</h3>
+  <div class="grid g2">
+   <div class="card"><h3>Next visit</h3><b style="font-size:17px">${esc(v.when)} · ${esc(v.place)}</b><p class="note" style="margin:2px 0 0">${esc(v.why)} · ${vr} of ${v.docs.length} documents ready</p>${closedWarn(v.when)}<button class="btn sm" data-act="arrive" data-i="0" style="margin-top:12px">What to bring</button></div>
+   <div class="card"><h3>Holidays and office closures</h3>${upcomingHol(3).map(holRow).join('')}<button class="btn sec sm" data-act="holall" style="margin-top:10px">Full calendar</button>${holSrc()}</div>
   </div>
-  <div class="grid g2" style="margin-top:16px">
-   <div class="card"><h3>Licences for your business ${hasL('pro')?'':'<span class="tag t-amb">🔒 Pro</span>'}</h3><p class="note" style="margin-top:0">${bizBy(CO.biz)[1]} ${esc(bizBy(CO.biz)[2])}</p>${ROAD.map((r,i)=>r.p.startsWith('7')?`<div class="ev"><time>${launch[i]?'✓':PROS[r.w][1]}</time><span>${esc(r.t)}<span class="k">${PROS[r.w][0]}</span></span></div>`:'').join('')}<button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button></div>
-   <div class="card"><h3>Holidays and office closures</h3>${upcomingHol(5).map(holRow).join('')}<button class="btn sec sm" data-act="holall" style="margin-top:10px">Full calendar</button>${holSrc()}</div>
-   <div class="card"><h3>Next step</h3>${n>=0?`<p style="margin:0"><b>${esc(ROAD[n].t)}</b></p><p class="note" style="margin-top:6px">${esc(ROAD[n].d)}</p><button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button>`:'<p>All steps done.</p>'}</div>
-   <div class="card"><h3>Waiting on you</h3>${CASES.filter(c=>c.tag==='t-shu'||c.tag==='t-amb').map(c=>`<div class="ev"><time>${esc(c.due)}</time><span>${esc(c.next)}<span class="k">${esc(c.title)}</span></span></div>`).join('')||'<p class="note">Nothing right now.</p>'}<button class="btn sec sm" data-page="cases" style="margin-top:10px">Open cases</button></div>
+  <h3 class="sech">Also on your list</h3>
+  <div class="grid g3">
+   <button class="card tile" data-page="docs"><span class="tic" aria-hidden="true">▦</span><b>${up}/${DOCS.length}</b><span>Documents uploaded</span></button>
+   <button class="card tile" data-page="cases"><span class="tic" aria-hidden="true">▣</span><b>${CASES.filter(c=>c.tag==='t-shu'||c.tag==='t-amb').length}</b><span>Things waiting on you</span></button>
+   <button class="card tile" data-page="roadmap"><span class="tic" aria-hidden="true">${bizBy(CO.biz)[1]}</span><b>${ROAD.filter(r=>r.p.startsWith('7')).length}</b><span>Licence steps for ${esc(bizBy(CO.biz)[2].toLowerCase())}${hasL('pro')?'':' · 🔒 Pro'}</span></button>
   </div>`;
  },
  intros(){
@@ -1329,6 +1472,7 @@ const views = {
   ${TRIPS.length?`<div class="grid g2">${TRIPS.map(tr=>{const e=NETEVENTS[tr.ev];return `<div class="card"><b style="font-size:18px">${esc(e.n)}</b><p class="note" style="margin:2px 0 10px">${esc(e.when)} · ${esc(e.where)}</p><div class="badges">${tr.who.map(k=>`<span class="tag t-ai">${esc(TEAM[k].n)}</span>`).join('')}</div><div class="tl" style="margin-top:12px"><div><time>Before</time>Prep path assigned · added to calendars</div><div><time>On the day</time>Meishi, contact notes</div><div><time>After</time>Thank-you emails within 48 h</div></div></div>`;}).join('')}</div>`:`<div class="card empty" style="padding:32px"><b style="color:var(--ink)">No trips yet</b><p>Open Events and choose “Plan team immersion”.</p><button class="btn" data-page="events">${t('events')}</button></div>`}`;
  },
  plan(){
+  planSeen=true;
   const depts=[...new Set([...CO.depts, ...TEAM.map(m=>m.d)])];
   return `<div class="head"><div><h1>${t('plan')}</h1><p>Set required lessons once per department. Every new person in that department gets them automatically.</p></div></div>
   <div class="card" style="border-color:var(--ai)"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><span class="tag t-ai">Company-wide</span><h3 style="margin:8px 0 2px;font-size:20px;font-weight:900">${PATHS[0][0]}</h3><p class="note" style="margin:0">For every new hire, in every department · due within 7 days of joining · ${WEEK1.reduce((a,id)=>a+vby(id)[3],0)} min</p></div><label class="tgl"><input type="checkbox" id="wk1" ${week1On?'checked':''}>Assign automatically</label></div>
@@ -1610,6 +1754,8 @@ document.addEventListener('click', e=>{
  if(d.page){ go(d.page); return; }
  if(d.vid){ vid=d.vid; go('video'); return; }
  if(d.cat){ catF=d.cat; render(); return; }
+ if(d.libtab){ libTab=d.libtab; catF='all'; render(); return; }
+ if(d.rgo!==undefined){ rmSel=+d.rgo; go('roadmap'); return; }
  if(d.slot&&LIVE()&&SLOTISO[d.slot]){ const m=TEAM[+$('#mbox').dataset.i]; closeModal(); WA.createEvent({summary:`1-on-1 · ${sender()} / ${m.n}`, description:'Check-in about WaWay lessons', startISO:SLOTISO[d.slot], minutes:30, attendees:[m.e]}).then(()=>toast(`1-on-1 booked. Google sent an invite to ${m.e}`)).catch(e=>toast(e.message)); return; }
  if(d.slot){ const m=TEAM[+$('#mbox').dataset.i]; closeModal(); toast(`1-on-1 with ${m.n} booked for ${d.slot}. Invite sent to ${m.e} (demo)`); return; }
  if(d.ans!==undefined){ document.querySelectorAll('.qz').forEach(o=>o.className='qz'+(o.dataset.ans==='1'?' right':'')); if(d.ans==='0') b.classList.add('wrong'); $('#fb').textContent = (d.ans==='1'?'Right. ':'Not quite. ')+((LESSONS[vid]||{q:[0,0,0,'']}).q[3]); return; }
@@ -1648,6 +1794,9 @@ document.addEventListener('click', e=>{
   case 'inviteSave': { const n=$('#in_n').value.trim(), e=$('#in_e').value.trim(), dd=$('#in_d').value; if(!n||!/\S+@\S+\.\S+/.test(e)){ toast('Enter a name and a valid email'); break; } WA.addMember({n,e,d:dd}).then(m=>{ TEAM.push({id:m.id,n,r:dname(dd),e,d:dd,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}); closeModal(); toast('Invite saved. Share the app link with '+e); render(); }).catch(x=>toast(x.message)); break; }
   case 'nearme': WA.locateMe().then(()=>{ toast('Sorted by distance from you'); render(); }).catch(e=>toast(e.message)); break;
   case 'clearf': catF='all'; lvlF='all'; depF='all'; q=''; render(); break;
+  case 'howok': howSeen[d.k]=1; render(); break;
+  case 'howto': { const k=howKey(); openModal(`<h2 style="margin:0 0 12px">${HOWTO[k][0]}</h2><ol class="howlist">${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><button class="btn full" data-act="close">Got it</button>`); break; }
+  case 'more': { const l=HUBS[PAGEHUB[page]].pages.slice(4); openModal(`<h2 style="margin:0 0 12px">More in ${t(PAGEHUB[page])}</h2>${l.map(([id,ic,k])=>`<button class="morei" data-page="${id}"><i aria-hidden="true">${ic}</i>${t(k)}</button>`).join('')}`); break; }
   case 'seatplus': SEATS++; render(); break;
   case 'seatminus': if(SEATS>TEAM.length){ SEATS--; render(); } else toast('Remove an employee first: all seats are in use'); break;
   case 'holall': openModal(`<h2 style="margin:0 0 4px">Japanese holidays and office closures</h2><p class="note" style="margin:0 0 12px">Public offices, the Legal Affairs Bureau, immigration and banks are closed on these days and at weekends.</p><div class="card" style="padding:4px 16px">${upcomingHol(40).map(holRow).join('')}</div>${holSrc()}`); break;
