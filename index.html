@@ -1822,7 +1822,7 @@ async function loadCalendar(){
 }
 async function afterAuth(p){
  if(!p) return;
- const it=WA.intent(); if(it.product) product=it.product; if(!product) product='etiquette';
+ const it=WA.intent(); if(it.product){ product=it.product; try{sessionStorage.setItem('wa_product',product);}catch(e){} } else { try{ product=product||sessionStorage.getItem('wa_product')||''; }catch(e){} } if(!product) product='etiquette';
  const meta=(WA.user&&WA.user.user_metadata)||{};
  if(p.kind==='new'){
   if(it.role==='worker'||it.role==='lead'){ toast('No invite found for '+WA.user.email+'. Ask your manager to invite this email.'); await WA.signOut(); stage='login'; render(); return; }
