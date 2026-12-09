@@ -247,7 +247,7 @@
     while (msgs.length > 1 && (msgs.length > 20 || JSON.stringify(msgs).length > 30000 || msgs[0].role !== 'user')) msgs.shift();
     msgs.forEach(m => { if (m.role === 'user' && m.content.length > 2000) m.content = m.content.slice(-2000); });
     for (let i = 0; i < 6; i++) {
-      const r = await fetch('/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ profile, messages: msgs }) });
+      const r = await fetch('/api/concierge', { signal: AbortSignal.timeout ? AbortSignal.timeout(45000) : undefined, method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ profile, messages: msgs }) });
       const data = await r.json().catch(() => ({ error: r.status === 429 ? 'Too many questions. Please wait a minute and try again.' : 'The concierge is not reachable (' + r.status + ')' }));
       if (data && data.error) throw new Error(data.error.message || data.error);
       const content = data.content || [];
