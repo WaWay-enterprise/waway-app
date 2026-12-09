@@ -66,6 +66,8 @@ function checkMessages(messages) {
       if (!b || typeof b !== 'object') return 'Bad message content';
       if (m.role === 'assistant') {
         if (b.type === 'text' && typeof b.text === 'string') continue;
+        // Claude's own reasoning blocks must be sent back unchanged when a tool runs.
+        if ((b.type === 'thinking' && typeof b.signature === 'string') || (b.type === 'redacted_thinking' && typeof b.data === 'string')) continue;
         if (b.type === 'tool_use' && TOOL_NAMES.has(b.name) && typeof b.id === 'string') { toolIds.add(b.id); continue; }
         return 'Only text and WaWay tools are allowed';
       } else {
