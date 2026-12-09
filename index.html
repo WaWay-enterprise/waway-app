@@ -1703,7 +1703,7 @@ const EVLOC = w => /Big Sight/.test(w)?'ev_bigsight':/Makuhari/.test(w)?'ev_maku
 function geoMap(list,pick,h=320){
  if(!(window.WA&&WA.maps)) return '';
  window._mapList=list; window._mapPick=pick;
- return `<div class="card geocard"><div id="gmap" data-sig="${esc(list.map(x=>x.id).join(',')+'|'+(expId||''))}" style="height:${h}px"></div></div>`;
+ return `<div class="card geocard"><div id="gmap" style="height:${h}px"></div></div>`;
 }
 function mapSVG(list){
  if(window.WA&&WA.maps){ window._mapList=list; window._mapPick=null; return '<div id="gmap" style="height:420px;border-radius:12px;background:var(--bg)"></div>'; }
@@ -1867,9 +1867,11 @@ let nearWatch=null, rmSel=null;
 const inflight = new Set();
 function once(key, fn){ if(inflight.has(key)){ toast('Already on its way…'); return Promise.resolve(); } inflight.add(key); return Promise.resolve().then(fn).finally(()=>inflight.delete(key)); }
 function busy(b, p){ if(b){ b.setAttribute('aria-busy','true'); b.disabled=true; } return Promise.resolve(p).finally(()=>{ if(b&&b.isConnected){ b.removeAttribute('aria-busy'); b.disabled=false; } }); }
+/* Which places the map shows: the map is rebuilt only when this changes */
+const mapSig = () => (window._mapList||[]).map(x=>x.id).join(',')+'|'+(expId||'');
 function afterRenderHook(){
  const g=document.getElementById('gmap');
- if(g&&window.WA&&WA.maps){ if(WA.LATLNG) Object.assign(WA.LATLNG,GEOPTS); } if(g&&window.WA&&WA.maps&&g.dataset.mounted!==g.dataset.sig){ g.dataset.mounted=g.dataset.sig; } else return; WA.mountMap(g, window._mapList||[], expId, window._mapPick||(id=>{ expId=id; bookSlot=null; go('expert'); })).catch(e=>{ g.outerHTML='<p class="note">'+esc(e.message)+'</p>'; });
+ if(g&&window.WA&&WA.maps){ if(WA.LATLNG) Object.assign(WA.LATLNG,GEOPTS); } const sig=mapSig(); if(g&&window.WA&&WA.maps&&g.dataset.mounted!==sig){ g.dataset.mounted=sig; } else return; WA.mountMap(g, window._mapList||[], expId, window._mapPick||(id=>{ expId=id; bookSlot=null; go('expert'); })).catch(e=>{ g.outerHTML='<p class="note">'+esc(e.message)+'</p>'; });
 }
 
 /* Re-rendering the same screen updates only what changed (morphdom): no flicker, images and the map stay,
@@ -1879,7 +1881,7 @@ function morphView(vw, html){
  if(!window.morphdom){ vw.innerHTML=html; return; }
  morphdom(vw, '<div id="view">'+html+'</div>', { childrenOnly:true, onBeforeElUpdated(from,to){
   if(from.isEqualNode(to)) return false;
-  if(from.id==='gmap' && from.dataset.mounted && from.dataset.mounted===to.dataset.sig) return false;
+  if(from.id==='gmap' && from.dataset.mounted && from.dataset.mounted===mapSig()) return false;
   if(from.tagName==='IMG' && from.getAttribute('src')===to.getAttribute('src') && from.classList.contains('ld')) to.classList.add('ld');
   if(from.classList.contains('anim')){ to.classList.add('anim'); to.style.animationDelay=from.style.animationDelay; }
   if((from.tagName==='INPUT'||from.tagName==='TEXTAREA') && from===document.activeElement) to.value=from.value;
