@@ -40,10 +40,20 @@ button{cursor:pointer}
 .lg[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--aiInk);font-weight:700}
 .lbl{font-size:14px;color:var(--soft);margin:0 0 8px}
 .roles{display:grid;gap:10px}
-.role{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:18px;padding:14px 16px;min-height:72px}
+.role{display:flex;gap:18px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:20px;padding:20px 22px;min-height:96px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.role:hover{border-color:var(--ai);transform:translateY(-2px)}
 .role[aria-pressed=true]{border-color:var(--ai);background:var(--aiPale)}
-.role .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--aiPale);color:var(--ai);font-weight:900;flex:none}
-.role b{display:block}.role span{font-size:14px;color:var(--soft)}
+.role .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--aiPale);color:var(--ai);font-size:20px;font-weight:900;flex:none}
+.role[aria-pressed=true] .ic{background:var(--ai);color:var(--aiInk)}
+.role .rtx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.role .rtx b{font-size:clamp(19px,2.4vw,22px);font-weight:800;line-height:1.2;color:var(--ink)}
+.role .rtx span{font-size:15px;line-height:1.45;color:var(--soft)}
+.roles{gap:14px}
+.rolesub{font-size:17px;margin:12px 0 26px}
+.authbox{margin-top:28px;animation:authin .45s cubic-bezier(.2,.7,.2,1) both}
+.authh{font-size:20px;font-weight:800;margin:0;text-align:center}
+@keyframes authin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.authbox{animation:none}.role{transition:none}}
 .inp{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--paper);font-size:16px;margin-top:12px}
 textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
 .btn{min-height:48px;border:0;border-radius:14px;background:var(--ai);color:var(--aiInk);font-weight:700;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
@@ -63,7 +73,7 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
         <h1 class="motto">Do business<br>the Japanese way.</h1>
         <p class="motto-ja" lang="ja">日本流で、ビジネスを。</p>
       </div>
-      <a class="scrollcue" href="#ilang" aria-label="Scroll down to start"><span>Scroll to start</span><i aria-hidden="true"></i></a>
+      <a class="scrollcue" href="#ilang" aria-label="Scroll down to start"><i aria-hidden="true"></i></a>
     </div>
   </section>
   <section class="istep reveal" id="ilang">
@@ -72,24 +82,33 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
     <p class="isub">Elige tu idioma · 言語を選択 · अपनी भाषा चुनें</p>
     <div class="ilangs" id="ilangs"></div>
   </section>
-  <section class="istep ilogin" id="ilogin" hidden>
+  <section class="istep ilogin" id="iprod" hidden>
     <p class="inum">2</p>
+    <h2 data-t="prodQ"></h2>
+    <p class="isub" data-t="prodSub"></p>
+    <div class="iprods" id="iprods" role="group" aria-label="Products"></div>
+  </section>
+  <section class="istep ilogin" id="ilogin" hidden>
+    <p class="inum">3</p>
   <div class="box">
-    <h2 data-t="signinAs" class="ih2"></h2>
-    <p class="lead" data-t="tag"></p>
+    <h2 class="ih2" id="roleq"></h2>
+    <p class="lead rolesub" id="rolesub"></p>
     <p class="langnow"><span id="langnow"></span> <button class="btn txt sm" data-act="changelang" id="chlang">Change language</button></p>
     <div class="langs" id="langs" role="group" aria-label="Language" hidden></div>
-    <div class="roles" role="group">
-      <button class="role" data-role="manager" aria-pressed="true"><span class="ic">M</span><span><b data-t="mgr"></b><span data-t="mgrD"></span></span></button>
-      <button class="role" data-role="lead" aria-pressed="false"><span class="ic">L</span><span><b data-t="lead"></b><span data-t="leadD"></span></span></button>
-      <button class="role" data-role="worker" aria-pressed="false"><span class="ic">W</span><span><b data-t="wkr"></b><span data-t="wkrD"></span></span></button>
+    <div class="roles" role="group" aria-labelledby="roleq">
+      <button class="role" data-role="manager" aria-pressed="false"><span class="ic" aria-hidden="true">M</span><span class="rtx"><b data-t="mgr"></b><span data-t="mgrD"></span></span></button>
+      <button class="role" data-role="lead" aria-pressed="false"><span class="ic" aria-hidden="true">L</span><span class="rtx"><b data-t="lead"></b><span data-t="leadD"></span></span></button>
+      <button class="role" data-role="worker" aria-pressed="false"><span class="ic" aria-hidden="true">W</span><span class="rtx"><b data-t="wkr"></b><span data-t="wkrD"></span></span></button>
     </div>
+    <div class="authbox" id="authbox" hidden>
+    <p class="authh" id="authh"></p>
     <div class="authtabs" id="authtabs" role="group" aria-label="Log in or sign up"><button data-auth="login" aria-pressed="true" data-t="login"></button><button data-auth="signup" aria-pressed="false" data-t="signup"></button></div>
     <input class="inp" type="email" id="em" value="valeria.g@andes-trading.example" data-tp="email">
     <input class="inp" type="password" id="pw0" value="password" data-tp="pass">
     <button class="btn full" id="signin" data-t="signin"></button>
     <button class="btn full sec" id="gsignin" style="display:none;margin-top:10px">Continue with Google</button>
     <p class="demo" data-t="demo"></p>
+    </div>
   </div>
   </section>
 </div>
@@ -206,6 +225,8 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
 .vc .bd{padding:12px 14px 14px;display:grid;gap:6px}
 .vc .bd b{font-size:15px;line-height:1.3}
 .vc .bd span{font-size:13px;color:var(--soft)}
+.vc .bd .lno{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--shu)}
+.ntitle .nno{font-style:normal;font-weight:900;color:var(--shu);margin-right:6px}
 .empty{padding:40px 0;text-align:center;color:var(--soft)}
 .path{display:flex;gap:12px;align-items:center}
 .ring{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:14px}
@@ -442,11 +463,29 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .hubcard.mini{min-height:0!important;height:auto!important;flex-direction:row;align-items:center;gap:14px;padding:16px}.hubcard.mini .hic{margin:0!important;border:0}.hubcard.mini h2{font-size:17px;margin:0}.hubcard.mini p{margin:2px 0 6px;font-size:14px}.hubcard.mini div{flex:1;text-align:left}
 .xtras{margin-top:0}.grid+.hubsec{margin-top:26px}
 .prodic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ai);color:#fff;font-size:14px;margin-right:8px;vertical-align:middle}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.tier{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--paper)}
-.tier.pop{border:2px solid var(--shu)}.tier.cur{background:var(--aiPale,#eef0f5)}
-.tier b{font-size:18px}.tier .price{font-size:24px;font-weight:900;color:var(--ai)}.tier .price small{font-size:13px;font-weight:500;color:var(--soft)}
-.tier p{margin:0;color:var(--soft);font-size:14px}.tier ul{margin:4px 0 8px;padding-left:18px;font-size:14px;flex:1}.tier .tag,.tier .btn{align-self:flex-start}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;align-items:stretch;padding-top:12px}
+.tier{position:relative;border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:10px;background:var(--paper);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.tier:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(27,38,64,.45)}
+.tier.cur:not(.pop){border:2px solid var(--ai)}
+.tier .tname{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.tier .price{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;row-gap:2px;font-size:38px;font-weight:900;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.tier .price small{font-size:14px;font-weight:600;color:var(--soft);letter-spacing:0;white-space:nowrap}
+.tier p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.45}
+.tier hr{border:0;border-top:1px solid var(--line);margin:6px 0 2px;width:100%}
+.tier ul{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:10px;flex:1;font-size:14.5px;line-height:1.4}
+.tier li{display:flex;gap:10px;align-items:flex-start}
+.tier li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--okPale);color:var(--okText);display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
+.tier .ribbon{position:absolute;top:-13px;left:22px;background:var(--shu);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.tier .tcta{width:100%;min-height:46px}
+.tier .tcur{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--soft)}
+.tier.pop{background:var(--ink);border-color:var(--ink);color:#fff}
+.tier.pop .tname,.tier.pop p,.tier.pop .price small{color:rgba(255,255,255,.75)}
+.tier.pop .price,.tier.pop li{color:#fff}
+.tier.pop hr{border-color:rgba(255,255,255,.18)}
+.tier.pop li::before{background:rgba(255,255,255,.16);color:#fff}
+.tier.pop .tcta{background:#fff;color:var(--ink)}
+.tier.pop .tcur{border-color:rgba(255,255,255,.35);color:#fff}
+.mbox:has(.tiers){max-width:900px}
 .upsell{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-color:var(--shu);margin-bottom:16px}.upsell .grow{display:flex;flex-direction:column;gap:2px}.upsell .grow span{color:var(--soft);font-size:14px}
 .rdet .upsell{margin:12px 0 0}
 .recs{margin-bottom:18px}.rec{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.rec .tag{align-self:flex-start}
@@ -554,7 +593,12 @@ h1,h2,h3{letter-spacing:-.01em}
 .howlist{grid-template-columns:1fr;margin-bottom:16px}
 .howcard li,.howlist li{counter-increment:h;display:flex;flex-direction:column;gap:2px;padding-left:40px;position:relative}
 .howcard li::before,.howlist li::before{content:counter(h);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--aiPale);color:var(--ai);display:grid;place-items:center;font-weight:800;font-size:14px}
-.howcard li span,.howlist li span{font-size:14px;color:var(--soft)}
+.howcard li span,.howlist li span{font-size:14px;line-height:1.45;color:var(--soft)}
+.howcard li b,.howlist li b{font-size:18px;font-weight:800;line-height:1.25;color:var(--ink)}
+.howh b{font-size:20px;font-weight:800}
+.howcard ol{gap:18px;margin-top:14px}
+.howcard li,.howlist li{gap:4px;padding-left:44px}
+.howcard li::before,.howlist li::before{width:32px;height:32px;font-size:15px}
 /* worker home */
 .cont{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:0;border-radius:24px;overflow:hidden;background:var(--ai);color:#fff;text-align:left;font:inherit;cursor:pointer;padding:0;width:100%;box-shadow:0 24px 48px -30px rgba(27,38,64,.8);transition:transform .25s}
 .cont:hover{transform:translateY(-3px)}.cont:hover .cimg2 img{transform:scale(1.05)}
@@ -586,7 +630,17 @@ h1,h2,h3{letter-spacing:-.01em}
 .gate.intro{display:block;padding:0;min-height:0}
 .ihero{height:150vh;position:relative}
 #ilang{margin-top:-55vh;position:relative;z-index:1;background:linear-gradient(180deg,rgba(244,242,236,0) 0,var(--bg) 22%)}
-#ilang,#ilogin{background-color:transparent}
+#ilang,#ilogin,#iprod{background-color:transparent}
+.iprods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;width:100%;max-width:780px;margin-top:28px}
+.iprod{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:24px;padding:26px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.iprod:hover{transform:translateY(-3px);border-color:var(--ai);box-shadow:0 18px 36px -22px rgba(27,38,64,.45)}
+.iprod[aria-pressed=true]{border-color:var(--ai);background:var(--aiPale)}
+.iprod .ipk{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--ai);color:var(--aiInk);font-size:26px;font-weight:900;margin-bottom:4px}
+.iprod.launch .ipk{background:var(--shu);color:#fff}
+.iprod b{font-size:clamp(20px,2.6vw,24px);font-weight:800;line-height:1.2}
+.iprod .ipd{font-size:15px;color:var(--soft);line-height:1.45}
+@media(prefers-reduced-motion:reduce){.iprod{transition:none}}
+.istick.gone .iin,.istick.gone .scrollcue{visibility:hidden}
 [hidden]{display:none!important}
 .istick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fff 0%,var(--bg) 62%)}
 .iin{text-align:center;padding:0 20px;will-change:transform,opacity;animation:iup 1s cubic-bezier(.2,.7,.2,1) both}
@@ -635,7 +689,18 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const LANGS = [['en','English'],['es','Español'],['ja','日本語'],['hi','हिन्दी']];
 const T = {
  tag:['Japanese business etiquette for your team, and a guided path to launch and hire in Japan.','Etiqueta empresarial japonesa para tu equipo y una ruta guiada para lanzar y contratar en Japón.','チームのための日本のビジネスマナーと、日本での起業・採用をガイドするロードマップ。','आपकी टीम के लिए जापानी बिज़नेस शिष्टाचार, और जापान में कंपनी शुरू करने व भर्ती करने का गाइडेड रास्ता।'],
- signinAs:['Sign in as','Entrar como','ログインの種類','इस रूप में साइन इन करें'],
+ signinAs:['Sign in as','Entrar como','ログイン：','इस रूप में साइन इन करें:'],
+ prodQ:['What would you like to do?','¿Qué quieres hacer?','何を始めますか？','आप क्या करना चाहते हैं?'],
+ prodSub:['Choose one. Each has its own account and plan.','Elige una. Cada una tiene su propia cuenta y plan.','どちらか1つを選んでください。それぞれ専用のアカウントとプランがあります。','एक चुनें। हर एक का अपना खाता और प्लान है।'],
+ pEtT:['Business etiquette for my team','Etiqueta empresarial para mi equipo','チームのビジネスマナー研修','मेरी टीम के लिए बिज़नेस शिष्टाचार'],
+ pEtD:['Short lessons by department, progress tracking and follow-ups for managers.','Lecciones cortas por departamento, seguimiento del progreso y alertas para gerentes.','部署別の短いレッスン、進捗の確認、マネージャー向けのフォロー。','विभाग के हिसाब से छोटे लेसन, प्रगति ट्रैकिंग और मैनेजरों के लिए फ़ॉलो-अप।'],
+ pLaT:['Launch my business in Japan','Lanzar mi negocio en Japón','日本で会社を立ち上げる','जापान में अपना बिज़नेस शुरू करें'],
+ pLaD:['A step-by-step roadmap for your company, visa and the licences your type of business needs.','Una ruta paso a paso para tu empresa, tu visa y las licencias que necesita tu tipo de negocio.','会社設立、ビザ、業種に必要な許認可までのステップ別ロードマップ。','आपकी कंपनी, वीज़ा और आपके बिज़नेस के लिए ज़रूरी लाइसेंस का स्टेप-बाय-स्टेप रोडमैप।'],
+ launchQ:['Launch your business in Japan','Lanza tu negocio en Japón','日本で会社を立ち上げる','जापान में अपना बिज़नेस शुरू करें'],
+ launchSub:['Create an account to get your roadmap, or log in to continue.','Crea una cuenta para obtener tu ruta, o inicia sesión para continuar.','アカウントを作成してロードマップを受け取るか、ログインして続けてください。','अपना रोडमैप पाने के लिए खाता बनाएँ, या जारी रखने के लिए लॉग इन करें।'],
+ createAcct:['Create account','Crear cuenta','アカウント作成','खाता बनाएँ'],
+ roleQ:['What is your role?','¿Cuál es tu rol?','あなたの役割は？','आपकी भूमिका क्या है?'],
+ roleSub:['Choose the option that best describes you.','Elige la opción que mejor te describe.','最も当てはまるものを1つ選んでください。','वह विकल्प चुनें जो आपका सबसे सही वर्णन करता है।'],
  mgr:['Manager / Founder','Gerente / Fundador','マネージャー／創業者','मैनेजर / संस्थापक'],
  mgrD:['Assign training, track your team, hire bilingual staff, launch your company','Asigna formación, sigue a tu equipo, contrata personal bilingüe y lanza tu empresa','研修の割り当て、チーム管理、バイリンガル人材の採用、会社設立','ट्रेनिंग दें, टीम ट्रैक करें, द्विभाषी स्टाफ़ रखें, कंपनी शुरू करें'],
  wkr:['Team member','Miembro del equipo','チームメンバー','टीम सदस्य'],
@@ -753,7 +818,7 @@ const ROAD = [
  {p:'4 · After registration',t:'Open the corporate bank account',d:'Digital banks are usually faster; prepare the documents large banks ask for.',w:'you',b:['Registration certificate','Company seal','Business plan','Office lease'],done:0},
  {p:'5 · Visa',t:'Apply for the Certificate of Eligibility',d:'Prepared and filed by a licensed gyoseishoshi. Expect weeks to months.',w:'gyo',b:['All company documents','Business plan with expert review','Employee contract','Japanese language proof'],done:0},
  {p:'6 · Team',t:'Hire your full-time local employee',d:'Must be Japanese, a permanent resident or a long-term resident. Register labour insurance as soon as you employ them.',w:'sha',b:['Employment contract','Work rules'],done:0},
- {p:'6 · Team',t:'Onboard and keep them',d:'Assign “Bridge role” to your hire and “Keep your bilingual hire” to yourself.',w:'wa',b:['Learning paths in the Library'],done:0},
+ {p:'6 · Team',t:'Payroll and year-end tax adjustment',d:'Withhold income tax and resident tax from salaries every month, and do the year-end adjustment (年末調整) in December.',w:'zei',b:['Employee tax forms','Salary table'],done:0},
  {p:'7 · Licences',t:'Check if your industry needs a licence',d:'For example food service, liquor, real estate, second-hand goods, staffing and recruitment. Some need specific wording in your articles, so check before registering.',w:'gyo',b:['Description of what you sell'],done:0},
  {p:'8 · Start selling',t:'Register for qualified invoices',d:'With ¥10M+ capital you pay consumption tax from year one. Japanese B2B clients expect your T-number on invoices.',w:'zei',b:['Invoice registration application'],done:0},
  {p:'8 · Start selling',t:'Contracts, seal and payment terms',d:'Japanese-language contract templates and clear payment terms (end of month + 30 days is common).',w:'ben',b:['Service description','Price list'],done:0},
@@ -858,13 +923,27 @@ const BIZ = [
  ['consult','相','Consulting & services','Advice, agencies, B2B services',[
   {t:'Check if your service needs a licence',d:'Most consulting needs no licence. Recruitment or staffing needs a licence from the Ministry of Health, Labour and Welfare, and legal or tax advice is reserved for licensed professionals in Japan.',w:'gyo',b:['List of the services you will offer']},
   {t:'Service agreement and NDA in Japanese',d:'Japanese clients expect a service agreement (業務委託契約) with scope, fees and payment terms, often with an NDA.',w:'ben',b:['Service description','Price list']}]],
- ['food','食','Food & restaurants','Restaurant, café, bar, food truck',[
-  {t:'Food business permit from the health centre',d:'A restaurant or café needs a food business permit (飲食店営業許可) from the local health centre (保健所). Talk to them before you build the kitchen: they inspect it before you open.',w:'gyo',b:['Kitchen floor plan','Lease contract','Equipment list']},
-  {t:'Food hygiene manager',d:'Each shop needs a food hygiene manager (食品衛生責任者). You can qualify through a one-day course.',w:'you',b:['ID','Course fee']},
+ ['food','食','Restaurants & cafés','Restaurant, café, bar, food truck',[
+  {t:'Talk to the health centre before you build',d:'Take your kitchen plan to the local health centre (保健所) before construction starts. The kitchen must meet their facility standards, and they inspect it before your permit is issued.',w:'pub',b:['Kitchen floor plan','Lease contract','Equipment list']},
+  {t:'Food business permit (飲食店営業許可)',d:'Apply to the health centre and pass the inspection. Since June 2021 every food business needs either a permit or a notification; a restaurant, café or bar needs a permit.',w:'gyo',b:['Permit application','Floor plan','Water quality report (if not city water)']},
+  {t:'Food hygiene manager (食品衛生責任者)',d:'Every shop with a permit or notification needs one. You or a staff member can qualify through a one-day course.',w:'you',b:['ID','Course fee']},
+  {t:'Hygiene plan based on HACCP',d:'Since June 2021 every food business must manage hygiene based on HACCP. Small restaurants can follow the simplified guide for their sector and keep daily records.',w:'you',b:['Sector guide (手引書)','Daily check sheet']},
   {t:'Fire safety notices',d:'Notify the local fire department before opening. Larger shops also need a fire prevention manager.',w:'pub',b:['Floor plan']},
-  {t:'Alcohol: late-night notice or liquor licence',d:'Serving alcohol after midnight needs a notice to the police. Selling bottles to take away needs a liquor sales licence from the tax office.',w:'gyo',b:['Floor plan','Menu']}]],
+  {t:'Bar after midnight: notice to the police',d:'If you mainly serve alcohol between midnight and 6:00, file a notice through the local police station at least 10 days before opening. Restaurants that always serve staple meals (rice, bread, noodles) do not need it. Hosting guests at their table needs a separate entertainment licence.',w:'gyo',b:['Floor plan with seat areas','Map of the area','Food business permit']},
+  {t:'Selling alcohol to take away: liquor licence',d:'Selling bottles for customers to take home needs a liquor sales licence from the tax office. Serving drinks in the shop does not.',w:'gyo',b:['Floor plan','Product list']}]],
+ ['foodlog','流','Food logistics & delivery','Delivery, cold storage, food wholesale',[
+  {t:'Choose how you will move food',d:'Each model needs a different licence: your own trucks (green plates), light vans or motorbikes (black plates), selling transport done by other carriers (freight forwarding), or storing customers’ goods (warehousing). Many new companies start with light vans or forwarding.',w:'gyo',b:['Business model and delivery area']},
+  {t:'Food notice or permit at the health centre',d:'Cold or frozen storage, and selling packaged food that needs temperature control, need a notification (営業届出) to the health centre. Selling unpackaged meat or fish needs a permit. Every site needs a food hygiene manager and a hygiene plan based on HACCP.',w:'gyo',b:['Site floor plan','List of foods and storage temperatures']},
+  {t:'Trucks: general freight carrier permit (一般貨物自動車運送事業)',d:'From the Regional Transport Bureau. You need at least 5 vehicles, an office, a garage and rest facilities, an operations manager and a maintenance manager, enough of your own money for the start-up costs, and an officer must pass a law exam. Review usually takes 3–5 months, then you pay ¥120,000 registration tax.',w:'gyo',b:['Vehicle list','Office and garage leases','Bank balance certificate']},
+  {t:'Light vans: notify the Transport Branch (貨物軽自動車運送事業)',d:'Delivering with kei vans or motorbikes needs a notification before you start, not a permit. Since April 2025 each office must also appoint a safety manager who completes a course.',w:'you',b:['Vehicle inspection certificate','Garage and rest area details']},
+  {t:'Using other carriers: freight forwarding registration (第一種貨物利用運送事業)',d:'If you sell transport and hire licensed truck companies to carry it, register as a freight forwarder: an office you have the right to use, net assets of ¥3M or more, and contracts with your carriers. Registration tax is ¥90,000.',w:'gyo',b:['Contracts with carriers','Balance sheet','Office lease']},
+  {t:'Storing customers’ goods: warehouse registration (倉庫業)',d:'Storing goods for others needs registration with the Ministry of Land, Infrastructure, Transport and Tourism. Check zoning and building rules before you sign for a building, appoint a warehouse manager, and keep cold rooms at 10°C or below.',w:'gyo',b:['Building inspection certificate','Floor plan','Warehouse manager details']},
+  {t:'Importing food: notify the quarantine station',d:'Every time you import food, additives, containers or packaging to sell, file a food import notification (食品等輸入届出) with the quarantine station before customs clearance.',w:'pub',b:['Ingredients and production method','Commercial invoice']},
+  {t:'Driver working-hour limits',d:'Since April 2024 truck drivers’ working and driving hours are capped (the “2024 problem”). Plan routes, shifts and pay with a labour consultant before you hire drivers.',w:'sha',b:['Planned routes and shifts']}]],
  ['fashion','服','Clothing & fashion','Brand, shop, online store',[
   {t:'Japanese quality labels on your clothes',d:'Clothes sold in Japan need Japanese labels with fibre content, care symbols and the responsible company (Household Goods Quality Labeling Act).',w:'you',b:['Product list with materials']},
+  {t:'Chemical safety limits for fabrics',d:'Japan limits harmful substances in clothing. Dyes that release certain azo amines are limited to 30 μg per gram, and baby clothing has strict formaldehyde limits. Ask your factories for test reports.',w:'you',b:['Supplier test reports']},
+  {t:'Register your brand name (trademark)',d:'Apply at the Japan Patent Office before you launch: Japan gives the mark to whoever files first. A patent attorney (弁理士) can file for you.',w:'you',b:['Brand name and logo','List of products']},
   {t:'Import: customs, duties and a customs broker',d:'Find the HS code and duty for each product and use a customs broker for your first shipments.',w:'pub',b:['Commercial invoices','Packing list']},
   {t:'Second-hand dealer licence (if you sell used items)',d:'Selling used or vintage clothing needs a second-hand dealer licence (古物商許可) from the police.',w:'gyo',b:['Office lease','Certificate of residence']}]],
  ['tech','技','Software & IT','SaaS, apps, IT services',[
@@ -897,26 +976,29 @@ let auth='login', suStep=0, su=null, invites=[];
 const INDUSTRIES=['Software and IT','Import and trading','Food and restaurants','Consulting','Education','Retail and e-commerce','Manufacturing','Other'];
 const AREAS=['Shibuya','Shinjuku','Minato','Chiyoda','Chuo','Other Tokyo','Osaka','Fukuoka','Other'];
 const GOALS=[['launch','⛩','Launch my company and visa','Roadmap, experts, documents, concierge'],['etiquette','礼','Train my team in business etiquette','Lessons by department, progress, retention alerts'],['talent','✦','Hire bilingual staff','Candidates and introductions'],['network','◷','Meet people and attend events','Seminars, tech events, places, team immersion trips']];
-const SU_STEPS=['Your account','Company','Your business','Departments','Goals','Invite your team'];
+/* Sign-up is different for each product: Launch asks the type of business; Etiquette asks departments and invites */
+const suFlow = () => product==='launch' ? ['acct','biz','co'] : ['acct','co','dept','inv'];
+const SU_NAMES = {acct:'Your account',biz:'Your business',co:'Your company',dept:'Departments',inv:'Invite your team'};
 function suInit(){ su={me:'',email:'',role:'Founder / CEO',name:'',form:'Not registered yet',stage:'Planning to launch',industry:INDUSTRIES[0],biz:'',area:AREAS[0],size:'Just me',depts:['sales','mkt'],goals:['launch','etiquette','talent','network']}; invites=[{n:'',e:'',d:'sales',r:'Member'}]; suStep=0; }
 const fld=(id,label,val,ph,type='text')=>`<label class="fl" for="${id}">${label}</label><input class="inp" id="${id}" data-su="${id}" type="${type}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="off">`;
 const sel=(id,label,opts,val)=>`<label class="fl" for="${id}">${label}</label><select class="sel inp" id="${id}" data-su="${id}">${opts.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
 function paintSignup(){
- const n=SU_STEPS.length; let body='', ok=true;
- if(suStep===0){ body=`<h1 class="qh">Create your workspace</h1><p class="hint">For managers and founders. Your team joins later with an invite.</p>${fld('me','Your full name',su.me,'Valeria Gómez')}${fld('email','Work email',su.email,'valeria@yourcompany.com','email')}${fld('pw','Password','', 'At least 8 characters','password')}${sel('role','Your role',['Founder / CEO','HR or people manager','Team lead','Other'],su.role)}`; ok=su.me.trim()&&/\S+@\S+\.\S+/.test(su.email); }
- if(suStep===1){ body=`<h1 class="qh">Your company</h1><p class="hint">WaWay uses this to choose your roadmap and recommend experts and events.</p>${fld('name','Company name',su.name,'Andes Trading')}${sel('form','Company type in Japan',['Not registered yet','KK (kabushiki kaisha)','GK (godo kaisha)','Branch of a foreign company'],su.form)}${sel('stage','Where are you now?',['Planning to launch','Registered, preparing visa','Operating in Japan'],su.stage)}${sel('area','Office location',AREAS,su.area)}${sel('size','Team size in Japan',['Just me','2–10','11–50','51+'],su.size)}`; ok=su.name.trim(); }
- if(suStep===2){ const bb=su.biz?bizBy(su.biz):null; body=`<h1 class="qh">What kind of business are you starting?</h1><p class="hint">WaWay tailors your roadmap, licences and experts to it. You can change it later in Settings.</p><div class="bizgrid">${BIZ.map(([k,ic,tt,dd])=>`<button class="bizopt" data-subiz="${k}" aria-pressed="${su.biz===k}"><span class="bic" aria-hidden="true">${ic}</span><b>${tt}</b><span>${dd}</span></button>`).join('')}</div>${bb?`<div class="card bizprev"><b>Added to your roadmap</b>${bb[4].map(x=>`<div class="ev"><time>${PROS[x.w][1]}</time><span>${esc(x.t)}<span class="k">${PROS[x.w][0]}</span></span></div>`).join('')}</div>`:''}`; ok=!!su.biz; }
- if(suStep===3){ body=`<h1 class="qh">Which departments do you have?</h1><p class="hint">Lessons are tailored by department, so everyone in the same team learns the same things.</p><div class="chips">${DEPTS.map(([k,nm])=>`<button class="opt multi" data-sudept="${k}" aria-pressed="${su.depts.includes(k)}">${nm}</button>`).join('')}</div><div class="card" style="margin-top:16px"><b>Starting lessons by department</b>${su.depts.map(k=>`<div class="ev"><time>${dname(k)}</time><span>${esc(vby(DEPTV[k][0])[2])}<span class="k">+ ${DEPTV[k].length-1} more lessons</span></span></div>`).join('')||'<p class="note">Choose at least one department.</p>'}</div>`; ok=su.depts.length; }
- if(suStep===4){ body=`<h1 class="qh">What do you need WaWay for?</h1><p class="hint">We only show the areas you choose. You can change this later.</p><div class="opts">${GOALS.map(([k,ic,tt,dd])=>`<button class="opt multi" data-sugoal="${k}" aria-pressed="${su.goals.includes(k)}" style="align-items:flex-start;padding:14px"><span><b style="display:block">${ic} ${tt}</b><span style="font-weight:400;color:var(--soft);font-size:14px">${dd}</span></span></button>`).join('')}</div>`; ok=su.goals.length; }
- if(suStep===5){ body=`<h1 class="qh">Invite your team</h1><p class="hint">Each person gets an email, answers the short onboarding questions, and starts the lessons for their department.</p>${invites.map((v,i)=>`<div class="card invrow"><input class="inp" data-inv="${i}" data-f="n" value="${esc(v.n)}" placeholder="Name" aria-label="Name ${i+1}"><input class="inp" data-inv="${i}" data-f="e" value="${esc(v.e)}" placeholder="name@company.com" type="email" aria-label="Email ${i+1}"><select class="sel inp" data-inv="${i}" data-f="d" aria-label="Department ${i+1}">${su.depts.map(k=>`<option value="${k}" ${k===v.d?'selected':''}>${dname(k)}</option>`).join('')}</select><select class="sel inp" data-inv="${i}" data-f="r" aria-label="Role ${i+1}">${['Member','Department lead'].map(r=>`<option ${r===v.r?'selected':''}>${r}</option>`).join('')}</select></div>`).join('')}<button class="btn sec sm" data-act="invadd" style="margin-top:10px">+ Add another person</button>`; }
- $('#obox').innerHTML = `<div class="topline"><span class="minilogo" aria-hidden="true"></span><div class="bar"><i style="width:${(suStep+1)/n*100}%"></i></div><span class="count">${suStep+1} / ${n} · ${SU_STEPS[suStep]}</span></div>${body}
- <div class="nav2"><button class="btn txt" data-act="suback">${t('back')}</button>${suStep===5?'<button class="btn txt" data-act="sunext">Skip for now</button>':''}<button class="btn" data-act="sunext" ${ok?'':'disabled'}>${suStep===5?'Create workspace':t('next')}</button></div>
+ const F=suFlow(), n=F.length, id=F[suStep], L=product==='launch'; let body='', ok=true;
+ if(id==='acct'){ body=`<h1 class="qh">${L?'Create your account':'Create your workspace'}</h1><p class="hint">${L?'Your launch roadmap is saved to this account.':'For managers and founders. Your team joins later with an invite.'}</p>${fld('me','Your full name',su.me,'Valeria Gómez')}${fld('email','Email',su.email,'valeria@yourcompany.com','email')}${fld('pw','Password','', 'At least 8 characters','password')}${L?'':sel('role','Your role',['Founder / CEO','HR or people manager','Team lead','Other'],su.role)}`; ok=su.me.trim()&&/\S+@\S+\.\S+/.test(su.email); }
+ if(id==='co'&&L){ body=`<h1 class="qh">Where are you now?</h1><p class="hint">WaWay marks the steps you have already done and recommends experts near you.</p>${fld('name','Company name (if you have one)',su.name,'Andes Trading')}${sel('stage','Stage',['Planning to launch','Registered, preparing visa','Operating in Japan'],su.stage)}${sel('form','Company type in Japan',['Not registered yet','KK (kabushiki kaisha)','GK (godo kaisha)','Branch of a foreign company'],su.form)}${sel('area','Where in Japan',AREAS,su.area)}`; ok=true; }
+ if(id==='co'&&!L){ body=`<h1 class="qh">Your company</h1><p class="hint">Used on invites and in your team’s lessons.</p>${fld('name','Company name',su.name,'Andes Trading')}${sel('industry','Industry',INDUSTRIES,su.industry)}${sel('area','Office location',AREAS,su.area)}${sel('size','Team size in Japan',['Just me','2–10','11–50','51+'],su.size)}`; ok=su.name.trim(); }
+ if(id==='biz'){ const bb=su.biz?bizBy(su.biz):null; body=`<h1 class="qh">What business are you starting in Japan?</h1><p class="hint">Your roadmap adds the licences and permits for it. You can change it later in Settings.</p><div class="bizgrid">${BIZ.map(([k,ic,tt,dd])=>`<button class="bizopt" data-subiz="${k}" aria-pressed="${su.biz===k}"><span class="bic" aria-hidden="true">${ic}</span><b>${tt}</b><span>${dd}</span></button>`).join('')}</div>${bb?`<div class="card bizprev"><b>Added to your roadmap</b>${bb[4].map(x=>`<div class="ev"><time>${PROS[x.w][1]}</time><span>${esc(x.t)}<span class="k">${PROS[x.w][0]}</span></span></div>`).join('')}</div>`:''}`; ok=!!su.biz; }
+ if(id==='dept'){ body=`<h1 class="qh">Which departments do you have?</h1><p class="hint">Lessons are tailored by department, so everyone in the same team learns the same things.</p><div class="chips">${DEPTS.map(([k,nm])=>`<button class="opt multi" data-sudept="${k}" aria-pressed="${su.depts.includes(k)}">${nm}</button>`).join('')}</div><div class="card" style="margin-top:16px"><b>Starting lessons by department</b>${su.depts.map(k=>`<div class="ev"><time>${dname(k)}</time><span>${esc(vby(DEPTV[k][0])[2])}<span class="k">+ ${DEPTV[k].length-1} more lessons</span></span></div>`).join('')||'<p class="note">Choose at least one department.</p>'}</div>`; ok=su.depts.length; }
+ if(id==='inv'){ body=`<h1 class="qh">Invite your team</h1><p class="hint">Each person gets an email, answers the short onboarding questions, and starts the lessons for their department.</p>${invites.map((v,i)=>`<div class="card invrow"><input class="inp" data-inv="${i}" data-f="n" value="${esc(v.n)}" placeholder="Name" aria-label="Name ${i+1}"><input class="inp" data-inv="${i}" data-f="e" value="${esc(v.e)}" placeholder="name@company.com" type="email" aria-label="Email ${i+1}"><select class="sel inp" data-inv="${i}" data-f="d" aria-label="Department ${i+1}">${su.depts.map(k=>`<option value="${k}" ${k===v.d?'selected':''}>${dname(k)}</option>`).join('')}</select><select class="sel inp" data-inv="${i}" data-f="r" aria-label="Role ${i+1}">${['Member','Department lead'].map(r=>`<option ${r===v.r?'selected':''}>${r}</option>`).join('')}</select></div>`).join('')}<button class="btn sec sm" data-act="invadd" style="margin-top:10px">+ Add another person</button>`; }
+ $('#obox').innerHTML = `<div class="topline"><span class="minilogo" aria-hidden="true"></span><div class="bar"><i style="width:${(suStep+1)/n*100}%"></i></div><span class="count">${suStep+1} / ${n} · ${SU_NAMES[id]}</span></div>${body}
+ <div class="nav2"><button class="btn txt" data-act="suback">${t('back')}</button>${id==='inv'?'<button class="btn txt" data-act="sunext">Skip for now</button>':''}<button class="btn" data-act="sunext" ${ok?'':'disabled'}>${suStep===n-1?(L?'Create my roadmap':'Create workspace'):t('next')}</button></div>
  <p class="priv">Demo: nothing is saved or sent.</p>`;
 }
 function suFinish(){
- const nm=su.me.trim(); CO.me=nm; CO.first=nm.split(' ')[0]; CO.role=su.role.split(' ')[0]; CO.name=su.name.trim()+(su.form.startsWith('KK')?' KK':su.form.startsWith('GK')?' GK':''); CO.short=su.name.trim(); CO.email=su.email.trim();
- CO.form=su.form; CO.stage=su.stage; CO.industry=su.industry; CO.area=su.area; CO.size=su.size; CO.depts=[...su.depts]; CO.goals=[...su.goals];
- applyBiz(su.biz||'other'); const ph=r=>+r.p[0]; launch.forEach((_,i)=>launch[i]= su.stage==='Registered, preparing visa' ? (ph(ROAD[i])<=3?1:0) : su.stage==='Operating in Japan' ? (ph(ROAD[i])<=7?1:0) : 0);
+ const nm=su.me.trim(), cn=su.name.trim()||'Your company'; CO.me=nm; CO.first=nm.split(' ')[0]; CO.role=su.role.split(' ')[0]; CO.name=cn+(su.form.startsWith('KK')?' KK':su.form.startsWith('GK')?' GK':''); CO.short=cn; CO.email=su.email.trim();
+ CO.form=su.form; CO.stage=su.stage; CO.industry=su.industry; CO.area=su.area; CO.size=su.size; CO.goals=[product||'etiquette'];
+ if(product!=='launch'){ CO.depts=[...su.depts]; }
+ if(product==='launch'){ applyBiz(su.biz||'other'); const ph=r=>+r.p[0]; launch.forEach((_,i)=>launch[i]= su.stage==='Registered, preparing visa' ? (ph(ROAD[i])<=3?1:0) : su.stage==='Operating in Japan' ? (ph(ROAD[i])<=7?1:0) : 0); }
  invites.filter(v=>v.n.trim()&&v.e.trim()).forEach(v=>TEAM.push({n:v.n.trim(),r:dname(v.d)+(v.r==='Department lead'?' lead':''),e:v.e.trim(),d:v.d,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}));
 }
 const NETEVENTS = [
@@ -978,15 +1060,32 @@ const EVIMG = ['1587825140708-dfaf72ae4b04','1760367120301-a6838ae553d7','152719
 const PLACEIMG = ['1556761175-4b46a572b786','1772723822651-d2161754d61b','1655865904043-bd74d979ea63','1503899036084-c55cdd92da26'];
 const lessonImg = v => PH(LESSONIMG[v[0]]||CATIMG[v[1]]);
 const img = (src,cls='') => `<img ${cls?`class="${cls}" `:''}src="${src}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ld')" onerror="this.remove()">`;
-const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
+/* Lessons are numbered in the order of the progress path, so the Lessons page and the path match */
+function pathUnits(d){
+ const units=[];
+ if(week1On) units.push(['Unit 1','Week 1 in a Japanese office',WEEK1]);
+ units.push([`Unit ${units.length+1}`,`${dname(d)} essentials`,(DEPTV[d]||[]).filter(id=>!units.flat(2).includes(id))]);
+ units.push([`Unit ${units.length+1}`,'Meetings and clients',['v5','v6','v12','v13','v14'].filter(id=>!units.some(u=>u[2].includes(id)))]);
+ return units;
+}
+function lessonOrder(){
+ if(role!=='manager'){ const d=TEAM[meIdx()].d, path=pathUnits(d).flatMap(u=>u[2]); return [...path, ...V.filter(v=>!v[6]||v[6]===d).map(v=>v[0]).filter(id=>!path.includes(id))]; }
+ return [...WEEK1, ...V.map(v=>v[0]).filter(id=>!WEEK1.includes(id))];
+}
+const lessonNo = id => lessonOrder().indexOf(id)+1;
+const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><span class="lno">Lesson ${lessonNo(v[0])}</span><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
-let langPicked=false;
+let langPicked=false, rolePicked=false, product=null;
 function introScroll(){
- const h=$('#ihero'), inn=$('#iin'); if(!h||stage!=='login'||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const h=$('#ihero'), inn=$('#iin'); if(!h||!inn||stage!=='login') return;
  const p=Math.min(1,Math.max(0,scrollY/(h.offsetHeight-innerHeight||1)));
- inn.style.transform=`scale(${1-.22*p}) translateY(${-40*p}px)`; inn.style.opacity=String(1-p*1.1);
- const cue=document.querySelector('.scrollcue'); if(cue) cue.style.opacity=String(1-p*3);
+ // The logo always fades out and hides. With "reduce motion" on, it fades without zooming.
+ inn.style.animation='none';
+ inn.style.transform = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : `scale(${1-.25*p}) translateY(${-60*p}px)`;
+ inn.style.opacity=String(Math.max(0,1-p*1.7));
+ const cue=document.querySelector('.scrollcue'); if(cue) cue.style.opacity=String(Math.max(0,1-p*4));
+ inn.closest('.istick').classList.toggle('gone', p>=.6);
 }
 addEventListener('scroll',introScroll,{passive:true});
 const revealObs = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target);} }),{threshold:.12}) : null;
@@ -996,15 +1095,26 @@ function paintLogin(){
  const HI={en:'Welcome',es:'Bienvenido',ja:'ようこそ',hi:'स्वागत है'};
  $('#ilangs').innerHTML = LANGS.map(([k,n])=>`<button class="ilang" data-ilang="${k}" aria-pressed="${langPicked&&k===lang}" lang="${k}"><b>${HI[k]||n}</b><span>${n}</span></button>`).join('');
  const ln=LANGS.find(l=>l[0]===lang); $('#langnow').textContent = ln?ln[1]:''; $('#chlang').textContent = ({en:'Change language',es:'Cambiar idioma',ja:'言語を変更',hi:'भाषा बदलें'})[lang]||'Change language';
- $('#ilogin').hidden = !langPicked;
+ $('#iprod').hidden = !langPicked;
+ $('#iprods').innerHTML = [['etiquette','礼','pEtT','pEtD'],['launch','⛩','pLaT','pLaD']].map(([k,ic,tt,dd])=>`<button class="iprod ${k}" data-iprod="${k}" aria-pressed="${product===k}"><span class="ipk" aria-hidden="true">${ic}</span><b>${t(tt)}</b><span class="ipd">${t(dd)}</span></button>`).join('');
+ $('#ilogin').hidden = !(langPicked && product);
  $('#mlang').innerHTML = LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp);e.setAttribute('aria-label',t(e.dataset.tp));});
+ const isL = product==='launch';
+ $('#roleq').textContent = isL ? t('launchQ') : t('roleQ');
+ $('#rolesub').textContent = isL ? t('launchSub') : t('roleSub');
+ document.querySelector('#ilogin .roles').hidden = isL;
+ document.querySelectorAll('.role').forEach(r=>r.setAttribute('aria-pressed',String(rolePicked&&r.dataset.role===role)));
+ $('#authbox').hidden = !rolePicked;
+ $('#authh').hidden = isL;
+ $('#authh').textContent = rolePicked&&!isL ? t('signinAs')+' '+t(role==='manager'?'mgr':role==='lead'?'lead':'wkr') : '';
+ document.querySelector('#authtabs [data-auth=signup]').textContent = isL ? t('createAcct') : t('signup');
  const su2 = role==='manager'&&auth==='signup';
  $('#authtabs').style.display = role==='manager'?'':'none';
  document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.auth===auth));
  $('#em').style.display = su2?'none':''; $('#pw0').style.display = su2?'none':'';
- $('#signin').textContent = su2 ? t('createWs') : t('signin');
+ $('#signin').textContent = su2 ? (isL ? t('createAcct') : t('createWs')) : t('signin');
  const live=!!(window.WA&&WA.on); $('#gsignin').style.display = live?'':'none';
  if(live){ const dm=document.querySelector('#login .demo'); if(dm) dm.textContent='Connected to your WaWay workspace. Managers can sign up; team members use the email their manager invited.'; if($('#pw0').value==='password') $('#pw0').value=''; if(/andes-trading\.example$/.test($('#em').value)) $('#em').value=''; }
 }
@@ -1014,9 +1124,8 @@ function paintOb(){
  const box=$('#obox'), total=Q.length;
  if(obStep===-1){
   box.innerHTML = `<div class="logo" style="width:150px" aria-hidden="true"></div>
-  <h1 class="qh" style="text-align:center;margin-top:18px">${t('obTitle')}</h1><p class="lead" style="margin-top:6px">${t('obIntro')}</p>
-  <div class="langs">${LANGS.map(([k,n])=>`<button class="lg" data-lang="${k}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div>
-  <button class="btn full" data-ob="next">${t('start')}</button><p class="priv"><span aria-hidden="true">🔒</span>${t('privacy')}</p>`;
+  <h1 class="qh" style="text-align:center;margin-top:18px">${t('obTitle')}</h1><p class="lead" style="margin-top:6px">${t('obIntro')} ${t('privacy')}</p>
+  <button class="btn full" data-ob="next">${t('start')}</button>`;
   return;
  }
  if(obStep===total){
@@ -1041,13 +1150,15 @@ function paintOb(){
 
 /* ---------- app ---------- */
 const NAV = { manager:[['home','⌂','dash'],['team','◎','team'],['library','▤','library'],['talent','✦','talent'],['roadmap','⛩','roadmap'],['experts','⌖','experts'],['concierge','✉','concierge'],['cases','▣','cases'],['docs','▦','docs'],['brand','◇','brand']], worker:[['home','⌂','home'],['library','▤','library'],['progress','★','progress']], lead:[['home','⌂','home'],['myteam','◎','myteam'],['library','▤','library'],['progress','★','progress']] };
+/* Etiquette and Launch are separate products: each has its own sign-up, navigation and plan */
 const HUBS = {
- etiquette:{k:'etiquette',ic:'礼',d:'Train your team in Japanese business etiquette',pages:[['home','⌂','overview'],['team','◎','team'],['plan','☑','plan'],['library','▤','library']]},
- launch:{k:'launch',ic:'⛩',d:'Set up your company, visa and paperwork',pages:[['launchhome','⌂','overview'],['roadmap','☰','roadmap'],['experts','⌖','experts'],['docs','▦','docs'],['cases','▣','cases'],['concierge','✉','concierge']]},
+ etiquette:{k:'etiquette',ic:'礼',d:'Train your team in Japanese business etiquette',pages:[['home','⌂','overview'],['team','◎','team'],['plan','☑','plan'],['library','▤','library'],['events','◷','events'],['trips','✈','trips']]},
+ launch:{k:'launch',ic:'⛩',d:'Set up your company, visa and licences',pages:[['launchhome','⌂','overview'],['roadmap','☰','roadmap'],['experts','⌖','experts'],['docs','▦','docs'],['cases','▣','cases'],['concierge','✉','concierge'],['talent','✦','candidates'],['intros','✉','intros']]},
  talent:{k:'talent',ic:'✦',d:'Find and hire bilingual people',pages:[['talent','✦','candidates'],['intros','✉','intros']]},
  network:{k:'network',ic:'◷',d:'Seminars, tech events and team immersion trips',pages:[['events','◷','events'],['places','⌂','places'],['trips','✈','trips']]}
 };
-const PAGEHUB = {home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch',talent:'talent',intros:'talent',events:'network',places:'network',trips:'network'};
+const PAGEHUB = {home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',events:'etiquette',places:'etiquette',trips:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch',talent:'launch',intros:'launch'};
+const homePage = () => role!=='manager' ? 'home' : product==='launch' ? 'launchhome' : 'home';
 const INTROS = [];
 let SEATS = 10; const PRICE = 14800;
 const yen = n => '¥'+n.toLocaleString('en-US');
@@ -1061,23 +1172,23 @@ const PLAN = {launch:'pro'};
 const tierIx = k => LTIERS.findIndex(x=>x[0]===k);
 const hasL = k => tierIx(PLAN.launch)>=tierIx(k);
 const tierName = k => LTIERS[tierIx(k)][1];
-const tierCards = () => `<div class="tiers">${LTIERS.map(([k,n,pr,per,d,f])=>`<div class="tier ${PLAN.launch===k?'cur':''} ${k==='pro'?'pop':''}">${k==='pro'?'<span class="tag t-shu">Most popular</span>':''}<b>${n}</b><div class="price">${pr?yen(pr):'¥0'} <small>${per}</small></div><p>${d}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${PLAN.launch===k?'<span class="tag t-ok">Your plan</span>':`<button class="btn ${k==='pro'?'':'sec'} sm" data-ltier="${k}">${tierIx(k)>tierIx(PLAN.launch)?'Upgrade to':'Switch to'} ${n}</button>`}</div>`).join('')}</div>`;
-const upsell = (k,what) => `<div class="card upsell"><span class="pic" aria-hidden="true">⛩</span><div class="grow"><b>${what} is part of Launch ${tierName(k)}</b><span>You are on Launch ${tierName(PLAN.launch)}. Plans are billed separately from Etiquette.</span></div><button class="btn sm" data-act="plans">See Launch plans</button></div>`;
+const tierCards = () => `<div class="tiers">${LTIERS.map(([k,n,pr,per,d,f])=>`<div class="tier ${PLAN.launch===k?'cur':''} ${k==='pro'?'pop':''}">${k==='pro'?'<span class="ribbon">Most popular</span>':''}<span class="tname">${n}</span><div class="price">${pr?yen(pr):'¥0'}<small>${per||'free forever'}</small></div><p>${d}</p><hr><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${PLAN.launch===k?'<span class="tcur">✓ Your current plan</span>':`<button class="btn tcta ${k==='pro'?'':'sec'}" data-ltier="${k}">${tierIx(k)>tierIx(PLAN.launch)?'Upgrade to':'Switch to'} ${n}</button>`}</div>`).join('')}</div>`;
+const upsell = (k,what) => `<div class="card upsell"><span class="pic" aria-hidden="true">⛩</span><div class="grow"><b>${what} is part of Launch ${tierName(k)}</b><span>You are on Launch ${tierName(PLAN.launch)}.</span></div><button class="btn sm" data-act="plans">See Launch plans</button></div>`;
 const planChip = h => h==='launch' ? `<button class="planchip" data-act="plans"><span aria-hidden="true">⛩</span>Launch · ${tierName(PLAN.launch)}</button>` : `<button class="planchip" data-page="settings"><span aria-hidden="true">礼</span>Etiquette · ${SEATS} seats</button>`;
 const today = () => new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 let perms = {loc:null,mic:null,notif:null};
 function nav(){
- const hub = PAGEHUB[page], prod = role==='manager' && hub;
- const list = role==='manager' ? (hub?HUBS[hub].pages:[]) : (NAV[role]||NAV.worker);
+ const hub = role==='manager' ? (product||'etiquette') : null, prod = !!hub;
+ const list = role==='manager' ? HUBS[hub].pages : (NAV[role]||NAV.worker);
  const cur = id => page===id||(page==='video'&&id==='library')||(page==='expert'&&id==='experts')||(page==='guide'&&id==='experts');
  const lbl = k => ({overview:'Overview',library:'Lessons',plan:'Learning plan',dash:'Home'}[k]||t(k));
  const btn = ([id,ic,k]) => `<button class="nav" data-page="${id}" ${cur(id)?'aria-current="page"':''}><i aria-hidden="true">${ic}</i><span>${lbl(k)}</span></button>`;
  $('#app').classList.toggle('noside', !list.length);
- $('#side').innerHTML = list.length ? `${prod?`<button class="backall" data-page="hub">← All products</button><div class="prodname"><span class="prodic" aria-hidden="true">${HUBS[hub].ic}</span><div><b>${t(hub)}</b><span>${HUBS[hub].d}</span></div></div>`:`<div class="prodname"><span class="prodic" aria-hidden="true">礼</span><div><b>${esc(TEAM[meIdx()].n.split(' ')[0])}’s learning</b><span>${dname(TEAM[meIdx()].d)} · ${esc(CO.short||CO.name)}</span></div></div>`}<div class="navlist">${list.map(btn).join('')}</div>` : '';
+ $('#side').innerHTML = list.length ? `${prod?`<div class="prodname"><span class="prodic" aria-hidden="true">${HUBS[hub].ic}</span><div><b>${t(hub)}</b><span>${HUBS[hub].d}</span></div></div>`:`<div class="prodname"><span class="prodic" aria-hidden="true">礼</span><div><b>${esc(TEAM[meIdx()].n.split(' ')[0])}’s learning</b><span>${dname(TEAM[meIdx()].d)} · ${esc(CO.short||CO.name)}</span></div></div>`}<div class="navlist">${list.map(btn).join('')}</div>` : '';
  const mob = list.length>5 ? [...list.slice(0,4).map(btn), `<button class="nav" data-act="more" ${list.slice(4).some(x=>cur(x[0]))?'aria-current="page"':''}><i aria-hidden="true">⋯</i><span>More</span></button>`] : list.map(btn);
  $('#mhub').innerHTML = '';
  $('#tabbar').innerHTML = mob.join('');
- $('#crumb').innerHTML = prod ? `<button class="prodswitch" data-page="hub" aria-label="Switch product"><span aria-hidden="true">${HUBS[hub].ic}</span>${t(hub)}<em>⇄</em></button>` : '';
+ $('#crumb').innerHTML = '';
  if(page==='settings') $('#gearbtn').setAttribute('aria-current','page'); else $('#gearbtn').removeAttribute('aria-current');
  $('#mlang').value = lang;
 }
@@ -1085,13 +1196,13 @@ const HOWTO = {
  hub:['How WaWay works',[['Pick a product','Etiquette trains your team. Launch sets up your company in Japan. Each has its own plan.'],['Follow “Your next step”','Every product opens on one clear next step. Do it, and the next one appears.'],['Tap the logo to come back','The WaWay logo always brings you back to this screen.']]],
  etiquette:['How Etiquette works',[['Invite your team','Each person gets an email and answers a few questions.'],['Lessons are matched to each department','Sales, engineering and marketing each get the lessons they need. You can change them in Learning plan.'],['Follow up here','The overview shows who is on track and who needs a word from you.']]],
  launch:['How Launch works',[['Follow the roadmap','One step at a time, from choosing your company type to your first invoice.'],['Bring the right documents','Upload copies once. Before each visit, WaWay shows what to bring and warns you about closed days.'],['Get help when you are stuck','Ask the concierge, or book a foreigner-friendly professional.']]],
- talent:['How Talent works',[['Browse candidates','Pre-screened bilingual people who finished the Bridge role path.'],['Request an introduction','Our licensed recruiting partner introduces you.'],['Train them on day one','Assign the Bridge role path in Etiquette.']]],
+ talent:['How Talent works',[['Browse candidates','Pre-screened Japanese and bilingual people.'],['Request an introduction','Our licensed recruiting partner introduces you.'],['Hire with the right paperwork','Contracts and onboarding go through the partner.']]],
  network:['How Network works',[['Find events','Seminars and meetups picked for your departments.'],['See where they are','Every place is on the map.'],['Plan team trips','Immersion trips for your team.']]],
  worker:['How your lessons work',[['Start with “Continue”','Your home always shows the next lesson to do.'],['2–5 minutes each','Watch, read the key phrases, then answer one quick question.'],['Your manager sees progress','Finish your required lessons first; the rest are optional.']]]
 };
 let howSeen = {};
-const howKey = () => role!=='manager' ? 'worker' : (PAGEHUB[page]||'hub');
-const howCard = k => howSeen[k] ? '' : `<div class="howcard"><div class="howh"><b>${HOWTO[k][0]}</b><button class="btn txt sm" data-act="howok" data-k="${k}">Got it</button></div><ol>${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>`;
+const howKey = () => role!=='manager' ? 'worker' : (product||'etiquette');
+const howCard = k => howSeen[k] ? '' : `<div class="howcard"><div class="howh"><b>${HOWTO[k][0]}</b><button class="btn sm" data-act="howok" data-k="${k}">Got it</button></div><ol>${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>`;
 const PERMS = [
  ['loc','⌖','permLoc','permLocD'],
  ['mic','🎙','permMic','permMicD'],
@@ -1255,36 +1366,33 @@ const views = {
   </section>
   <section class="card"><h3>Device permissions</h3><p class="note" style="margin-top:0">Your browser or phone shows its own prompt. You can change these later in your device settings.</p>${PERMS.map(permRow).join('')}</section>
   ${role==='manager'?`
-  <section class="card"><h3>Your business</h3><p class="note" style="margin-top:0">Changes the licence steps in your roadmap. Steps you already finished stay done.</p>
+  ${product==='launch'?`<section class="card"><h3>Your business</h3><p class="note" style="margin-top:0">Changes the licence steps in your roadmap. Steps you already finished stay done.</p>
    <label class="fl" for="setbiz">Type of business</label><select class="sel inp" id="setbiz" data-bizsel>${BIZ.map(b=>`<option value="${b[0]}" ${b[0]===CO.biz?'selected':''}>${b[1]} ${b[2]}</option>`).join('')}</select>
    <button class="btn sec sm" data-page="roadmap" style="margin-top:10px">Open roadmap</button></section>
-  <section class="card"><h3><span class="prodic" aria-hidden="true">礼</span>Etiquette plan</h3><p class="note" style="margin-top:0">Team training. Billed yearly, per seat.</p>
+  ${product==='launch'?'':`<section class="card"><h3><span class="prodic" aria-hidden="true">礼</span>Etiquette plan</h3><p class="note" style="margin-top:0">Team training. Billed yearly, per seat.</p>
    <div class="sum" style="margin-top:0"><dl><dt>Plan</dt><dd>WaWay Etiquette · ${yen(PRICE)} per seat per year</dd><dt>Seats</dt><dd>${TEAM.length} used of ${SEATS}</dd><dt>Yearly total</dt><dd><b>${yen(SEATS*PRICE)}</b></dd></dl></div>
    <div class="seats"><span>Seats</span><button class="btn sec sm" data-act="seatminus" aria-label="Remove a seat">−</button><b>${SEATS}</b><button class="btn sec sm" data-act="seatplus" aria-label="Add a seat">+</button></div>
-  </section>
-  <section class="card setwide" id="launchplan"><h3><span class="prodic" aria-hidden="true">⛩</span>Launch plan</h3><p class="note" style="margin-top:0">Company, visa and licences. Billed separately from Etiquette.</p>${tierCards()}</section>
+  </section>`}
+  <section class="card setwide" id="launchplan"><h3><span class="prodic" aria-hidden="true">⛩</span>Launch plan</h3><p class="note" style="margin-top:0">Company, visa and licences.</p>${tierCards()}</section>`:''}
   <section class="card"><h3>Billing</h3>
-   <div class="drow"><span class="pic" aria-hidden="true">💳</span><div class="grow"><b>Payment method</b><span>No card added yet. One card can pay for both products.</span></div><button class="btn sm" data-act="paymethod">Add payment method</button></div>
-   <div class="drow"><span class="pic" aria-hidden="true">🧾</span><div class="grow"><b>Invoices</b><span>Separate invoices for Etiquette and Launch, with your company name and tax details.</span></div></div>
+   <div class="drow"><span class="pic" aria-hidden="true">💳</span><div class="grow"><b>Payment method</b><span>No card added yet.</span></div><button class="btn sm" data-act="paymethod">Add payment method</button></div>
+   <div class="drow"><span class="pic" aria-hidden="true">🧾</span><div class="grow"><b>Invoices</b><span>Invoices with your company name and tax details.</span></div></div>
    <p class="note">Payments will be processed by Stripe. WaWay never stores card numbers. Demo: changing plans takes no payment.</p>
   </section>
-  <section class="card setwide"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Employees</h3><span class="tag t-ai">${TEAM.length} of ${SEATS} seats</span></div>
+  ${product==='launch'?'':`<section class="card setwide"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Employees</h3><span class="tag t-ai">${TEAM.length} of ${SEATS} seats</span></div>
    <div style="margin-top:8px">${TEAM.length?TEAM.map((m,i)=>`<div class="emp"><span class="av">${esc(m.n[0])}</span><div class="grow"><b>${esc(m.n)}</b><span>${esc(m.e)}${m.emailUpd?` · <span class="tag t-ai">Email updated ${esc(m.emailUpd)}</span>`:''}</span>${(m.hist||[]).length?`<span class="hist">${m.hist.map(h=>`${esc(h.date)}: ${dname(h.from)} → ${dname(h.to)}`).join(' · ')}</span>`:''}</div>
     <select class="sel" data-dept="${i}" aria-label="Department for ${esc(m.n)}">${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===m.d?'selected':''}>${d[1]}</option>`).join('')}</select>
     <span class="tag ${st[m.s][1]}">${st[m.s][0]}</span><button class="btn txt sm" data-act="removeAsk" data-i="${i}">Remove</button></div>`).join(''):'<p class="note">No employees yet.</p>'}</div>
    <h3 style="margin-top:18px">Add an employee</h3>
    <div class="addemp"><input class="inp" id="ae_n" placeholder="Full name" aria-label="Full name"><input class="inp" id="ae_e" type="email" placeholder="name@company.com" aria-label="Work email"><select class="sel inp" id="ae_d" aria-label="${t('dept')}">${DEPTS.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select><button class="btn" data-act="addEmp">Add employee</button></div>
    <p class="note">Changing a department updates that person’s lessons right away and keeps a record of the change.</p>
-  </section>`:''}
+  </section>`}`:''}
   </div>
   <button class="btn sec full" data-act="out" style="max-width:420px;margin:24px auto 0;display:flex">↩ ${t('out')}</button>`;
  },
  progress(){
   const me=TEAM[meIdx()], d=me.d;
-  const units=[];
-  if(week1On) units.push(['Unit 1','Week 1 in a Japanese office',WEEK1]);
-  units.push([`Unit ${units.length+1}`,`${dname(d)} essentials`,(DEPTV[d]||[]).filter(id=>!units.flat(2).includes(id))]);
-  units.push([`Unit ${units.length+1}`,'Meetings and clients',['v5','v6','v12','v13','v14'].filter(id=>!units.some(u=>u[2].includes(id)))]);
+  const units=pathUnits(d);
   const all=units.flatMap(u=>u[2]); const cur=all.find(id=>!watched.has(id));
   const done=all.filter(id=>watched.has(id)).length, mins=all.filter(id=>watched.has(id)).reduce((a,id)=>a+vby(id)[3],0);
   const off=[0,60,90,60,0,-60,-90,-60];
@@ -1292,7 +1400,7 @@ const views = {
   return `<div class="head"><div><h1>${t('progress')}</h1><p>Your learning path · ${dname(d)}</p></div></div>
   <div class="pstats"><div><b>${done}</b><span>lessons done</span></div><div><b>${mins}</b><span>minutes learned</span></div><div><b>${all.length?Math.round(done/all.length*100):0}%</b><span>to Business Ready</span></div></div>
   <div class="trail">${units.map(([un,title,ids])=>`<div class="unit"><span>${un}</span><b>${esc(title)}</b><em>${ids.filter(id=>watched.has(id)).length}/${ids.length}</em></div>
-   ${ids.map(id=>{const v=vby(id), st=watched.has(id)?'done':id===cur?'cur':'next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="transform:translateX(${x}px)">${st==='cur'?`<span class="bubble">Start</span>`:''}<button class="node ${st}" data-vid="${id}" aria-label="${esc(v[2])} (${st==='done'?'done':st==='cur'?'next up':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':st==='cur'?'★':cat(v[1])[2]}</span></button><span class="ntitle">${esc(v[2])}</span></div>`;}).join('')}`).join('')}
+   ${ids.map(id=>{const v=vby(id), st=watched.has(id)?'done':id===cur?'cur':'next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="transform:translateX(${x}px)">${st==='cur'?`<span class="bubble">Start</span>`:''}<button class="node ${st}" data-vid="${id}" aria-label="${esc(v[2])} (${st==='done'?'done':st==='cur'?'next up':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':st==='cur'?'★':cat(v[1])[2]}</span></button><span class="ntitle"><em class="nno">${lessonNo(id)}</em>${esc(v[2])}</span></div>`;}).join('')}`).join('')}
    <div class="node-wrap"><span class="hanko big" aria-hidden="true">Business<br>Ready</span><span class="ntitle">${done===all.length&&all.length?'Badge earned!':'Finish the path to earn your badge'}</span></div>
   </div>`;
  },
@@ -1323,7 +1431,7 @@ const views = {
    <ol class="hchk">${steps.map((x,i)=>`<li class="${x[2]?'done':i===ci?'cur':''}"><span class="n" aria-hidden="true">${x[2]?'✓':i+1}</span><div class="grow"><b>${x[0]}</b><span>${x[1]}</span></div>${i===ci?`<button class="btn" ${x[3]==='plan'?'data-page="plan"':x[3]==='invite'?'data-act="invite"':behind.length?`data-act="contact" data-i="${TEAM.indexOf(behind[0])}"`:'data-page="team"'}>${x[4]} →</button>`:''}</li>`).join('')}</ol>
    <div class="heromini"><span>Average team progress ${prog}%</span><div class="meter"><i style="width:${prog}%"></i></div></div>
   </section>
-  ${risk?`<div class="alert"><span class="av" style="background:var(--paper);color:var(--shu)">!</span><div><b>${esc(risk.n)} may be at risk of leaving</b><br><span style="font-size:14px">${esc(risk.why)}. If they are your required full-time local hire, losing them affects your visa renewal.</span></div><button class="btn sm" data-act="contact" data-i="${TEAM.indexOf(risk)}">${t('contact')} ${esc(risk.n.split(' ')[0])}</button></div>`:''}
+  ${risk?`<div class="alert"><span class="av" style="background:var(--paper);color:var(--shu)">!</span><div><b>${esc(risk.n)} may be at risk of leaving</b><br><span style="font-size:14px">${esc(risk.why)}.</span></div><button class="btn sm" data-act="contact" data-i="${TEAM.indexOf(risk)}">${t('contact')} ${esc(risk.n.split(' ')[0])}</button></div>`:''}
   <h3 class="sech">Your team</h3>
   <div class="card"><div class="list">${TEAM.map((m,i)=>`<div class="li"><span class="av">${m.n[0]}</span><div class="grow"><b>${m.n}</b><span>${dname(m.d)} · last active ${m.last}</span><div class="meter" style="margin-top:6px"><i style="width:${m.p}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':'var(--ai)'}"></i></div></div><span class="tag ${m.s==='ok'?'t-ok':m.s==='invited'?'t-ai':m.s==='risk'?'t-shu':'t-amb'}">${m.s==='ok'?m.p+'%':m.s==='invited'?'Invited':m.s==='risk'?'Needs a talk':'Behind'}</span></div>`).join('')}</div><div class="badges" style="margin-top:12px"><button class="btn sec sm" data-page="team">Manage team</button><button class="btn sec sm" data-act="assignOpen">${t('assign')}</button></div></div>`;
  },
@@ -1345,7 +1453,8 @@ const views = {
   const forMe = mine ? [...new Set([...reqIds(mine),...(DEPTV[mine]||[])])] : null;
   const pool = mine&&libTab==='mine' ? base.filter(v=>forMe.includes(v[0])) : base;
   const filtering = catF!=='all'||(!mine&&depF!=='all')||!!q;
-  const list = pool.filter(v=>(catF==='all'||v[1]===catF)&&(mine||depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&(!q||(v[2]+' '+cat(v[1])[1]).toLowerCase().includes(q.toLowerCase())));
+  const ord = lessonOrder(), num = id => { const i=ord.indexOf(id); return i<0?999:i; };
+  const list = pool.filter(v=>(catF==='all'||v[1]===catF)&&(mine||depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&(!q||(v[2]+' '+cat(v[1])[1]).toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>num(a[0])-num(b[0]));
   return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>
   ${mine?`<div class="seg2 libtabs" role="tablist"><button role="tab" data-libtab="mine" aria-pressed="${libTab==='mine'}">For you · ${forMe.length}</button><button role="tab" data-libtab="all" aria-pressed="${libTab==='all'}">All lessons · ${base.length}</button></div>`:''}
   <div class="filters"><input class="search" id="q" type="search" placeholder="Search lessons: bowing, business cards, email…" value="${esc(q)}" aria-label="Search lessons">${mine?'':`<select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>`}</div>
@@ -1360,7 +1469,7 @@ const views = {
   return `<button class="btn sec sm" data-page="library">← ${t('library')}</button>
   <div class="vlayout"><div>
    <div class="player" style="background:${c[3]}">${img(lessonImg(v).replace('w=720','w=1400'),'pimg')}<span class="kanji" aria-hidden="true">${c[2]}</span><button class="play" data-act="play" aria-label="Play lesson">▶</button><div class="pbar"><i id="pb"></i></div></div>
-   <h1 style="font-size:clamp(24px,3vw,32px);font-weight:900;margin-top:18px">${esc(v[2])}</h1>
+   <p class="eyebrow" style="margin:18px 0 0">Lesson ${lessonNo(v[0])}</p><h1 style="font-size:clamp(24px,3vw,32px);font-weight:900;margin-top:4px">${esc(v[2])}</h1>
    <p style="color:var(--soft);margin:6px 0 0">${esc(c[1])}${v[6]?' · '+dname(v[6]):''} · ${v[4]} · ${v[3]} min · ${t('subs')}</p>
    ${(()=>{const L2=LESSONS[vid]; return `<div class="card" style="margin-top:16px"><h3>Key points</h3><ol style="margin:0;padding-left:20px;display:grid;gap:8px">${L2.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
    <div class="dd" style="margin-top:12px"><div style="background:var(--okPale)"><b style="color:var(--okText)">Do</b><ul>${L2.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div style="background:var(--shuPale)"><b style="color:var(--shuText)">Don't</b><ul>${L2.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
@@ -1374,10 +1483,11 @@ const views = {
  talent(){
   return `<div class="head"><div><h1>Bilingual talent</h1><p>Meet pre-screened Japanese and bilingual candidates for your required full-time hire.</p></div></div>
   <div class="grid g2">${TALENT.map((m,i)=>`<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="av">${m.i}</span><div class="grow"><b>${m.t}</b><span>${m.l}</span></div><span class="tag t-ok">${m.m}% match</span></div><p style="margin:12px 0 4px">${m.x}</p><p class="note" style="margin:0">${m.f}</p><button class="btn sm" data-act="intro" data-i="${i}" style="margin-top:12px">Request introduction</button></div>`).join('')}</div>
-  <div class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="hanko" aria-hidden="true">Business<br>Ready</span><div class="grow"><b>Every candidate finishes the "Bridge role" path</b><span>so they arrive ready to work with an overseas founder. Introductions and contracts go through our licensed recruiting partner.</span></div></div>
+  <div class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="hanko" aria-hidden="true">Business<br>Ready</span><div class="grow"><b>Every candidate is screened for working with an overseas founder</b><span>so they arrive ready for a foreign-led company. Introductions and contracts go through our licensed recruiting partner.</span></div></div>
   <p class="note">Sample profiles for the prototype.</p>`;
  },
  hub(){
+  if(role!=='manager'||product) return views[homePage()]();
   const risk=TEAM.filter(m=>m.s==='risk').length, prog=TEAM.length?Math.round(TEAM.reduce((a,m)=>a+m.p,0)/TEAM.length):0;
   const n=launch.indexOf(0), done=launch.filter(Boolean).length, v=VISITS[0];
   const P=[
@@ -1418,7 +1528,7 @@ const views = {
  intros(){
   return `<div class="head"><div><h1>${t('intros')}</h1><p>Candidates you asked to meet, through our licensed recruiting partner.</p></div><button class="btn" data-page="talent">${t('candidates')}</button></div>
   ${INTROS.length?`<div class="card">${INTROS.map(i=>{const c=TALENT[i];return `<div class="li"><span class="av">${c.i}</span><div class="grow"><b>${c.t}</b><span>${c.l}</span></div><span class="tag t-ai">Waiting for partner</span></div>`;}).join('')}</div>`:`<div class="card empty" style="padding:32px"><b style="color:var(--ink)">No introductions yet</b><p>Open Candidates and request an introduction to someone who fits your team.</p><button class="btn" data-page="talent">${t('candidates')}</button></div>`}
-  <div class="card" style="margin-top:16px"><h3>Hiring your required local employee</h3><p style="margin:0;color:var(--soft)">For the Business Manager visa, your full-time employee must be Japanese, a permanent resident or a long-term resident. Register labour insurance as soon as they start, then assign the “Bridge role” path in Etiquette.</p></div>`;
+  <div class="card" style="margin-top:16px"><h3>Hiring your required local employee</h3><p style="margin:0;color:var(--soft)">For the Business Manager visa, your full-time employee must be Japanese, a permanent resident or a long-term resident. Register labour insurance as soon as they start.</p></div>`;
  },
 
  roadmap(){
@@ -1692,7 +1802,7 @@ async function loadCalendar(){
 }
 async function afterAuth(p){
  if(!p) return;
- const it=WA.intent();
+ const it=WA.intent(); if(it.product) product=it.product; if(!product) product='etiquette';
  const meta=(WA.user&&WA.user.user_metadata)||{};
  if(p.kind==='new'){
   if(it.role==='worker'||it.role==='lead'){ toast('No invite found for '+WA.user.email+'. Ask your manager to invite this email.'); await WA.signOut(); stage='login'; render(); return; }
@@ -1718,10 +1828,10 @@ async function afterAuth(p){
   if(role==='worker'&&!(await WA.hasOnboarding())){ stage='onboard'; obStep=-1; } else stage='perm';
  }
  await Promise.all([loadSlots(), loadCalendar()]);
- page = role==='manager'?'hub':'home'; render(); window.scrollTo(0,0);
+ page = homePage(); render(); window.scrollTo(0,0);
 }
 async function finishSignup(){
- if(!(window.WA&&WA.on)){ suFinish(); stage='perm'; render(); window.scrollTo(0,0); toast(`Workspace created for ${CO.name}`); return; }
+ if(!(window.WA&&WA.on)){ suFinish(); stage='perm'; render(); window.scrollTo(0,0); toast(product==='launch'?`Your roadmap is ready, ${CO.first}`:`Workspace created for ${CO.name}`); return; }
  try{
   if(!WA.user) await WA.signUpEmail(su.email.trim(), su.pw||'', su.me.trim());
   TEAM.length=0; Object.keys(FILES).forEach(k=>delete FILES[k]); watched.clear();
@@ -1806,12 +1916,13 @@ document.addEventListener('click', e=>{
  if(d.ptype){ expT=d.ptype; render(); return; }
  if(d.mode){ bookMode=d.mode; render(); return; }
  if(d.bslot){ bookSlot=d.bslot; render(); return; }
- if(d.ilang){ lang=d.ilang; langPicked=true; render(); const el=$('#ilogin'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
+ if(d.ilang){ lang=d.ilang; langPicked=true; render(); const el=$('#iprod'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
+ if(d.iprod){ product=d.iprod; if(product==='launch'){ role='manager'; rolePicked=true; auth='signup'; } else { rolePicked=false; auth='login'; } render(); const el=$('#ilogin'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
  if(d.lang){ lang=d.lang; render(); return; }
  if(d.auth){ auth=d.auth; paintLogin(); return; }
- if(d.role){ role=d.role; document.querySelectorAll('.role').forEach(r=>r.setAttribute('aria-pressed',r===b)); setTimeout(paintLogin); $('#em').value = role==='manager'?CO.email:TEAM[meIdx()].e; return; }
- if(b.id==='homebtn'){ go(role==='manager'?'hub':'home'); return; }
- if(b.id==='gsignin'){ WA.signInGoogle({role, auth}); return; }
+ if(d.role){ const first=!rolePicked; role=d.role; rolePicked=true; paintLogin(); if(!(window.WA&&WA.on)) $('#em').value = role==='manager'?CO.email:TEAM[meIdx()].e; if(first){ const ab=$('#authbox'); requestAnimationFrame(()=>ab.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})); } return; }
+ if(b.id==='homebtn'){ go(homePage()); return; }
+ if(b.id==='gsignin'){ WA.signInGoogle({role, auth, product}); return; }
  if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } b.disabled=true; WA.signInEmail(em,pw).then(afterAuth).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
  if(b.id==='signin'){ if(role==='worker'){ stage='onboard'; obStep=-1; } else if(auth==='signup'){ suInit(); stage='signup'; } else { stage='perm'; } render(); window.scrollTo(0,0); return; }
  if(d.pick!==undefined){ const x=Q[obStep], v=+d.pick; if(x.type==='many'){ const a=ans[x.id]||[]; ans[x.id]=a.includes(v)?a.filter(y=>y!==v):[...a,v]; } else ans[x.id]=v; paintOb(); return; }
@@ -1849,11 +1960,11 @@ document.addEventListener('click', e=>{
   case 'cardok': { const c=chat[+d.i].card; addCase(c.expert_id,c.slot,c.mode||'Online'); c.sent=1; paintChat(); toast(`Request sent to ${exp(c.expert_id).n} (demo). Added to Cases.`); break; }
   case 'cardcopy': { const c=chat[+d.i].card; navigator.clipboard.writeText(`${c.subject}\n\n${c.body_ja||''}\n\n${c.body_en||''}`).then(()=>toast('Email copied'),()=>toast('Could not copy')); break; }
   case 'carddel': chat.splice(+d.i,1); paintChat(); break;
-  case 'permdone': stage='app'; page= role==='manager'?'hub':'home'; render(); window.scrollTo(0,0);
-   if(window.WA&&WA.on){ if(perms.loc&&nearWatch===null&&VISITS[0].ll) nearWatch=WA.watchNear(VISITS[0].ll,300,()=>{ if(!window._near&&!$('#modal').classList.contains('on')){ window._near=1; arriveModal(0,true); } }); break; }
-   if(role==='manager'&&perms.loc&&!window._near){ window._near=1; setTimeout(()=>{ if(stage==='app'&&!$('#modal').classList.contains('on')) arriveModal(0,true); },1500); }
+  case 'permdone': stage='app'; page=homePage(); render(); window.scrollTo(0,0);
+   if(window.WA&&WA.on){ if(product==='launch'&&perms.loc&&nearWatch===null&&VISITS[0].ll) nearWatch=WA.watchNear(VISITS[0].ll,300,()=>{ if(!window._near&&!$('#modal').classList.contains('on')){ window._near=1; arriveModal(0,true); } }); break; }
+   if(role==='manager'&&product==='launch'&&perms.loc&&!window._near){ window._near=1; setTimeout(()=>{ if(stage==='app'&&!$('#modal').classList.contains('on')) arriveModal(0,true); },1500); }
    break;
-  case 'sunext': if(suStep<5){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
+  case 'sunext': if(suStep<suFlow().length-1){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
   case 'suback': if(suStep>0){ suStep--; paintSignup(); } else { stage='login'; render(); } break;
   case 'invadd': invites.push({n:'',e:'',d:su.depts[0]||'sales',r:'Member'}); paintSignup(); break;
   case 'tripnew': tripModal(+d.i); break;
@@ -1864,11 +1975,11 @@ document.addEventListener('click', e=>{
   case 'changelang': $('#ilang').scrollIntoView({behavior:'smooth',block:'start'}); break;
   case 'howok': howSeen[d.k]=1; render(); break;
   case 'howto': { const k=howKey(); openModal(`<h2 style="margin:0 0 12px">${HOWTO[k][0]}</h2><ol class="howlist">${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><button class="btn full" data-act="close">Got it</button>`); break; }
-  case 'more': { const l=HUBS[PAGEHUB[page]].pages.slice(4); openModal(`<h2 style="margin:0 0 12px">More in ${t(PAGEHUB[page])}</h2>${l.map(([id,ic,k])=>`<button class="morei" data-page="${id}"><i aria-hidden="true">${ic}</i>${t(k)}</button>`).join('')}`); break; }
+  case 'more': { const l=HUBS[product].pages.slice(4); openModal(`<h2 style="margin:0 0 12px">More in ${t(product)}</h2>${l.map(([id,ic,k])=>`<button class="morei" data-page="${id}"><i aria-hidden="true">${ic}</i>${t(k)}</button>`).join('')}`); break; }
   case 'seatplus': SEATS++; render(); break;
   case 'seatminus': if(SEATS>TEAM.length){ SEATS--; render(); } else toast('Remove an employee first: all seats are in use'); break;
   case 'holall': openModal(`<h2 style="margin:0 0 4px">Japanese holidays and office closures</h2><p class="note" style="margin:0 0 12px">Public offices, the Legal Affairs Bureau, immigration and banks are closed on these days and at weekends.</p><div class="card" style="padding:4px 16px">${upcomingHol(40).map(holRow).join('')}</div>${holSrc()}`); break;
-  case 'plans': openModal(`<h2 style="margin:0 0 4px">Launch plans</h2><p class="note" style="margin:0 0 14px">Billed separately from Etiquette. Demo: no payment is taken.</p>${tierCards()}`); break;
+  case 'plans': openModal(`<h2 style="margin:0 0 4px">Launch plans</h2><p class="note" style="margin:0 0 14px">Change or cancel any time. Demo: no payment is taken.</p>${tierCards()}`); break;
   case 'paymethod': toast('Payments will open with Stripe soon. No card is stored in WaWay.'); break;
   case 'saveEmail': { const v=$('#newemail').value.trim(); if(!/^\S+@\S+\.\S+$/.test(v)){ toast('Enter a valid email'); break; }
     if(role==='manager'){ CO.email=v; } else { const m=TEAM[meIdx()]; m.e=v; m.emailUpd=today(); if(LIVE()&&m.id) WA.updateMember(m.id,{email:v.toLowerCase()}).catch(e=>toast(e.message)); }
@@ -1891,7 +2002,7 @@ document.addEventListener('click', e=>{
 document.addEventListener('input', e=>{
  const x=e.target;
  if(x.dataset.bizsel!==undefined){ applyBiz(x.value); toast('Roadmap updated for '+bizBy(x.value)[2]); render(); return; }
- if(x.dataset.su){ su[x.dataset.su]=x.value; const nb=[...document.querySelectorAll('[data-act=sunext]')].pop(); if(nb) nb.disabled = suStep===0 ? !(su.me.trim()&&/\S+@\S+\.\S+/.test(su.email)) : suStep===1 ? !su.name.trim() : nb.disabled; return; }
+ if(x.dataset.su){ su[x.dataset.su]=x.value; const nb=[...document.querySelectorAll('[data-act=sunext]')].pop(); if(nb) { const id=suFlow()[suStep]; nb.disabled = id==='acct' ? !(su.me.trim()&&/\S+@\S+\.\S+/.test(su.email)) : (id==='co'&&product!=='launch') ? !su.name.trim() : nb.disabled; } return; }
  if(x.dataset.inv!==undefined){ invites[+x.dataset.inv][x.dataset.f]=x.value; return; }
  if(x.id==='qtext'){ ans.from=x.value; const nb=document.querySelector('[data-ob="next"]'); if(nb) nb.disabled=!x.value.trim(); }
  if(x.id==='eq'){ expQ=x.value; const pos=x.selectionStart; render(); const n=$('#eq'); n.focus(); n.setSelectionRange(pos,pos); }
