@@ -87,6 +87,7 @@ waway-app/
 ### 3b. Activar las APIs
 **APIs & Services → Library**, busca y presiona **Enable** en:
 - **Google Calendar API**
+- **Gmail API** (solo para enviar: el permiso `gmail.send` nunca puede leer el correo)
 - (Opcional) **Maps JavaScript API**, solo si quieres Google Maps en vez de Geoapify
 
 ### 3c. Pantalla de consentimiento (para el login con Google)
@@ -95,6 +96,7 @@ waway-app/
 3. En **Data access / Scopes** agrega:
    - `.../auth/calendar.events`
    - `.../auth/calendar.readonly`
+   - `.../auth/gmail.send` (enviar emails desde el Gmail del usuario, siempre después de que pulse *Send*)
 4. En **Audience → Test users** agrega los emails que vas a usar (el tuyo, el de Arham y los de prueba). **Hasta 100 personas pueden usarla sin que Google revise la app.** Para lanzarla a todo el público, Google tiene que verificarla.
 
 ### 3d. Credenciales del login

@@ -13,6 +13,12 @@
   [headers.values]
     Cache-Control = "no-cache"
 
+# Logo and libraries: cache for a week, refresh quietly in the background after that.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
 # Keep backend files and the guide out of the public website.
 [[redirects]]
   from = "/supabase/*"

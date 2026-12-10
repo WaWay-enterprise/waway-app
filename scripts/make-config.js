@@ -7,9 +7,13 @@ if (!process.env.NETLIFY && fs.existsSync(out)) {
   console.log('config.js already exists on this computer; leaving it as it is.');
   process.exit(0);
 }
+// Real accounts (Supabase) are on in deploy previews straight away, but the public site stays in demo mode
+// until SUPABASE_ON_LIVE=true is added in Netlify. This lets us test sign-in, Calendar and Gmail safely first.
+const liveSite = process.env.CONTEXT === 'production';
+const supabaseOn = !liveSite || process.env.SUPABASE_ON_LIVE === 'true';
 const cfg = {
-  supabaseUrl: process.env.SUPABASE_URL || '',
-  supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
+  supabaseUrl: supabaseOn ? (process.env.SUPABASE_URL || '') : '',
+  supabaseAnonKey: supabaseOn ? (process.env.SUPABASE_ANON_KEY || '') : '',
   geoapifyKey: process.env.GEOAPIFY_KEY || '',
   googleMapsKey: process.env.GOOGLE_MAPS_KEY || '',
   useGoogleCalendar: process.env.USE_GOOGLE_CALENDAR !== 'false',
