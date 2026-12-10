@@ -2086,7 +2086,6 @@ async function afterAuth(p){
  page = homePage(); if(stage==='app') startNav(); render(); window.scrollTo(0,0);
 }
 async function finishSignup(){
- if(product!=='launch'){ let seen=false; try{ seen=!!localStorage.getItem('wa_tour_etq'); }catch(e){} tourPending=!seen; }
  if(!(window.WA&&WA.on)){ suFinish(); stage='perm'; render(); window.scrollTo(0,0); toast(product==='launch'?`Your roadmap is ready, ${CO.first}`:`Workspace created for ${CO.name}`); return; }
  try{
   if(!WA.user) await WA.signUpEmail(su.email.trim(), su.pw||'', su.me.trim());
@@ -2103,14 +2102,34 @@ async function finishSignup(){
 
 /* ---------- Welcome tour: shown once to a new Etiquette manager; replay from the ? button ---------- */
 let tourPending=false, tourI=-1, tourOpener=null;
-const TOUR = () => [
- {sel:null, h:`Welcome to WaWay, ${esc(CO.first||'')}`.replace(/, $/,''), p:'A 30-second tour of where everything is. You can skip it and replay it any time from the ? button.'},
- {sel:'nav', h:'Your menu', p:'Everything for training your team lives here: Overview, Team, Learning plan and Lessons.'},
- {sel:'[data-page="plan"]', h:'1 · Choose the lessons', p:'Pick the lessons each department must take. New hires get the Week 1 path automatically.'},
- {sel:'[data-page="team"]', h:'2 · Follow your team', p:'See who has started, who is behind, and send a friendly nudge or book a 1-on-1.'},
- {sel:'[data-page="library"]', h:'3 · Watch a lesson yourself', p:'Short videos with a quick check at the end. Try one so you know what your team sees.'},
- {sel:'[data-act="howto"]', h:'Help on every screen', p:'Tap ? on any screen for a short how-to, or to take this tour again.'}
-];
+const tourAud = () => role==='worker' ? 'worker' : role==='lead' ? 'lead' : product==='launch' ? 'launch' : 'etq';
+const TOURS = {
+ etq:[
+  ['nav','Your menu','Everything for training your team lives here: Overview, Team, Learning plan and Lessons.'],
+  ['[data-page="plan"]','1 · Choose the lessons','Pick the lessons each department must take. New hires get the Week 1 path automatically.'],
+  ['[data-page="team"]','2 · Follow your team','See who has started, who is behind, and send a friendly nudge or book a 1-on-1.'],
+  ['[data-page="library"]','3 · Watch a lesson yourself','Short videos with a quick check at the end. Try one so you know what your team sees.']],
+ launch:[
+  ['nav','Your menu','Everything to set up your company in Japan: Overview, Roadmap, Experts, Documents and more.'],
+  ['[data-page="roadmap"]','1 · Walk your roadmap','Your steps as a street of real offices. Tap a building to see what to do, what to bring and how to get there.'],
+  ['[data-page="experts"]','2 · Get expert help','Foreigner-friendly professionals and free public centres, matched to your next steps.'],
+  ['[data-page="docs"]','3 · Keep your documents','Upload copies once. Before each visit, WaWay shows what to bring.']],
+ worker:[
+  ['nav','Your menu','Three places: Home for today’s lesson, Lessons for everything, and Progress for how far you’ve come.'],
+  ['[data-page="home"]','1 · Start here','Home always shows your next lesson. Each one takes 2–5 minutes.'],
+  ['[data-page="library"]','2 · All lessons','Short videos on meetings, email, meishi and more, each with a quick check.'],
+  ['[data-page="progress"]','3 · Your progress','Your path and what you’ve finished. Your manager sees progress only, never your answers.']],
+ lead:[
+  ['nav','Your menu','Home, My team, Lessons and Progress: everything for you and your department.'],
+  ['[data-page="myteam"]','1 · Your department','See how your team is doing and who might need help.'],
+  ['[data-page="library"]','2 · Lessons','Take lessons yourself and see what your team learns.'],
+  ['[data-page="progress"]','3 · Your progress','Your own learning path and what you’ve finished.']]
+};
+const TOUR = () => { const a=tourAud(); return [
+ {sel:null, h:`Welcome to WaWay${CO.first&&role==='manager'?', '+esc(CO.first):''}`, p:a==='launch'?'A 30-second tour of how to launch your company with WaWay. Skip it any time and replay it from the ? button.':'A 30-second tour of where everything is. Skip it any time and replay it from the ? button.'},
+ ...TOURS[a].map(([sel,h,p])=>({sel,h,p})),
+ {sel:'[data-act="howto"]', h:'Help on every screen', p:'Tap ? on any screen for a short how-to, or to take this tour again.'}]; };
+const tourDone = () => ({etq:'Start with the Learning plan.',launch:'Start with your next step on the roadmap.',worker:'Start with your first lesson on Home.',lead:'Start with My team.'}[tourAud()]);
 function tourTarget(sel){
  if(!sel) return null;
  const mob=getComputedStyle($('#side')).display==='none';
@@ -2120,11 +2139,11 @@ function tourTarget(sel){
  if(!el&&mob&&sel.startsWith('[data-page')) el=$('#tabbar [data-act="more"]');
  return el&&el.getBoundingClientRect().width?el:null;
 }
-function startTour(){ if(stage!=='app') return; tourOpener=document.activeElement; tourI=0; if(page!=='home'){ page='home'; startNav(); render(); } paintTour(); }
-function endTour(){ tourI=-1; try{ localStorage.setItem('wa_tour_etq','1'); }catch(e){} const t=$('#tour'); if(t) t.remove(); document.removeEventListener('keydown',tourKeys,true); window.removeEventListener('resize',paintTour); if(tourOpener&&tourOpener.isConnected) tourOpener.focus({preventScroll:true}); }
+function startTour(){ if(stage!=='app') return; tourOpener=document.activeElement; tourI=0; if(page!==homePage()){ page=homePage(); startNav(); render(); } paintTour(); }
+function endTour(){ tourI=-1; try{ localStorage.setItem('wa_tour_'+tourAud(),'1'); }catch(e){} const t=$('#tour'); if(t) t.remove(); document.removeEventListener('keydown',tourKeys,true); window.removeEventListener('resize',paintTour); if(tourOpener&&tourOpener.isConnected) tourOpener.focus({preventScroll:true}); }
 function tourKeys(e){ if(tourI<0) return; if(e.key==='Escape'){ e.preventDefault(); endTour(); } if(e.key==='ArrowRight'){ e.preventDefault(); tourGo(1); } if(e.key==='ArrowLeft'){ e.preventDefault(); tourGo(-1); }
  if(e.key==='Tab'){ const f=[...$('#tour').querySelectorAll('button')]; const i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } }
-function tourGo(dir){ const L=TOUR().length; tourI+=dir; if(tourI>=L){ endTour(); toast('You’re all set. Start with the Learning plan.'); return; } if(tourI<0) tourI=0; paintTour(); }
+function tourGo(dir){ const L=TOUR().length; tourI+=dir; if(tourI>=L){ endTour(); toast('You’re all set. '+tourDone()); return; } if(tourI<0) tourI=0; paintTour(); }
 function paintTour(){
  if(tourI<0) return; const steps=TOUR(), st=steps[tourI], L=steps.length, el=tourTarget(st.sel);
  let t=$('#tour'); if(!t){ t=document.createElement('div'); t.id='tour'; t.setAttribute('role','dialog'); t.setAttribute('aria-modal','true'); t.setAttribute('aria-labelledby','tourh'); document.body.appendChild(t); document.addEventListener('keydown',tourKeys,true); window.addEventListener('resize',paintTour); }
@@ -2431,9 +2450,9 @@ document.addEventListener('click', e=>{
   case 'cardcopy': { const c=chat[+d.i].card; navigator.clipboard.writeText(`${c.subject}\n\n${c.body_ja||''}\n\n${c.body_en||''}`).then(()=>toast('Email copied'),()=>toast('Could not copy')); break; }
   case 'carddel': chat.splice(+d.i,1); paintChat(); break;
   case 'permdone': stage='app'; page=homePage(); startNav(); render(); window.scrollTo(0,0);
-   if(tourPending&&role==='manager'&&product!=='launch'){ tourPending=false; setTimeout(startTour,450); }
+   { let seen=false; try{ seen=!!localStorage.getItem('wa_tour_'+tourAud()); }catch(e){} if(!seen) setTimeout(()=>{ if(stage==='app'&&tourI<0&&!$('#modal').classList.contains('on')) startTour(); },450); }
    if(window.WA&&WA.on){ if(product==='launch'&&perms.loc&&nearWatch===null&&VISITS[0].ll) nearWatch=WA.watchNear(VISITS[0].ll,300,()=>{ if(!window._near&&!$('#modal').classList.contains('on')){ window._near=1; arriveModal(0,true); } }); break; }
-   if(role==='manager'&&product==='launch'&&perms.loc&&!window._near){ window._near=1; setTimeout(()=>{ if(stage==='app'&&!$('#modal').classList.contains('on')) arriveModal(0,true); },1500); }
+   if(role==='manager'&&product==='launch'&&perms.loc&&!window._near){ window._near=1; setTimeout(()=>{ if(stage==='app'&&tourI<0&&!$('#modal').classList.contains('on')) arriveModal(0,true); },1500); }
    break;
   case 'sunext': if(suStep<suFlow().length-1){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
   case 'suback': if(suStep>0){ suStep--; paintSignup(); } else { stage='login'; render(); } break;
@@ -2445,7 +2464,7 @@ document.addEventListener('click', e=>{
   case 'clearf': catF='all'; lvlF='all'; depF='all'; q=''; render(); break;
   case 'changelang': $('#ilang').scrollIntoView({behavior:'smooth',block:'start'}); break;
   case 'howok': howSeen[d.k]=1; render(); break;
-  case 'howto': { const k=howKey(); openModal(`<h2 style="margin:0 0 12px">${HOWTO[k][0]}</h2><ol class="howlist">${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>${role==='manager'&&product!=='launch'?'<button class="btn sec full" data-tour="replay" style="margin-bottom:8px">Take the app tour again</button>':''}<button class="btn full" data-act="close">Got it</button>`); break; }
+  case 'howto': { const k=howKey(); openModal(`<h2 style="margin:0 0 12px">${HOWTO[k][0]}</h2><ol class="howlist">${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><button class="btn sec full" data-tour="replay" style="margin-bottom:8px">Take the app tour again</button><button class="btn full" data-act="close">Got it</button>`); break; }
   case 'more': { const l=HUBS[product].pages.slice(4); openModal(`<h2 style="margin:0 0 12px">More in ${t(product)}</h2>${l.map(([id,ic,k])=>`<button class="morei" data-page="${id}"><i aria-hidden="true">${ic}</i>${t(k)}</button>`).join('')}`); break; }
   case 'seatplus': SEATS++; render(); break;
   case 'seatminus': if(SEATS>TEAM.length){ SEATS--; render(); } else toast('Remove an employee first: all seats are in use'); break;
