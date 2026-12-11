@@ -898,6 +898,21 @@ h1,h2,h3{letter-spacing:-.01em}
 .hubleg .ring0{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--ok);vertical-align:-2px;margin-right:6px}
 .dlead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.dlead .sel{min-height:42px}
 .dfaces{display:flex;align-items:center;gap:0;margin-left:auto}.dfaces .face2{margin-left:-8px}.dfaces .note{margin-left:10px}
+
+/* ---------- company card + company lessons ---------- */
+.cocard{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ai);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.coh{display:flex;gap:12px;align-items:center}.coh .col{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ai);color:#fff;display:grid;place-items:center;font-weight:900}
+.coh b{display:block;font-size:17px}
+.cowel{margin:12px 0 0;font-size:15px;line-height:1.55}
+.comis{margin:12px 0 0;font-size:15px;line-height:1.5}.comis span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+.coval{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.coval li{background:var(--aiPale);color:var(--ai);font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:99px}
+.coedit textarea.inp{min-height:0;padding:10px 12px;line-height:1.45;resize:vertical}
+.cvrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.cvrow:first-of-type{border-top:0}
+.cvrow b{display:block;font-size:15px}.cvrow span{font-size:13px;color:var(--soft)}.cvrow em.ok{font-style:normal;color:var(--ok);font-weight:700}
+.cvplay{flex:none;width:48px;height:48px;border-radius:12px;border:0;background:var(--shu);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 6px 14px -8px rgba(200,67,43,.8)}
+.cvform{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.cvf2{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.cvframe{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.cvframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 
 <div class="app" id="app">
@@ -1691,6 +1706,8 @@ const views = {
    const isReq = next&&rq.includes(next);
    return `<div class="head"><div><h1>${t('welcome')}, ${me.n.split(' ')[0]}</h1><p>${rqd===rq.length?'Your required lessons are done. Nice work.':`${rq.length-rqd} required lesson${rq.length-rqd>1?'s':''} left · set by your manager`}</p></div></div>
    ${howCard('worker')}
+   ${coCard()}
+   ${myCV().length?`<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 6px">From ${esc(CO.name||'your company')}</h3>${cvList(myCV(),false)}</div>`:''}
    ${next?`<button class="cont" data-vid="${next[0]}"><span class="cimg2">${img(lessonImg(next))}</span><span class="cb"><span class="eyebrow">${isReq?`Required · lesson ${rq.indexOf(next)+1} of ${rq.length}`:'Up next'} · ${next[3]} min</span><b>${esc(next[2])}</b><span class="note" style="margin:0">${esc(cat(next[1])[1])}</span><span class="btn big">▶ Continue</span></span></button>`:''}
    <div class="card" style="margin-top:16px"><div class="rqh"><h3 style="margin:0">Your required lessons</h3><span class="tag ${rqd===rq.length?'t-ok':'t-amb'}">${rqd}/${rq.length} done</span></div><div class="meter" style="margin:8px 0 6px"><i style="width:${rq.length?rqd/rq.length*100:0}%;background:${rqd===rq.length?'var(--ok)':'var(--ai)'}"></i></div>
    <ol class="rqlist">${rq.map((v,i)=>{const d=watched.has(v[0]), nx=v===next; return `<li><button class="rqi ${d?'done':''} ${nx?'nx':''}" data-vid="${v[0]}"><span class="n" aria-hidden="true">${d?'✓':i+1}</span><span class="grow"><b>${esc(v[2])}</b><span>${v[3]} min · ${esc(cat(v[1])[1])}</span></span><span class="go">${d?'Review':nx?'Start':'Open'}</span></button></li>`;}).join('')}</ol></div>
@@ -2002,6 +2019,12 @@ const views = {
      <span class="hubt"><b>${dname(d)}</b><small>${rq} required · ${ms.length} ${ms.length===1?'person':'people'}${lead?'':' · no lead'}</small></span></button>`;}).join('')}
   </div>
   <div class="hubleg"><span><i class="ring0"></i>Ring = average progress in that department</span><span>Tap a department to edit</span></div>
+  <h3 class="sech" style="margin-top:28px">Your company</h3>
+  <div class="card coedit"><p class="note" style="text-align:left;margin:0 0 10px">Shown to everyone on your team at the top of their Home.</p>
+   <label class="fl" for="co_mis">Mission</label><textarea class="inp" id="co_mis" rows="2" maxlength="300" placeholder="Why your company exists, in one or two sentences">${esc(PROFILE.mission)}</textarea>
+   <label class="fl" for="co_val">Values <small>(one per line, up to 5)</small></label><textarea class="inp" id="co_val" rows="4" maxlength="600" placeholder="Respect first&#10;Say it early, say it kindly">${esc(PROFILE.values.join('\n'))}</textarea>
+   <label class="fl" for="co_wel">Welcome message for new hires</label><textarea class="inp" id="co_wel" rows="2" maxlength="400" placeholder="A short note from you">${esc(PROFILE.welcome)}</textarea>
+   <div class="badges" style="margin-top:12px"><button class="btn" data-act="coSave">Save</button>${PROFILE.mission||PROFILE.values.length||PROFILE.welcome?'<button class="btn sec" data-act="coPreview">Preview what staff see</button>':''}</div></div>
   <h3 class="sech" style="margin-top:28px">Company-wide</h3>
   <div class="card" style="border-color:var(--ai)"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><span class="tag t-ai">Every new hire</span><h3 style="margin:8px 0 2px;font-size:20px;font-weight:900">${PATHS[0][0]}</h3><p class="note" style="margin:0">In every department · due within 7 days of joining · ${WEEK1.reduce((a,id)=>a+vby(id)[3],0)} min</p></div><label class="tgl"><input type="checkbox" id="wk1" ${week1On?'checked':''}>Assign automatically</label></div>
   <div class="badges" style="margin-top:10px">${WEEK1.map(id=>`<span class="tag t-ai">${esc(vby(id)[2])}</span>`).join('')}</div></div>
@@ -2015,6 +2038,10 @@ const views = {
   <div class="card"><div class="dlead"><label class="fl" for="ld_${d}" style="margin:0">${t('lead')}</label><select class="sel" id="ld_${d}" data-lead="${d}"><option value="">No lead yet</option>${members.map(m=>`<option value="${TEAM.indexOf(m)}" ${LEADS[d]===TEAM.indexOf(m)?'selected':''}>${esc(m.n)}</option>`).join('')}</select><div class="dfaces">${members.slice(0,6).map(m=>face(m,34)).join('')}<span class="note" style="margin:0">${members.length} ${members.length===1?'person':'people'}</span></div></div></div>
   <div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Lessons for ${dname(d)}</h3>
    ${ids.map(id=>{const v=vby(id), r=REQ[d].has(id);return `<div class="drow"><div class="grow"><b>${esc(v[2])}</b><span>${esc(cat(v[1])[1])} · ${v[3]} min${v[6]?' · made for '+dname(v[6]):''}</span></div><div class="seg2" role="group" aria-label="Required or optional"><button data-req="${d}|${id}|1" aria-pressed="${r}">${t('required')}</button><button data-req="${d}|${id}|0" aria-pressed="${!r}">${t('optional')}</button></div></div>`;}).join('')||'<p class="note">No lessons made for this department yet.</p>'}
+  </div>
+  <div class="card" style="margin-top:12px"><h3 style="margin:0 0 4px">Your own lessons for ${dname(d)}</h3><p class="note" style="text-align:left;margin:0 0 8px">Add a video you already have on YouTube (unlisted is fine) or Vimeo. It plays inside WaWay next to our lessons.</p>
+   ${cvList(PROFILE.videos.filter(v=>v.d===d||v.d==='all'),true)||''}
+   ${cvForm===d?`<div class="cvform"><label class="fl" for="cv_t">Title</label><input class="inp" id="cv_t" maxlength="80" placeholder="How we run client meetings"><label class="fl" for="cv_u">YouTube or Vimeo link</label><input class="inp" id="cv_u" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"><div class="cvf2"><div><label class="fl" for="cv_m">Minutes</label><input class="inp" id="cv_m" type="number" min="1" max="60" value="5"></div><div><label class="fl" for="cv_a">Who watches it</label><select class="sel inp" id="cv_a"><option value="${d}">${dname(d)} only</option><option value="all">Everyone</option></select></div></div><div class="badges" style="margin-top:10px"><button class="btn" data-act="cvAdd" data-d="${d}">Add lesson</button><button class="btn txt" data-act="cvCancel">Cancel</button></div></div>`:`<button class="btn sec" data-act="cvNew" data-d="${d}" style="margin-top:6px">+ Add a company video</button>`}
   </div>
   <nav class="onav" aria-label="Other departments" style="margin-bottom:24px">${prev?`<button data-pdept="${prev}"><small>‹ Previous</small><b>${dname(prev)}</b></button>`:'<span></span>'}${next?`<button data-pdept="${next}"><small>Next ›</small><b>${dname(next)}</b></button>`:'<span></span>'}</nav>`;
  },
@@ -2169,7 +2196,7 @@ async function afterAuth(p){
  }
  const c=p.company||{};
  Object.assign(CO,{name:c.name||CO.name,short:c.name||CO.short,form:c.form||CO.form,stage:c.stage||CO.stage,industry:c.industry||CO.industry,area:c.area||CO.area,size:c.size||CO.size});
- if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true;
+ if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true; if(c.profile&&typeof c.profile==='object') PROFILE={mission:c.profile.mission||'',values:Array.isArray(c.profile.values)?c.profile.values:[],welcome:c.profile.welcome||'',videos:Array.isArray(c.profile.videos)?c.profile.videos:[]};
  if(c.goals&&c.goals.length) product = c.goals.includes('launch')&&!c.goals.includes('etiquette') ? 'launch' : 'etiquette';
  if(c.biz){ applyBiz(c.biz); }
  if(c.launch_done){ ROAD.forEach((r,i)=>launch[i]=c.launch_done[r.t]?1:0); }
@@ -2275,6 +2302,26 @@ const inits = n => String(n||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).
 const face = (m,sz=56) => { const id=m.photo?null:FACES[m.n]; const src=m.photo||(id?`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&crop=faces&w=${sz*2}&h=${sz*2}&q=70`:''); return `<span class="face2" style="--s:${sz}px" aria-hidden="true"><b>${esc(inits(m.n))}</b>${src&&!(window.WA&&WA.on&&!m.photo)?`<img src="${src}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}</span>`; };
 let teamF='all', planDept=null;
 const deptPct = d => { const ms=TEAM.filter(m=>m.d===d&&m.s!=='invited'); return ms.length?Math.round(ms.reduce((a,m)=>a+m.p,0)/ms.length):0; };
+
+/* ---------- Company profile and company lessons (light version: text + YouTube/Vimeo links, no uploads) ---------- */
+let PROFILE={mission:'',values:[],welcome:'',videos:[]}, cvForm=null;
+if(!(window.WA&&WA.on)) PROFILE={mission:'Make Latin American food trade with Japan simple, fair and fast.',values:['Respect first: for clients, partners and each other','Say it early, say it kindly','Small promises, always kept'],welcome:'Welcome to Andes Trading! We are a small team, so your ideas matter from day one. — Valeria',videos:[{id:'cv1',d:'sales',t:'How we talk to Japanese buyers',url:'https://www.youtube.com/watch?v=aqz-KE-bpKQ',min:6}]};
+function vidEmbed(url){
+ try{ const u=new URL(url); let m;
+  if(/(^|\.)youtube\.com$/.test(u.hostname)&&u.searchParams.get('v')) return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(u.searchParams.get('v'));
+  if(u.hostname==='youtu.be') return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(u.pathname.slice(1));
+  if((m=u.pathname.match(/\/shorts\/([\w-]+)/))&&/youtube\.com$/.test(u.hostname)) return 'https://www.youtube-nocookie.com/embed/'+m[1];
+  if(/(^|\.)vimeo\.com$/.test(u.hostname)&&(m=u.pathname.match(/\/(\d+)/))) return 'https://player.vimeo.com/video/'+m[1];
+ }catch(e){}
+ return null;
+}
+const myCV = () => PROFILE.videos.filter(v=>role==='manager'||v.d==='all'||v.d===(TEAM[meIdx()]||{}).d);
+function saveProfile(msg){ if(LIVE()) WA.updateCompany({profile:PROFILE}).then(()=>toast(msg),e=>toast('Could not save: '+e.message)); else toast(msg+' (demo)'); }
+const coCard = () => { const P=PROFILE; if(!P.mission&&!P.values.length&&!P.welcome) return '';
+ return `<section class="cocard"><div class="coh"><span class="col">${esc(inits(CO.name||'Co'))}</span><div><span class="eyebrow">Our company</span><b>${esc(CO.name||'')}</b></div></div>
+ ${P.welcome?`<p class="cowel">${esc(P.welcome)}</p>`:''}${P.mission?`<p class="comis"><span>Mission</span>${esc(P.mission)}</p>`:''}
+ ${P.values.length?`<ul class="coval">${P.values.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}</section>`; };
+const cvList = (list,edit) => list.map(v=>`<div class="cvrow"><button class="cvplay" data-cv="${esc(v.id)}" aria-label="Play ${esc(v.t)}"><span aria-hidden="true">▶</span></button><div class="grow"><b>${esc(v.t)}</b><span>${v.min?v.min+' min · ':''}${v.d==='all'?'Everyone':dname(v.d)} · company lesson${watched.has('cv:'+v.id)?' · <em class="ok">watched</em>':''}</span></div>${edit?`<button class="btn txt sm" data-cvdel="${esc(v.id)}" aria-label="Remove ${esc(v.t)}">Remove</button>`:''}</div>`).join('');
 let nearWatch=null, rmSel=null;
 /* ---------- Launch street: each roadmap step happens at a real office ---------- */
 /* id: [sign, romaji, en, es, ja, hi, typical hours, drawing, Google Maps search word] */
@@ -2528,6 +2575,9 @@ document.addEventListener('click', e=>{
  if(d.flip){ const on=!signFlip.has(d.flip); on?signFlip.add(d.flip):signFlip.delete(d.flip); document.querySelectorAll(`[data-flip="${d.flip}"]`).forEach(x=>x.setAttribute('aria-pressed',String(on))); return; }
  if(d.rmview){ rmView=d.rmview; render(); return; }
  if(d.teamf){ teamF=d.teamf; render(); return; }
+ if(d.cvdel){ PROFILE.videos=PROFILE.videos.filter(v=>v.id!==d.cvdel); saveProfile('Company lesson removed'); render(); return; }
+ if(d.cv){ const v=PROFILE.videos.find(x=>x.id===d.cv), src=v&&vidEmbed(v.url); if(!src) return;
+  openModal(`<h2 style="margin:0 0 4px;font-size:20px">${esc(v.t)}</h2><p class="note" style="text-align:left;margin:0 0 12px">From ${esc(CO.name||'your company')} · ${v.min} min</p><div class="cvframe"><iframe src="${src}" title="${esc(v.t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${role!=='manager'?`<button class="btn full" data-act="cvDone" data-id="${esc(v.id)}" style="margin-top:12px">${watched.has('cv:'+v.id)?'Watched ✓':'Mark as watched'}</button>`:`<button class="btn full sec" data-act="close" style="margin-top:12px">Close</button>`}`); return; }
  if(d.pdept!==undefined){ planDept=d.pdept||null; render(); window.scrollTo(0,0); return; }
  if(d.jump){ const t2=document.getElementById(d.jump); if(t2) t2.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); return; }
  if(d.rsel!==undefined){ rmSel=+d.rsel; render(); const el=document.getElementById('rdet'); if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
@@ -2583,6 +2633,16 @@ document.addEventListener('click', e=>{
   case 'ucheck': { const u=pathUnits(TEAM[meIdx()].d)[+d.u]; const left=u[2].filter(id=>!watched.has(id)).length; if(left){ toast(`Finish the ${left} lesson${left>1?'s':''} left in this unit to open the unit check.`); break; } unitCheckModal(+d.u); break; }
   case 'findpro': expT=d.pt; expQ=''; go('experts'); break;
   case 'askc': go('concierge'); ask(d.q); break;
+  case 'cvDone': { const k='cv:'+d.id; if(!watched.has(k)){ watched.add(k); if(LIVE()) once('done:'+k,()=>WA.saveProgress(k)).catch(()=>{}); } closeModal(); render(); toast('Marked as watched'); break; }
+  case 'coSave': { const mis=$('#co_mis').value.trim(), vals=$('#co_val').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5), wel=$('#co_wel').value.trim(); PROFILE={...PROFILE,mission:mis,values:vals,welcome:wel}; saveProfile('Company profile saved'); render(); break; }
+  case 'coPreview': openModal(`<h2 style="margin:0 0 12px">What your team sees</h2>${coCard()}<button class="btn full" data-act="close" style="margin-top:12px">Close</button>`); break;
+  case 'cvNew': cvForm=d.d; render(); setTimeout(()=>{ const x=$('#cv_t'); x&&x.focus(); },0); break;
+  case 'cvCancel': cvForm=null; render(); break;
+  case 'cvAdd': { const tt=$('#cv_t').value.trim(), u=$('#cv_u').value.trim(), mn=Math.max(1,Math.min(60,+$('#cv_m').value||5)), a=$('#cv_a').value;
+    if(!tt){ toast('Give the lesson a title'); $('#cv_t').focus(); break; }
+    if(!vidEmbed(u)){ toast('Paste a YouTube or Vimeo link'); $('#cv_u').focus(); break; }
+    if(PROFILE.videos.length>=30){ toast('Up to 30 company lessons for now'); break; }
+    PROFILE.videos.push({id:'cv'+Date.now().toString(36),d:a,t:tt,url:u,min:mn}); cvForm=null; saveProfile('Company lesson added'); render(); break; }
   case 'askoffice': { const p=streetStops().find(x=>x.id===d.id), nx=p&&p.steps.find(i=>!launch[i]); go('concierge'); ask(`I'm going to the ${PL[d.id][2]} (${PL[d.id][0]}) next${nx!=null?' for: '+ROAD[nx].t:''}. What should I prepare, and what will happen there?`); break; }
   case 'sscroll': { const st=$('#street'); if(st) st.scrollBy({left:+d.dir*400,behavior:'smooth'}); break; }
   case 'bookOpen': bookModal(); break;
