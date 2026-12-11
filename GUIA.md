@@ -50,6 +50,7 @@ waway-app/
 1. Entra a **supabase.com** → *Start your project* → inicia sesión con GitHub o email.
 2. **New project**: nombre `waway`, crea una contraseña de base de datos (guárdala) y elige la región **Northeast Asia (Tokyo)**. Espera unos 2 minutos.
 3. Ve a **SQL Editor** → **New query** → pega TODO el contenido de `supabase/migrations/001_waway_schema.sql` → **Run**. Debe decir *Success*.
+   Después ejecuta, en orden, `002_launch_product.sql`, `003_grants.sql` (acceso para usuarios con sesión), `004_lesson_order.sql` (lecciones en orden) y `005_company_profile.sql` (misión, valores y videos de la empresa).
 4. Ve a **Project Settings → API** y copia dos valores:
    - **Project URL** (algo como `https://abcd.supabase.co`)
    - **anon public** key
@@ -181,6 +182,7 @@ Como ya tienes un sitio en Netlify, conéctalo al repositorio para que **la dire
    | `SUPABASE_ANON_KEY` | tu anon public key |
    | `GEOAPIFY_KEY` | tu API key de Geoapify |
    | `GOOGLE_MAPS_KEY` | (opcional, déjalo vacío) |
+   | `SUPABASE_ON_LIVE` | `true` para usar cuentas reales en la web publicada (sin esto, la web publicada queda en modo demo) |
 
 5. **Deploys → Trigger deploy → Deploy site**. En el registro del deploy debe aparecer `config.js written. All main keys present.`
 6. Agrega la dirección de tu sitio en:
