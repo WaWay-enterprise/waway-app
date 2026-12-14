@@ -240,3 +240,16 @@ Usa 3 emails de prueba (agrégalos como *Test users* en Google):
 3. LINE para recordatorios.
 4. Stripe para cobrar por asiento.
 5. Que Google verifique la app para abrirla a todo el público.
+
+## Vercel (desde diciembre 2026, reemplaza a Netlify)
+
+Netlify pausó los deploys por falta de créditos, así que la web ahora se publica en **Vercel**.
+
+- `vercel.json` le dice a Vercel cómo publicar: corre `scripts/make-config.js`, que crea `config.js` y copia solo los archivos de la web a `public/`.
+- Las funciones están en `api/`: `api/concierge.mjs` (Claude) y `api/holidays.mjs` (feriados). Las direcciones no cambian: `/api/concierge` y `/api/holidays`.
+- El límite diario del concierge ahora se cuenta en Supabase (migración `007_concierge_counter.sql`).
+- Variables en Vercel → *Settings → Environment Variables* (las mismas que tenías en Netlify): `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_ON_LIVE` = `true`, `GEOAPIFY_KEY`, `GOOGLE_MAPS_KEY` (si la usas), `ANTHROPIC_API_KEY` (márcala *Sensitive*), opcional `CONCIERGE_DAILY_LIMIT`.
+- Después de cambiar variables: *Deployments → ⋯ → Redeploy*.
+- Supabase → *Authentication → URL Configuration*: pon la dirección de Vercel como *Site URL* y agrégala en *Redirect URLs* (si no, el login con Google vuelve a Netlify).
+- Geoapify: agrega la dirección de Vercel a las direcciones permitidas de tu clave.
+- La carpeta `netlify/` y `netlify.toml` quedan solo por si algún día vuelves a Netlify.

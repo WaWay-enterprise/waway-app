@@ -2,3 +2,5 @@ config.js
 .DS_Store
 node_modules/
 supabase/.temp/
+public/
+.vercel
