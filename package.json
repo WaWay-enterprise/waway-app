@@ -1,8 +1,9 @@
 {
   "name": "waway-app",
   "private": true,
-  "description": "WaWay Business web app. Netlify installs these packages for the functions in netlify/functions.",
-  "dependencies": {
+  "description": "WaWay Business web app. Hosted on Vercel (api/ functions); netlify/ is kept only as the old setup.",
+  "dependencies": {},
+  "optionalDependencies": {
     "@netlify/blobs": "^11.1.12"
   }
 }

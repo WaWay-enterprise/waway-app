@@ -256,8 +256,8 @@
   };
   WA.directionsUrl = id => { const p = WA.LATLNG[id]; return p ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=transit` : null; };
 
-  /* ---------- Claude concierge (through the Netlify Function at /api/concierge) ----------
-     The instructions and the tool list live on the server (netlify/functions/concierge.mjs).
+  /* ---------- Claude concierge (through the server function at /api/concierge) ----------
+     The instructions and the tool list live on the server (api/concierge.mjs).
      The browser sends the chat plus name, role and company for the email signature,
      and runs the tools Claude asks for with the user's own data. */
   WA.concierge = async ({ profile, history, tools, onText }) => {
