@@ -1,16 +1,16 @@
-// Builds config.js from the host's environment variables (Vercel or Netlify), so no keys are stored in GitHub.
+// Builds config.js from the host's environment variables (Vercel), so no keys are stored in GitHub.
 // Vercel runs this on every deploy (vercel.json) and then copies the public files into public/.
 const fs = require('fs');
 const path = require('path');
 const out = path.join(__dirname, '..', 'config.js');
-const onHost = !!(process.env.VERCEL || process.env.NETLIFY);
+const onHost = !!process.env.VERCEL;
 if (!onHost && fs.existsSync(out)) {
   console.log('config.js already exists on this computer; leaving it as it is.');
   process.exit(0);
 }
 // Real accounts (Supabase) are on in deploy previews straight away, but the public site stays in demo mode
 // until SUPABASE_ON_LIVE=true is added on the host. This lets us test sign-in, Calendar and Gmail safely first.
-const liveSite = process.env.VERCEL ? process.env.VERCEL_ENV === 'production' : process.env.CONTEXT === 'production';
+const liveSite = process.env.VERCEL_ENV === 'production';
 const supabaseOn = !liveSite || process.env.SUPABASE_ON_LIVE === 'true';
 const cfg = {
   supabaseUrl: supabaseOn ? (process.env.SUPABASE_URL || '') : '',
