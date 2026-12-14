@@ -77,7 +77,11 @@
     if (dept) q = q.eq('department', dept);
     const members = must(await q);
     const ids = members.filter(m => m.user_id).map(m => m.user_id);
-    const progress = ids.length ? must(await sb.from('progress').select('user_id, lesson_id, completed_at').in('user_id', ids)) : [];
+    let progress = [];
+    if (ids.length) {
+      const r = await sb.from('progress').select('user_id, lesson_id, completed_at, score').in('user_id', ids);
+      progress = r.error ? must(await sb.from('progress').select('user_id, lesson_id, completed_at').in('user_id', ids)) : r.data;
+    }
     const onboarding = ids.length ? must(await sb.from('onboarding').select('user_id, answers').in('user_id', ids)) : [];
     return { members, progress, onboarding };
   };
@@ -94,7 +98,21 @@
 
   /* ---------- Progress and onboarding ---------- */
   WA.loadProgress = async () => must(await sb.from('progress').select('lesson_id').eq('user_id', WA.user.id)).map(r => r.lesson_id);
-  WA.saveProgress = async id => must(await sb.from('progress').upsert({ user_id: WA.user.id, lesson_id: id }));
+  // Lesson-check scores (column added in migration 008). If the column is missing, scores stay on this device only.
+  WA.loadScores = async () => {
+    const r = await sb.from('progress').select('lesson_id, score').eq('user_id', WA.user.id);
+    if (r.error) return {};
+    const out = {}; r.data.forEach(x => { if (x.score != null) out[x.lesson_id] = x.score; }); return out;
+  };
+  WA.saveProgress = async (id, score) => {
+    const row = { user_id: WA.user.id, lesson_id: id };
+    if (score != null) {
+      const r = await sb.from('progress').upsert({ ...row, score });
+      if (!r.error) return r.data;
+      if (!/score/i.test(r.error.message || '')) throw new Error(r.error.message);
+    }
+    return must(await sb.from('progress').upsert(row));
+  };
   WA.hasOnboarding = async () => !!must(await sb.from('onboarding').select('user_id').eq('user_id', WA.user.id).maybeSingle());
   WA.saveOnboarding = async answers => must(await sb.from('onboarding').upsert({ user_id: WA.user.id, answers, updated_at: new Date().toISOString() }));
 
