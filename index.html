@@ -2197,7 +2197,13 @@ async function afterAuth(p){
  const c=p.company||{};
  Object.assign(CO,{name:c.name||CO.name,short:c.name||CO.short,form:c.form||CO.form,stage:c.stage||CO.stage,industry:c.industry||CO.industry,area:c.area||CO.area,size:c.size||CO.size});
  if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true; if(c.profile&&typeof c.profile==='object') PROFILE={mission:c.profile.mission||'',values:Array.isArray(c.profile.values)?c.profile.values:[],welcome:c.profile.welcome||'',videos:Array.isArray(c.profile.videos)?c.profile.videos:[]};
- if(c.goals&&c.goals.length) product = c.goals.includes('launch')&&!c.goals.includes('etiquette') ? 'launch' : 'etiquette';
+ if(c.goals&&c.goals.length){
+  const want=it.product||'';
+  if(want&&p.kind==='owner'&&!c.goals.includes(want)){ CO.goals=[...c.goals,want]; WA.updateCompany({goals:CO.goals}).catch(e=>toast(e.message)); product=want; }
+  else if(want&&c.goals.includes(want)&&(p.kind==='owner'||want==='etiquette')) product=want;
+  else product = c.goals.includes('launch')&&!c.goals.includes('etiquette') ? 'launch' : 'etiquette';
+  try{sessionStorage.setItem('wa_product',product);}catch(e){}
+ }
  if(c.biz){ applyBiz(c.biz); }
  if(c.launch_done){ ROAD.forEach((r,i)=>launch[i]=c.launch_done[r.t]?1:0); }
  const req=await WA.loadRequired(); if(req){ Object.keys(REQ).forEach(k=>REQ[k]=new Set()); Object.entries(req).forEach(([d,ids])=>REQ[d]=new Set(ids)); }
