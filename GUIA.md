@@ -9,7 +9,7 @@ Esta carpeta ya tiene el código conectado. Tú solo necesitas crear las cuentas
 - Google Calendar: horarios libres reales, citas con expertos y 1-on-1 con invitación por email.
 - Mapa real con **Geoapify** (expertos, oficinas públicas, tu ubicación y botón "Near me" para ordenar por distancia). Google Maps queda como opción.
 - Botón "Directions by train" que abre la ruta en Google Maps (sin clave).
-- **GitHub + Netlify:** cada vez que cambias algo en GitHub, la web se actualiza sola.
+- **GitHub + Vercel:** cada vez que cambias algo en `main` en GitHub, la web (waway.vercel.app) se actualiza sola.
 - El concierge con Claude (IA real).
 - Permisos reales de ubicación, micrófono y notificaciones.
 
@@ -32,14 +32,14 @@ waway-app/
   index.html            ← la app
   integrations.js       ← conexiones (no tocar)
   config.example.js     ← plantilla de claves (solo para tu computadora)
-  netlify.toml          ← le dice a Netlify cómo publicar
-  scripts/make-config.js ← crea config.js en Netlify con tus claves
+  vercel.json           ← le dice a Vercel cómo publicar
+  scripts/make-config.js ← crea config.js en Vercel con tus claves
   supabase/
     migrations/001_waway_schema.sql   ← base de datos
-  netlify/functions/
+  api/
     concierge.mjs       ← servidor para Claude (instrucciones, límites)
     holidays.mjs        ← festivos oficiales de Japón
-  package.json          ← paquetes que Netlify instala para las funciones
+  package.json          ← datos del proyecto
   GUIA.md               ← esta guía
 ```
 
@@ -118,19 +118,19 @@ Ya no necesitas Google Maps: el mapa usa **Geoapify** (Paso 5). Si algún día p
 
 ## Paso 4 · Claude (el concierge con IA) · 10 min
 
-El concierge usa una **función de Netlify** (`netlify/functions/concierge.mjs`) que guarda tu clave en el servidor. No necesitas Supabase para esto.
+El concierge usa una **función de Vercel** (`api/concierge.mjs`) que guarda tu clave en el servidor. No necesitas Supabase para esto.
 
 1. **console.anthropic.com → API Keys → Create key** → cópiala.
 2. **Pon un límite de gasto:** *Settings → Limits* (por ejemplo 20 USD al mes), por si alguien abusa del concierge.
-3. Netlify → tu sitio → **Keys and secrets / Environment variables → Add a key**:
+3. Vercel → proyecto **waway** → **Settings → Environment Variables → Add**:
    - Nombre: `ANTHROPIC_API_KEY`
    - Valor: tu clave
-   - **Marca "Contains secret values"** (esta sí es secreta; nunca aparece en la página).
-4. Haz un nuevo deploy (o sube cualquier cambio a GitHub).
+   - **Márcala "Sensitive"** (esta sí es secreta; nunca aparece en la página).
+4. **Deployments → ⋯ → Redeploy** (o sube cualquier cambio a GitHub).
 5. Opcional: la variable `ANTHROPIC_MODEL` cambia el modelo (por defecto `claude-sonnet-5-5`).
 6. Opcional: la variable `CONCIERGE_DAILY_LIMIT` fija cuántas preguntas responde el concierge al día en todo el sitio (por defecto 100). Al llegar al límite se pausa hasta el día siguiente (hora de Japón).
 
-**Protecciones que ya trae el concierge** (en `netlify/functions/concierge.mjs`):
+**Protecciones que ya trae el concierge** (en `api/concierge.mjs`):
 - Las instrucciones de Claude y la lista de herramientas están en el servidor; el navegador no puede cambiarlas.
 - Solo acepta preguntas de texto (máx. 2000 caracteres) y las herramientas de WaWay.
 - Solo responde a peticiones desde tu propia web (o `localhost`).
@@ -146,9 +146,9 @@ El concierge usa una **función de Netlify** (`netlify/functions/concierge.mjs`)
 1. Entra a **myprojects.geoapify.com** → crea una cuenta (gratis, sin tarjeta; el plan gratis alcanza para empezar).
 2. **Create project** → nombre `WaWay`.
 3. Copia la **API key** del proyecto.
-4. Protégela: dentro del proyecto, en la configuración de la API key, busca la opción de restringirla a sitios web (*allowed origins / HTTP referrers*) y agrega tu dirección de Netlify (`https://tu-sitio.netlify.app`) y `http://localhost:3000`.
+4. Protégela: dentro del proyecto, en la configuración de la API key, busca la opción de restringirla a sitios web (*allowed origins / HTTP referrers*) y agrega tu dirección de Vercel (`https://waway.vercel.app`) y `http://localhost:3000`.
 5. Para probar en tu computadora, pégala en `config.js`: `geoapifyKey: "tu-clave",`
-6. Para la web publicada, la pondrás en Netlify en el Paso 7 (no en GitHub).
+6. Para la web publicada, la pondrás en Vercel en el Paso 7 (no en GitHub).
 
 ---
 
@@ -167,24 +167,24 @@ El concierge usa una **función de Netlify** (`netlify/functions/concierge.mjs`)
 
 ---
 
-## Paso 7 · Conectar Netlify con GitHub · 10 min
+## Paso 7 · Conectar Vercel con GitHub · 10 min
 
-Como ya tienes un sitio en Netlify, conéctalo al repositorio para que **la dirección no cambie**:
+La web está en **https://waway.vercel.app** (proyecto `waway` del equipo SDN en Vercel).
 
-1. **app.netlify.com** → abre tu sitio → **Site configuration → Build & deploy → Continuous deployment → Link repository** (si no aparece, usa **Add new site → Import an existing project → GitHub**).
-2. Autoriza a Netlify en GitHub y elige el repositorio `waway-app`.
-3. La configuración se lee sola de `netlify.toml` (build command `node scripts/make-config.js`, publish directory `.`). Déjala así.
-4. **Site configuration → Environment variables → Add a variable**, una por una:
+1. **vercel.com → Add New → Project →** importa `WaWay-enterprise/waway-app` (rama `main`).
+2. La configuración se lee sola de `vercel.json` (build `node scripts/make-config.js`, salida `public/`). Déjala así.
+3. **Settings → Environment Variables**, una por una:
 
    | Key | Valor |
    |---|---|
    | `SUPABASE_URL` | tu Project URL de Supabase |
    | `SUPABASE_ANON_KEY` | tu anon public key |
    | `GEOAPIFY_KEY` | tu API key de Geoapify |
-   | `GOOGLE_MAPS_KEY` | (opcional, déjalo vacío) |
-   | `SUPABASE_ON_LIVE` | `true` para usar cuentas reales en la web publicada (sin esto, la web publicada queda en modo demo) |
+   | `ANTHROPIC_API_KEY` | tu clave de Claude (márcala *Sensitive*) |
+   | `SUPABASE_ON_LIVE` | `true` para usar cuentas reales en la web publicada (sin esto, queda en modo demo) |
 
-5. **Deploys → Trigger deploy → Deploy site**. En el registro del deploy debe aparecer `config.js written. All main keys present.`
+4. **Deployments → ⋯ → Redeploy**. En el registro debe aparecer `config.js written. All main keys present.`
+5. Ejecuta en Supabase la migración `007_concierge_counter.sql` (límite diario del concierge).
 6. Agrega la dirección de tu sitio en:
    - Supabase → **Authentication → URL Configuration** (*Site URL* y *Redirect URLs*).
    - Geoapify → restricción de la API key.
@@ -213,20 +213,20 @@ Usa 3 emails de prueba (agrégalos como *Test users* en Google):
 | La app sigue en modo demo | Falta `config.js` o tiene un error. Revisa que se llame exactamente `config.js` y que esté junto a `index.html`. |
 | "redirect_uri_mismatch" en Google | La *Authorized redirect URI* debe ser exactamente `https://TU-PROYECTO.supabase.co/auth/v1/callback`. |
 | "Access blocked: app not verified" | Agrega ese email como **Test user** en la pantalla de consentimiento. |
-| El mapa no carga | Revisa que `GEOAPIFY_KEY` esté en Netlify, que hiciste un nuevo deploy después de agregarla y que tu dirección esté permitida en Geoapify. |
-| La web publicada sigue en modo demo | Faltan las *Environment variables* en Netlify o no hiciste *Trigger deploy* después de agregarlas. |
-| El deploy de Netlify falla | Abre el registro del deploy: si dice que no encuentra `scripts/make-config.js`, sube también la carpeta `scripts` a GitHub. |
+| El mapa no carga | Revisa que `GEOAPIFY_KEY` esté en Vercel, que hiciste un nuevo deploy después de agregarla y que tu dirección esté permitida en Geoapify. |
+| La web publicada sigue en modo demo | Faltan las *Environment variables* en Vercel o no hiciste *Redeploy* después de agregarlas. |
+| El deploy de Vercel falla | Abre el deploy en Vercel → *Build Logs* y mira el primer error. |
 | "Check your inbox to confirm your email" | Desactiva *Confirm email* mientras pruebas (Paso 1.6). |
-| El concierge no responde | Revisa que `ANTHROPIC_API_KEY` esté en Netlify y haz un nuevo deploy. Mira los registros en Netlify → **Logs → Functions → concierge**. Si dice que llegó al máximo del día, sube `CONCIERGE_DAILY_LIMIT`. |
+| El concierge no responde | Revisa que `ANTHROPIC_API_KEY` esté en Vercel y haz *Redeploy*. Mira los registros en Vercel → **Logs** (filtra por `/api/concierge`). Si dice que llegó al máximo del día, sube `CONCIERGE_DAILY_LIMIT`. |
 | Un empleado no ve su empresa | El manager debe invitarlo con **el mismo email** con el que inicia sesión. |
 
 ---
 
 ## Seguridad (importante)
 
-- En la web publicada, `config.js` lo crea Netlify con tus *Environment variables*; nunca está en GitHub.
+- En la web publicada, `config.js` lo crea Vercel con tus *Environment variables*; nunca está en GitHub.
 - `config.js` solo tiene claves públicas: Supabase protege los datos con reglas por usuario (*row level security*) y las claves de mapas quedan limitadas a tu web.
-- La clave de Claude **solo** vive en Netlify (variable secreta) y el *Client secret* de Google **solo** en Supabase y en Google; nunca en el código del navegador.
+- La clave de Claude **solo** vive en Vercel (variable *Sensitive*) y el *Client secret* de Google **solo** en Supabase y en Google; nunca en el código del navegador.
 - Los documentos son privados: cada persona solo puede abrir sus propios archivos, con enlaces que caducan en 2 minutos.
 - No guarden el **My Number** (número personal japonés) ni datos de tarjetas en la app.
 - Si subes el proyecto a GitHub, **no subas `config.js`**: el archivo `.gitignore` ya lo excluye.
@@ -241,15 +241,10 @@ Usa 3 emails de prueba (agrégalos como *Test users* en Google):
 4. Stripe para cobrar por asiento.
 5. Que Google verifique la app para abrirla a todo el público.
 
-## Vercel (desde diciembre 2026, reemplaza a Netlify)
+## Historia: de Netlify a Vercel (diciembre 2026)
 
-Netlify pausó los deploys por falta de créditos, así que la web ahora se publica en **Vercel**.
+La web estuvo en Netlify hasta el 14 de diciembre de 2026. Netlify pausó los deploys por falta de créditos, así que se movió a **Vercel** y el proyecto de Netlify se borró. Lo que cambió:
 
-- `vercel.json` le dice a Vercel cómo publicar: corre `scripts/make-config.js`, que crea `config.js` y copia solo los archivos de la web a `public/`.
-- Las funciones están en `api/`: `api/concierge.mjs` (Claude) y `api/holidays.mjs` (feriados). Las direcciones no cambian: `/api/concierge` y `/api/holidays`.
+- Las funciones pasaron de `netlify/functions/` a `api/` (mismas direcciones: `/api/concierge` y `/api/holidays`).
 - El límite diario del concierge ahora se cuenta en Supabase (migración `007_concierge_counter.sql`).
-- Variables en Vercel → *Settings → Environment Variables* (las mismas que tenías en Netlify): `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_ON_LIVE` = `true`, `GEOAPIFY_KEY`, `GOOGLE_MAPS_KEY` (si la usas), `ANTHROPIC_API_KEY` (márcala *Sensitive*), opcional `CONCIERGE_DAILY_LIMIT`.
-- Después de cambiar variables: *Deployments → ⋯ → Redeploy*.
-- Supabase → *Authentication → URL Configuration*: pon la dirección de Vercel como *Site URL* y agrégala en *Redirect URLs* (si no, el login con Google vuelve a Netlify).
-- Geoapify: agrega la dirección de Vercel a las direcciones permitidas de tu clave.
-- La carpeta `netlify/` y `netlify.toml` quedan solo por si algún día vuelves a Netlify.
+- Supabase y Geoapify solo permiten `waway.vercel.app` (y las vistas previas de Vercel).

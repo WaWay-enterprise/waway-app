@@ -1,9 +1,6 @@
 {
   "name": "waway-app",
   "private": true,
-  "description": "WaWay Business web app. Hosted on Vercel (api/ functions); netlify/ is kept only as the old setup.",
-  "dependencies": {},
-  "optionalDependencies": {
-    "@netlify/blobs": "^11.1.12"
-  }
+  "description": "WaWay Business web app, hosted on Vercel (api/ functions).",
+  "dependencies": {}
 }
