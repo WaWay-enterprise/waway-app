@@ -112,6 +112,7 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
     <input class="inp" type="email" id="em" autocomplete="email" inputmode="email" enterkeyhint="go" value="valeria.g@andes-trading.example" data-tp="email">
     <input class="inp" type="password" id="pw0" autocomplete="current-password" enterkeyhint="go" value="password" data-tp="pass">
     <button class="btn full" id="signin" data-t="signin"></button>
+    <button class="btn txt sm" id="memfirst" style="display:none;width:100%;margin-top:6px"></button>
     <button class="btn full sec" id="gsignin" style="display:none;margin-top:10px">Continue with Google</button>
     <p class="demo" data-t="demo"></p>
     <p class="demo"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>
@@ -1390,7 +1391,7 @@ function markUnit(u){
 const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><span class="lno">Lesson ${lessonNo(v[0])}</span><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
-let langPicked=false, rolePicked=false, product=null;
+let langPicked=false, rolePicked=false, product=null, memNew=false;
 let introH=0, introTick=false;
 function introMeasure(){ const h=$('#ihero'); introH=h?h.offsetHeight-innerHeight:0; }
 function introPaint(){
@@ -1434,8 +1435,9 @@ function paintLogin(){
  $('#authtabs').style.display = role==='manager'?'':'none';
  document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.auth===auth));
  $('#em').style.display = su2?'none':''; $('#pw0').style.display = su2?'none':'';
- $('#signin').textContent = su2 ? (isL ? t('createAcct') : t('createWs')) : t('signin');
- const live=!!(window.WA&&WA.on); $('#gsignin').style.display = live?'':'none';
+ $('#signin').textContent = su2 ? (isL ? t('createAcct') : t('createWs')) : memNew&&role!=='manager' ? 'Create my account' : t('signin');
+ const live=!!(window.WA&&WA.on);
+ { const mf=$('#memfirst'); mf.style.display = live&&rolePicked&&role!=='manager'&&!isL ? '' : 'none'; mf.textContent = memNew ? 'Already have an account? Sign in' : 'First time? Create your account with the email your manager invited'; $('#pw0').setAttribute('autocomplete', memNew&&role!=='manager'?'new-password':'current-password'); } $('#gsignin').style.display = live?'':'none';
  if(live){ const dm=document.querySelector('#login .demo'); if(dm) dm.textContent='Connected to your WaWay workspace. Managers can sign up; team members use the email their manager invited.'; if($('#pw0').value==='password') $('#pw0').value=''; if(/andes-trading\.example$/.test($('#em').value)) $('#em').value=''; }
 }
 
@@ -2223,7 +2225,7 @@ async function afterAuth(p){
  const it=WA.intent(); if(it.product){ product=it.product; try{sessionStorage.setItem('wa_product',product);}catch(e){} } else { try{ product=product||sessionStorage.getItem('wa_product')||''; }catch(e){} } if(!product) product='etiquette';
  const meta=(WA.user&&WA.user.user_metadata)||{};
  if(p.kind==='new'){
-  if(it.role==='worker'||it.role==='lead'){ toast('No invite found for '+WA.user.email+'. Ask your manager to invite this email.'); await WA.signOut(); stage='login'; render(); return; }
+  if((it.role||role)==='worker'||(it.role||role)==='lead'){ toast('No invite found for '+WA.user.email+'. Ask your manager to invite this email.'); await WA.signOut(); stage='login'; render(); return; }
   role='manager'; auth='signup'; suInit(); su.email=WA.user.email||''; su.me=meta.full_name||meta.name||''; su.pw='(google)'; stage='signup'; render(); toast(product==='launch'?'Welcome! A few questions to build your roadmap.':'Welcome! Set up your company workspace.'); return;
  }
  const c=p.company||{};
@@ -2637,8 +2639,9 @@ document.addEventListener('click', e=>{
  if(d.auth){ auth=d.auth; paintLogin(); return; }
  if(d.role){ const first=!rolePicked; role=d.role; rolePicked=true; paintLogin(); if(!(window.WA&&WA.on)) $('#em').value = role==='manager'?CO.email:TEAM[meIdx()].e; if(first){ const ab=$('#authbox'); requestAnimationFrame(()=>ab.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})); } return; }
  if(b.id==='homebtn'){ go(homePage()); return; }
+ if(b.id==='memfirst'){ memNew=!memNew; paintLogin(); $('#pw0').value=''; $('#pw0').focus(); return; }
  if(b.id==='gsignin'){ WA.signInGoogle({role, auth, product}); return; }
- if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } b.disabled=true; WA.signInEmail(em,pw).then(afterAuth).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
+ if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } if(memNew&&role!=='manager'&&pw.length<8){ toast('Choose a password of at least 8 characters'); return; } b.disabled=true; (memNew&&role!=='manager'?WA.joinEmail(em,pw):WA.signInEmail(em,pw)).then(afterAuth).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
  if(b.id==='signin'){ if(role==='worker'){ stage='onboard'; obStep=-1; } else if(auth==='signup'){ suInit(); stage='signup'; } else { stage='perm'; } render(); window.scrollTo(0,0); return; }
  if(d.pick!==undefined){ const x=Q[obStep], v=+d.pick; if(x.type==='many'){ const a=ans[x.id]||[]; ans[x.id]=a.includes(v)?a.filter(y=>y!==v):[...a,v]; } else ans[x.id]=v; paintOb(); return; }
  if(d.ob){ if(d.ob==='next'||d.ob==='skip'){ if(d.ob==='skip') delete ans[Q[obStep].id]; obStep++; } if(d.ob==='back') obStep = obStep<=0?-1:obStep-1; if(d.ob==='enter'){ if(LIVE()) WA.saveOnboarding(ans).catch(e=>toast(e.message)); stage='perm'; render(); window.scrollTo(0,0); return; } if(obStep===-1&&d.ob==='back'){ stage='login'; render(); return; } paintOb(); window.scrollTo(0,0); return; }

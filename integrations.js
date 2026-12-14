@@ -54,6 +54,10 @@
     if (!d.session) throw new Error('Check your inbox to confirm your email, then log in. (Tip: turn off "Confirm email" in Supabase while testing.)');
     WA.user = d.user; return d;
   };
+  WA.joinEmail = async (email, password) => {
+    await WA.signUpEmail(email, password, '');
+    await sb.rpc('claim_membership'); return WA.profile();
+  };
   WA.signOut = async () => { store.del(TOK); if (on) await sb.auth.signOut(); WA.user = null; WA.companyId = null; };
 
   /* ---------- Company and team ---------- */
