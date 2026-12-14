@@ -1432,12 +1432,14 @@ function paintLogin(){
  $('#authh').textContent = rolePicked&&!isL ? t('signinAs')+' '+t(role==='manager'?'mgr':role==='lead'?'lead':'wkr') : '';
  document.querySelector('#authtabs [data-auth=signup]').textContent = isL ? t('createAcct') : t('signup');
  const su2 = role==='manager'&&auth==='signup';
- $('#authtabs').style.display = role==='manager'?'':'none';
- document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.auth===auth));
+ const live0=!!(window.WA&&WA.on), memTabs=live0&&role!=='manager'&&!isL;
+ $('#authtabs').style.display = role==='manager'||memTabs?'':'none';
+ if(memTabs){ document.querySelector('#authtabs [data-auth=signup]').textContent='Create account'; document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.auth==='signup')===memNew))); }
+ else document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.auth===auth));
  $('#em').style.display = su2?'none':''; $('#pw0').style.display = su2?'none':'';
  $('#signin').textContent = su2 ? (isL ? t('createAcct') : t('createWs')) : memNew&&role!=='manager' ? 'Create my account' : t('signin');
  const live=!!(window.WA&&WA.on);
- { const mf=$('#memfirst'); mf.style.display = live&&rolePicked&&role!=='manager'&&!isL ? '' : 'none'; mf.textContent = memNew ? 'Already have an account? Sign in' : 'First time? Create your account with the email your manager invited'; $('#pw0').setAttribute('autocomplete', memNew&&role!=='manager'?'new-password':'current-password'); } $('#gsignin').style.display = live?'':'none';
+ { const mf=$('#memfirst'); mf.style.display = live&&rolePicked&&role!=='manager'&&!isL ? '' : 'none'; mf.textContent = memNew ? 'Already have an account? Sign in' : 'First time here? Create your account'; $('#pw0').setAttribute('autocomplete', memNew&&role!=='manager'?'new-password':'current-password'); } $('#gsignin').style.display = live?'':'none';
  if(live){ const dm=document.querySelector('#login .demo'); if(dm) dm.textContent='Connected to your WaWay workspace. Managers can sign up; team members use the email their manager invited.'; if($('#pw0').value==='password') $('#pw0').value=''; if(/andes-trading\.example$/.test($('#em').value)) $('#em').value=''; }
 }
 
@@ -2636,12 +2638,12 @@ document.addEventListener('click', e=>{
  if(d.ilang){ lang=d.ilang; langPicked=true; render(); const el=$('#iprod'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
  if(d.iprod){ product=d.iprod; if(product==='launch'){ role='manager'; rolePicked=true; auth='signup'; } else { rolePicked=false; auth='login'; } render(); const el=$('#ilogin'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
  if(d.lang){ lang=d.lang; render(); return; }
- if(d.auth){ auth=d.auth; paintLogin(); return; }
+ if(d.auth){ if(role!=='manager'&&window.WA&&WA.on){ memNew=d.auth==='signup'; paintLogin(); $('#pw0').value=''; return; } auth=d.auth; paintLogin(); return; }
  if(d.role){ const first=!rolePicked; role=d.role; rolePicked=true; paintLogin(); if(!(window.WA&&WA.on)) $('#em').value = role==='manager'?CO.email:TEAM[meIdx()].e; if(first){ const ab=$('#authbox'); requestAnimationFrame(()=>ab.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})); } return; }
  if(b.id==='homebtn'){ go(homePage()); return; }
  if(b.id==='memfirst'){ memNew=!memNew; paintLogin(); $('#pw0').value=''; $('#pw0').focus(); return; }
  if(b.id==='gsignin'){ WA.signInGoogle({role, auth, product}); return; }
- if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } if(memNew&&role!=='manager'&&pw.length<8){ toast('Choose a password of at least 8 characters'); return; } b.disabled=true; (memNew&&role!=='manager'?WA.joinEmail(em,pw):WA.signInEmail(em,pw)).then(afterAuth).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
+ if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } if(memNew&&role!=='manager'&&pw.length<8){ toast('Choose a password of at least 8 characters'); return; } b.disabled=true; (memNew&&role!=='manager'?WA.joinEmail(em,pw):WA.signInEmail(em,pw).catch(e=>{ if(role!=='manager'&&/invalid login/i.test(e.message||'')){ memNew=true; paintLogin(); throw new Error('No account with that password yet. First time? Choose a password and press Create my account.'); } throw e; })).then(afterAuth).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
  if(b.id==='signin'){ if(role==='worker'){ stage='onboard'; obStep=-1; } else if(auth==='signup'){ suInit(); stage='signup'; } else { stage='perm'; } render(); window.scrollTo(0,0); return; }
  if(d.pick!==undefined){ const x=Q[obStep], v=+d.pick; if(x.type==='many'){ const a=ans[x.id]||[]; ans[x.id]=a.includes(v)?a.filter(y=>y!==v):[...a,v]; } else ans[x.id]=v; paintOb(); return; }
  if(d.ob){ if(d.ob==='next'||d.ob==='skip'){ if(d.ob==='skip') delete ans[Q[obStep].id]; obStep++; } if(d.ob==='back') obStep = obStep<=0?-1:obStep-1; if(d.ob==='enter'){ if(LIVE()) WA.saveOnboarding(ans).catch(e=>toast(e.message)); stage='perm'; render(); window.scrollTo(0,0); return; } if(obStep===-1&&d.ob==='back'){ stage='login'; render(); return; } paintOb(); window.scrollTo(0,0); return; }
