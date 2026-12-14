@@ -253,6 +253,21 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
 .ph:first-of-type{border-top:0}.ph .jp{font-weight:700;font-size:var(--fs-md)}.ph .ro{font-size:var(--fs-sm);color:var(--soft)}
 .qz{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;min-height:44px;margin-top:8px;font-size:var(--fs-sm)}
 .qz.right{border-color:var(--ok);background:var(--okPale)}.qz.wrong{border-color:var(--shu);background:var(--shuPale)}
+.qz[disabled]{cursor:default;opacity:1;color:var(--ink)}
+.qcard .qhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.qcard .qhead h3{margin:0}
+.qcard .qn{font-size:var(--fs-xs);color:var(--soft);font-weight:700;letter-spacing:.04em}
+.qsub{font-size:var(--fs-sm);color:var(--soft);margin:6px 0 12px}
+.qprog{display:flex;gap:4px;margin:10px 0 12px}.qprog i{flex:1;height:4px;border-radius:2px;background:var(--line)}.qprog i.d{background:var(--ai)}.qprog i.c{background:var(--ink)}
+.qscene{font-size:var(--fs-sm);background:var(--bg);border-left:3px solid var(--ai);border-radius:8px;padding:10px 12px;margin:0 0 10px;line-height:1.5}
+.qq{font-size:var(--fs-md);font-weight:700;margin:0 0 4px;line-height:1.4}
+.qfb{font-size:var(--fs-sm);line-height:1.5;margin:12px 0 0;padding:10px 12px;border-radius:10px}.qfb.ok{background:var(--okPale)}.qfb.no{background:var(--shuPale)}
+.qright{display:block;margin-top:6px;color:var(--soft)}
+.qord{margin:8px 0;padding-left:22px;display:grid;gap:6px;font-size:var(--fs-sm)}.qord li{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.qord li.right{border-color:var(--ok);background:var(--okPale)}.qord li.wrong{border-color:var(--shu);background:var(--shuPale)}.qord li.qslot{border-style:dashed;color:var(--soft)}
+.qdeck{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.qchip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:44px;font-size:var(--fs-sm);text-align:left;cursor:pointer}.qchip:hover{border-color:var(--ink)}
+.qrow{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.qres{display:flex;align-items:baseline;gap:10px;margin:12px 0 4px}.qres b{font-size:var(--fs-2x);font-weight:800}.qres.ok b{color:var(--okText)}.qres.no b{color:var(--shuText)}.qres span{font-size:var(--fs-sm);color:var(--soft)}
+.qdone{font-size:var(--fs-sm);color:var(--okText);font-weight:700;margin:12px 0 0}
 .fb{font-size:var(--fs-sm);margin-top:6px;color:var(--soft)}
 .steps{display:grid;gap:10px}
 .step{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;flex-wrap:wrap}
@@ -1377,6 +1392,75 @@ function orderGuard(id){
  return true;
 }
 let ucAns={};
+// ---------- Lesson checks: 5 questions per lesson, pass with 80% ----------
+// Extra hand-written questions for the flagship lessons. Every other lesson builds its check from its own content.
+const QX = {
+ v1:[{t:'one',s:'You pass the company president in the corridor while carrying files.',q:'What is the right response?',o:['Stop for a moment and give a short eshaku (about 15°)','Keep walking and nod your head','Put the files down and do a deep saikeirei (about 45°)'],a:0,x:'In a corridor a short eshaku is enough. Stopping for a moment shows respect without making a scene.'},
+     {t:'one',s:'A colleague meets a client. He says “Hajimemashite” while already bowing, and looks up at the client in the middle of the bow.',q:'What went wrong?',o:['He spoke and bowed at the same time, and looked at the client during the bow','His bow was too deep for a client','Nothing, this is correct'],a:0,x:'Say the greeting first, then bow, and keep your eyes down during the bow.'}],
+ v2:[{t:'order',q:'Put a business self-introduction in the right order.',o:['Your company','Your department or team','Your name (“… to mōshimasu”)','One line about your role','“Yoroshiku onegai itashimasu” and a bow'],x:'Company first, then team, name and role, and close with yoroshiku onegai itashimasu and a bow.'},
+     {t:'one',s:'You meet a new client team at their office for the first time.',q:'Which introduction fits best?',o:['“Andes Trading no Gómez to mōshimasu. Eigyō tantō desu. Yoroshiku onegai itashimasu.”','“Hi, I’m Valeria! I moved to Tokyo last year and I love it here.”','“Valeria desu.”'],a:0,x:'Company, family name, role and the closing phrase: short and complete.'}],
+ v3:[{t:'order',q:'Put the business card exchange in the right order.',o:['Stand up','Hold your card with both hands, text facing them','Offer it (the visitor or junior person first), slightly lower than theirs','Receive theirs with both hands and say “Chōdai itashimasu”','Read the name and title before putting it down'],x:'Stand, present with both hands, offer lower than theirs, receive with both hands and thanks, then read the card.'},
+     {t:'one',s:'During the meeting you want to note a detail the client mentioned.',q:'What do you do with their card?',o:['Leave it on the table in front of you and write in your own notebook','Write the note on their card','Put the card in your back pocket so you don’t lose it'],a:0,x:'Keep cards on the table during the meeting and never write on someone’s card in front of them.'}]
+};
+const QPASS = 80;
+let SCORES = {}; try{ SCORES = JSON.parse(localStorage.getItem('wa_scores')||'{}'); }catch(e){}
+let qz = null;   // the check in progress: {id, att, qs, i, ans, pick, ok, order}
+function qRand(seed){ let s=seed>>>0||1; return ()=>{ s^=s<<13; s^=s>>>17; s^=s<<5; return (s>>>0)/4294967296; }; }
+function qHash(t){ let h=2166136261; for(const c of t){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function qShuffle(a,r){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function quizFor(id, att){
+ const L=LESSONS[id]; if(!L) return [];
+ const r=qRand(qHash(id)+att*7919), pick=a=>a[Math.floor(r()*a.length)];
+ const base=[{t:'one',q:L.q[0],o:L.q[1],a:L.q[2],x:L.q[3]}, ...(QX[id]||[])];
+ const extra=[];
+ if(L.d&&L.n&&L.n.length>=2){ const k=pick(L.d), w=qShuffle(L.n,r).slice(0,2); extra.push({t:'one',q:'Which of these is good practice?',o:[k,...w],a:0,x:`Good practice from this lesson: “${k}”.`}); }
+ if(L.d&&L.n&&L.d.length>=2){ const k=pick(L.n), w=qShuffle(L.d,r).slice(0,2); extra.push({t:'one',q:'Which of these should you avoid?',o:[k,...w],a:0,x:`Avoid this: “${k}”.`}); }
+ if(L.ph&&L.ph.length){ const p=pick(L.ph), others=qShuffle(Object.values(LESSONS).flatMap(x=>x.ph||[]).map(x=>x[2]).filter(m=>m!==p[2]),r).slice(0,2);
+   if(others.length===2) extra.push({t:'one',q:`What does ${p[0]} (${p[1]}) mean?`,o:[p[2],...others],a:0,x:`${p[0]} (${p[1]}) means “${p[2]}”.`}); }
+ const qs=[...base, ...qShuffle(extra,r)].slice(0,5);
+ return qShuffle(qs,r).map(q=>{
+   if(q.t==='order') return {...q, deck:qShuffle(q.o.map((_,i)=>i),r)};
+   const idx=qShuffle(q.o.map((_,i)=>i),r); return {...q, o:idx.map(i=>q.o[i]), a:idx.indexOf(q.a)};
+ });
+}
+function qzStart(id){ const att=(qz&&qz.id===id?qz.att+1:Math.floor(Math.random()*1000)); qz={id,att,qs:quizFor(id,att),i:0,ans:null,ok:0,order:[]}; }
+function qzCard(id){
+ const best=SCORES[id], qn=quizFor(id,0).length;
+ if(!qz||qz.id!==id) return `<div class="card qcard" id="qcard"><div class="qhead"><h3>Lesson check</h3>${best!=null?`<span class="tag ${best>=QPASS?'t-ok':'t-amb'}">Best ${best}%</span>`:''}</div>
+   <p class="qsub">${qn} questions · pass with ${QPASS}% to complete the lesson.</p><button class="btn full" data-act="qzstart">${best!=null?'Take the check again':'Start the check'}</button></div>`;
+ const n=qz.qs.length;
+ if(qz.i>=n){ const pc=Math.round(qz.ok/n*100), pass=pc>=QPASS;
+   return `<div class="card qcard" id="qcard"><div class="qhead"><h3>Lesson check</h3><span class="tag ${pass?'t-ok':'t-shu'}">${pass?'Passed':'Not yet'}</span></div>
+   <div class="qres ${pass?'ok':'no'}"><b>${pc}%</b><span>${qz.ok} of ${n} right</span></div>
+   <p class="qsub">${pass?'Lesson complete. Your score is shared with your manager.':`You need ${QPASS}% to pass. Read the key points again and try a new set.`}</p>
+   ${pass?`<button class="btn sec full" data-act="qzstart">Try a new set</button>`:`<button class="btn full" data-act="qzstart">Try again</button>`}</div>`; }
+ const q=qz.qs[qz.i], done=qz.ans!==null;
+ const prog=`<div class="qprog" aria-hidden="true">${qz.qs.map((_,k)=>`<i class="${k<qz.i?'d':k===qz.i?'c':''}"></i>`).join('')}</div>`;
+ let body='';
+ if(q.t==='order'){
+   const placed=qz.order, left=q.deck.filter(i=>!placed.includes(i));
+   body=`<ol class="qord">${placed.map((i,k)=>`<li class="${done?(i===k?'right':'wrong'):''}">${esc(q.o[i])}</li>`).join('')}${placed.length<q.o.length?`<li class="qslot">Tap the next step</li>`:''}</ol>
+   ${done?'':`<div class="qdeck">${left.map(i=>`<button class="qchip" data-qord="${i}">${esc(q.o[i])}</button>`).join('')}</div>
+   <div class="qrow">${placed.length?`<button class="btn txt sm" data-act="qzundo">Undo</button>`:''}${placed.length===q.o.length?`<button class="btn sm" data-act="qzcheck">Check order</button>`:''}</div>`}
+   ${done?`<p class="qfb ${qz.ans?'ok':'no'}"><b>${qz.ans?'Right.':'Not quite.'}</b> ${esc(q.x)}${qz.ans?'':`<br><span class="qright">Right order: ${q.o.map((s,k)=>`${k+1}. ${esc(s)}`).join(' · ')}</span>`}</p>`:''}`;
+ } else {
+   body=`${q.o.map((o,k)=>`<button class="qz${done?(k===q.a?' right':(k===qz.pick?' wrong':'')):''}" data-qo="${k}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}
+   ${done?`<p class="qfb ${qz.ans?'ok':'no'}"><b>${qz.ans?'Right.':'Not quite.'}</b> ${esc(q.x)}</p>`:''}`;
+ }
+ return `<div class="card qcard" id="qcard"><div class="qhead"><h3>Lesson check</h3><span class="qn">Question ${qz.i+1} of ${n}</span></div>${prog}
+  ${q.s?`<p class="qscene">${esc(q.s)}</p>`:''}<p class="qq">${esc(q.q)}</p>${body}
+  ${done?`<button class="btn full" data-act="qznext" style="margin-top:12px">${qz.i+1<n?'Next question':'See my result'}</button>`:''}</div>`;
+}
+function qzFinish(){
+ const id=qz.id, pc=Math.round(qz.ok/qz.qs.length*100);
+ SCORES[id]=Math.max(SCORES[id]||0,pc); try{ localStorage.setItem('wa_scores',JSON.stringify(SCORES)); }catch(e){}
+ if(pc>=QPASS){ const had=watched.has(id); watched.add(id);
+   if(LIVE()) WA.saveProgress(id, SCORES[id]).then(()=>{ if(!had) toast('Lesson complete. Progress saved.'); }).catch(e=>{ if(!had){ watched.delete(id); render(); } toast('Could not save: '+e.message); });
+   else if(!had) toast('Lesson complete');
+ } else if(LIVE()&&watched.has(id)) WA.saveProgress(id, SCORES[id]).catch(()=>{});
+}
+function qzPaint(){ const el=$('#qcard'); if(el){ el.outerHTML=qzCard(vid); const n=$('#qcard'); if(n) n.scrollIntoView({block:'nearest',behavior:'smooth'}); } else render(); }
+
 function unitCheckModal(ui){
  const u=pathUnits(TEAM[meIdx()].d)[ui]; if(!u) return;
  const qs=u[2].filter(id=>LESSONS[id]&&LESSONS[id].q).slice(0,5); ucAns={};
@@ -1786,7 +1870,7 @@ const views = {
    return `<article class="tmc ${m.s}">
     <div class="tmh">${face(m,56)}<div class="grow"><b>${esc(m.n)}</b><span>${esc(m.r)}</span>${lead?`<span class="tag t-ai" style="margin-top:4px">${dname(m.d)} lead</span>`:''}</div><span class="tag ${st[m.s][1]}">${st[m.s][0]}</span></div>
     ${m.why?`<p class="twhy">${esc(m.why)}</p>`:''}
-    <div class="tmp"><div class="tmpl"><span>Required lessons</span><b>${dn}/${r}</b></div><div class="meter"><i style="width:${r?dn/r*100:0}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':dn===r&&r?'var(--ok)':'var(--ai)'}"></i></div><span class="tml">${m.s==='invited'?'Has not joined yet':`${m.p}% of all lessons · active ${esc(m.last)}`}</span></div>
+    <div class="tmp"><div class="tmpl"><span>Required lessons</span><b>${dn}/${r}</b></div><div class="meter"><i style="width:${r?dn/r*100:0}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':dn===r&&r?'var(--ok)':'var(--ai)'}"></i></div><span class="tml">${m.s==='invited'?'Has not joined yet':`${m.p}% of all lessons · active ${esc(m.last)}`}</span>${m.q!=null?`<span class="tml">Lesson checks: <b style="color:${m.q>=QPASS?'var(--okText)':'var(--shuText)'}">${m.q}% average</b>${m.qn?` over ${m.qn}`:''}</span>`:''}</div>
     <div class="tmf"><label class="sr" for="dp${i}">${t('dept')} for ${esc(m.n)}</label><select class="sel" id="dp${i}" data-dept="${i}">${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===m.d?'selected':''}>${d[1]}</option>`).join('')}</select><button class="btn ${m.s==='risk'?'shu':m.s==='behind'?'':'sec'} sm" data-act="contact" data-i="${i}">${m.s==='invited'?'Remind':t('contact')}</button></div>
     ${(m.hist||[]).length||m.emailUpd?`<p class="note tmn">${m.emailUpd?`Email updated ${esc(m.emailUpd)}`:''}${(m.hist||[]).map(h=>`${esc(h.date)}: ${dname(h.from)} → ${dname(h.to)}`).join(' · ')}</p>`:''}
    </article>`;}).join('')||`<div class="card empty" style="padding:28px">Nobody here yet.</div>`}</div>
@@ -1821,8 +1905,8 @@ const views = {
    <div class="dd" style="margin-top:12px"><div style="background:var(--okPale)"><b style="color:var(--okText)">Do</b><ul>${L2.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div style="background:var(--shuPale)"><b style="color:var(--shuText)">Don't</b><ul>${L2.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
   </div><div>
    <div class="card"><h3>Useful phrases</h3>${L2.ph.map(p=>`<div class="ph"><div><div class="jp" lang="ja">${p[0]}</div><div class="ro">${esc(p[1])}</div></div><div style="font-size:var(--fs-sm);max-width:16em">${esc(p[2])}</div></div>`).join('')}</div>
-   <div class="card" style="margin-top:16px"><h3>Quick check</h3><p style="font-weight:700;margin:0 0 4px">${esc(L2.q[0])}</p>${L2.q[1].map((o,i)=>`<button class="qz" data-ans="${i===L2.q[2]?1:0}">${esc(o)}</button>`).join('')}<p class="fb" id="fb"></p></div>`;})()}
-   <button class="btn full" data-act="complete">${watched.has(vid)?'✓ Completed':'Mark as complete'}</button>
+   <div style="margin-top:16px">${qzCard(vid)}</div>`;})()}
+   ${watched.has(vid)?`<p class="qdone">✓ Lesson completed${SCORES[vid]!=null?` · best check ${SCORES[vid]}%`:''}</p>`:''}
   </div></div>
   <p class="note">The video will be recorded with senior Japanese professionals. The written lesson, phrases and quiz are ready to use now.</p>`;
  },
@@ -2202,6 +2286,7 @@ function paintChat(){
 const LIVE = () => !!(window.WA && WA.on && WA.user);
 const SLOTISO = {};
 const LEVELS = Q[1].o.en, STRS = Q[7].o.en, HARDS = Q[4].o.en;
+if(!(window.WA&&WA.on)) setTimeout(()=>{ try{ TEAM.forEach((m,i)=>{ if(m.q==null&&m.s!=='invited'){ m.q=[92,78,85,64,88,71,95,82][i%8]; m.qn=3+i%5; } }); }catch(e){} },0);
 function mapTeam(raw){
  const out=[];
  raw.members.forEach(m=>{
@@ -2209,7 +2294,8 @@ function mapTeam(raw){
   const d=m.department||'sales', req=reqIds(d), done=pr.filter(p=>req.includes(p.lesson_id)).length, pct=req.length?Math.round(done/req.length*100):0;
   const lastT=pr.reduce((a,p)=>Math.max(a,new Date(p.completed_at).getTime()),0), days=lastT?Math.floor((Date.now()-lastT)/864e5):null;
   const s=!m.user_id?'invited':(pct>=40?'ok':(days!==null&&days>7?'risk':'behind'));
-  out.push({id:m.id,n:m.name,r:dname(d)+(m.role==='lead'?' lead':''),e:m.email,d,p:pct,last:!m.user_id?'Invite sent':(days===null?'No lessons yet':days===0?'Today':days+' days ago'),s,why:s==='risk'?`Inactive ${days} days and below 40% of required lessons`:'',lead:m.role==='lead',
+  const sc=pr.filter(p=>p.score!=null), qavg=sc.length?Math.round(sc.reduce((a,p)=>a+p.score,0)/sc.length):null;
+  out.push({id:m.id,q:qavg,qn:sc.length,n:m.name,r:dname(d)+(m.role==='lead'?' lead':''),e:m.email,d,p:pct,last:!m.user_id?'Invite sent':(days===null?'No lessons yet':days===0?'Today':days+' days ago'),s,why:s==='risk'?`Inactive ${days} days and below 40% of required lessons`:'',lead:m.role==='lead',
    sum:[ob.jlpt!==undefined?LEVELS[ob.jlpt]:'Not answered yet',(ob.str||[]).map(i=>STRS[i]).join(', ')||'—',(ob.hard||[]).map(i=>HARDS[i]).join(', ')||'—']});
  });
  return out;
@@ -2243,7 +2329,7 @@ async function afterAuth(p){
  if(c.biz){ applyBiz(c.biz); }
  if(c.launch_done){ ROAD.forEach((r,i)=>launch[i]=c.launch_done[r.t]?1:0); }
  const req=await WA.loadRequired(); if(req){ Object.keys(REQ).forEach(k=>REQ[k]=new Set()); Object.entries(req).forEach(([d,ids])=>REQ[d]=new Set(ids)); }
- watched.clear(); (await WA.loadProgress()).forEach(id=>watched.add(id));
+ watched.clear(); (await WA.loadProgress()).forEach(id=>watched.add(id)); try{ Object.assign(SCORES, await WA.loadScores()); }catch(e){}
  Object.keys(FILES).forEach(k=>delete FILES[k]); Object.assign(FILES, await WA.listDocs());
  if(p.kind==='owner'){
   role='manager'; CO.me=meta.full_name||meta.name||WA.user.email; CO.first=CO.me.split(' ')[0]; CO.email=WA.user.email;
@@ -2656,10 +2742,16 @@ document.addEventListener('click', e=>{
  if(d.rgo!==undefined){ rmSel=+d.rgo; const st=streetStops().find(p=>p.steps.includes(+d.rgo)); if(st&&rmView==='street'){ offId=st.id; go('office'); } else go('roadmap'); return; }
  if(d.slot&&LIVE()&&SLOTISO[d.slot]){ const m=TEAM[+$('#mbox').dataset.i]; closeModal(); once('slot:'+m.e+d.slot, ()=>WA.createEvent({summary:`1-on-1 · ${sender()} / ${m.n}`, description:'Check-in about WaWay lessons', startISO:SLOTISO[d.slot], minutes:30, attendees:[m.e]})).then(()=>toast(`1-on-1 booked. Google sent an invite to ${m.e}`)).catch(e=>toast(e.message)); return; }
  if(d.slot){ const m=TEAM[+$('#mbox').dataset.i]; closeModal(); toast(`1-on-1 with ${m.n} booked for ${d.slot}. Invite sent to ${m.e} (demo)`); return; }
+ if(d.qo!==undefined&&qz&&qz.ans===null){ const q=qz.qs[qz.i]; qz.pick=+d.qo; qz.ans=(+d.qo===q.a); if(qz.ans) qz.ok++; qzPaint(); return; }
+ if(d.qord!==undefined&&qz&&qz.ans===null){ qz.order.push(+d.qord); qzPaint(); return; }
  if(d.ans!==undefined){ document.querySelectorAll('.qz').forEach(o=>o.className='qz'+(o.dataset.ans==='1'?' right':'')); if(d.ans==='0') b.classList.add('wrong'); $('#fb').textContent = (d.ans==='1'?'Right. ':'Not quite. ')+((LESSONS[vid]||{q:[0,0,0,'']}).q[3]); return; }
  switch(d.act){
   case 'out': if(window.WA&&WA.on){ WA.signOut().finally(()=>location.reload()); break; } stage='login'; closeModal(); render(); break;
   case 'play': { const pb=$('#pb'); b.textContent='❚❚'; pb.style.transitionDuration='4s'; pb.style.width='100%'; toast('Playing sample lesson'); break; }
+  case 'qzstart': qzStart(vid); qzPaint(); break;
+  case 'qzundo': if(qz){ qz.order.pop(); qzPaint(); } break;
+  case 'qzcheck': if(qz){ const q=qz.qs[qz.i]; qz.ans=qz.order.every((v,k)=>v===k); if(qz.ans) qz.ok++; qzPaint(); } break;
+  case 'qznext': if(qz){ qz.i++; qz.ans=null; qz.pick=null; qz.order=[]; if(qz.i>=qz.qs.length) qzFinish(); qzPaint(); } break;
   case 'complete': { const v0=vid, had=watched.has(v0); watched.add(v0); if(LIVE()) once('done:'+v0, ()=>WA.saveProgress(v0)).then(()=>toast('Lesson complete. Progress saved.')).catch(e=>{ if(!had){ watched.delete(v0); render(); } toast('Could not save your progress. Check your connection and try again.'); }); else toast('Lesson complete. Progress saved.'); } render(); break;
   case 'contact': contactModal(+d.i); break;
   case 'copyaddr': navigator.clipboard.writeText(TEAM[d.i].e).then(()=>toast('Address copied'),()=>toast(TEAM[d.i].e)); break;
