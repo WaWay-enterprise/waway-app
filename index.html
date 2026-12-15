@@ -90,9 +90,11 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
   </section>
   <section class="istep ilogin" id="iprod" hidden>
     <p class="inum">2</p>
-    <h2 data-t="prodQ"></h2>
-    <p class="isub" data-t="prodSub"></p>
-    <div class="iprods" id="iprods" role="group" aria-label="Products"></div>
+    <h2 data-t="intentQ"></h2>
+    <p class="isub" data-t="intentSub"></p>
+    <div class="iints" id="iints" role="group" aria-label="What brings you to Japan"></div>
+    <div id="iprodwrap" hidden><h3 class="iprodh" data-t="prodQ"></h3>
+    <div class="iprods" id="iprods" role="group" aria-label="Products"></div></div>
   </section>
   <section class="istep ilogin" id="ilogin" hidden>
     <p class="inum">3</p>
@@ -685,10 +687,20 @@ h1,h2,h3{letter-spacing:-.01em}
 .ihero{height:150vh;position:relative}
 #ilang{margin-top:-55vh;position:relative;z-index:1;background:linear-gradient(180deg,rgba(244,242,236,0) 0,var(--bg) 22%)}
 #ilang,#ilogin,#iprod{background-color:transparent}
-.iprods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;width:100%;max-width:780px;margin-top:28px}
+#iprod{max-width:100%;box-sizing:border-box}
+.iprods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;width:100%;max-width:780px;margin-top:28px}
 .iprod{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:24px;padding:26px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
 .iprod:hover{transform:translateY(-3px);border-color:var(--ai);box-shadow:0 18px 36px -22px rgba(27,38,64,.45)}
 .iprod[aria-pressed=true]{border-color:var(--ai);background:var(--aiPale)}
+.iints{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;width:100%;max-width:780px;margin-top:24px}
+.iint{display:flex;flex-direction:column;gap:4px;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:16px 18px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
+.iint b{font-size:var(--fs-md);font-weight:700;line-height:1.3}.iint span{font-size:var(--fs-sm);color:var(--soft)}
+.iint:hover{border-color:var(--ai)}.iint[aria-pressed=true]{border-color:var(--ai);background:var(--aiPale);box-shadow:inset 0 0 0 1px var(--ai)}
+#iprodwrap{width:100%;max-width:780px;margin-top:32px}.iprodh{font-size:var(--fs-lg);font-weight:700;margin:0;text-align:center}
+.iprod.rec{border-color:var(--ai);box-shadow:0 0 0 1px var(--ai)}.irec{font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--aiInk);background:var(--ai);padding:4px 10px;border-radius:999px}
+.tchlink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin-bottom:16px}.tchlink .grow{display:flex;flex-direction:column}.tchlink .grow span{font-size:var(--fs-sm);color:var(--soft)}
+.evgo{font-size:var(--fs-sm);margin:8px 0 0;color:var(--soft)}.evgo b{color:var(--ink);margin-right:6px}
+.tchd{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:var(--fs-sm)}.tchd dt{color:var(--soft);font-size:var(--fs-xs)}.tchd dd{margin:0;font-weight:600}
 .iprod .ipk{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--ai);color:var(--aiInk);font-size:var(--fs-2x);font-weight:900;margin-bottom:4px}
 .iprod.launch .ipk{background:var(--shu);color:#fff}
 .iprod b{font-size:clamp(20px,2.6vw,24px);font-weight:800;line-height:1.2}
@@ -981,6 +993,16 @@ const LANGS = [['en','English'],['es','Español'],['ja','日本語'],['hi','ह�
 const T = {
  tag:['Japanese business etiquette for your team, and a guided path to launch and hire in Japan.','Etiqueta empresarial japonesa para tu equipo y una ruta guiada para lanzar y contratar en Japón.','チームのための日本のビジネスマナーと、日本での起業・採用をガイドするロードマップ。','आपकी टीम के लिए जापानी बिज़नेस शिष्टाचार, और जापान में कंपनी शुरू करने व भर्ती करने का गाइडेड रास्ता।'],
  signinAs:['Sign in as','Entrar como','ログイン：','इस रूप में साइन इन करें:'],
+ teachers:['Teachers','Profesores','講師','शिक्षक'],
+ intentQ:['What brings you to Japan?','¿Qué te trae a Japón?','日本での目的は？','आप जापान क्यों आ रहे हैं?'],
+ intentSub:['Answer one question and we’ll recommend where to start.','Responde una pregunta y te recomendamos por dónde empezar.','1つ答えると、最適なスタートをおすすめします。','एक सवाल का जवाब दें, हम बताएंगे कहाँ से शुरू करें।'],
+ inWork:['I do business with Japanese companies','Hago negocios con empresas japonesas','日本企業と仕事をしている','मैं जापानी कंपनियों के साथ व्यापार करता/करती हूँ'],
+ inWorkD:['Meetings, clients or a team in Japan','Reuniones, clientes o un equipo en Japón','会議・顧客・日本のチーム','जापान में मीटिंग, क्लाइंट या टीम'],
+ inStart:['I’m starting or moving a company to Japan','Estoy creando o trasladando una empresa a Japón','日本で会社を設立・移転する','मैं जापान में कंपनी शुरू या शिफ़्ट कर रहा/रही हूँ'],
+ inStartD:['Registration, visa, offices and experts','Registro, visa, oficinas y expertos','登記・ビザ・役所・専門家','पंजीकरण, वीज़ा, दफ़्तर और विशेषज्ञ'],
+ inBoth:['Both','Ambas','両方','दोनों'],
+ inBothD:['I’m opening a company and will work with Japanese clients','Abro una empresa y trabajaré con clientes japoneses','会社を作り、日本の顧客とも働く','कंपनी खोल रहा/रही हूँ और जापानी क्लाइंट्स के साथ काम करूँगा/करूँगी'],
+ recFor:['Recommended for you','Recomendado para ti','あなたにおすすめ','आपके लिए सुझाया गया'],
  prodQ:['What would you like to do?','¿Qué quieres hacer?','何を始めますか？','आप क्या करना चाहते हैं?'],
  prodSub:['Choose one. Each has its own account and plan.','Elige una. Cada una tiene su propia cuenta y plan.','どちらか1つを選んでください。それぞれ専用のアカウントとプランがあります。','एक चुनें। हर एक का अपना खाता और प्लान है।'],
  pEtT:['Business etiquette for my team','Etiqueta empresarial para mi equipo','チームのビジネスマナー研修','मेरी टीम के लिए बिज़नेस शिष्टाचार'],
@@ -1266,7 +1288,7 @@ function applyBiz(k){
 let auth='login', suStep=0, su=null, invites=[];
 const INDUSTRIES=['Software and IT','Import and trading','Food and restaurants','Consulting','Education','Retail and e-commerce','Manufacturing','Other'];
 const AREAS=['Shibuya','Shinjuku','Minato','Chiyoda','Chuo','Other Tokyo','Osaka','Fukuoka','Other'];
-const GOALS=[['launch','⛩','Launch my company and visa','Roadmap, experts, documents, concierge'],['etiquette','礼','Train my team in business etiquette','Lessons by department, progress, retention alerts'],['talent','✦','Hire bilingual staff','Candidates and introductions'],['network','◷','Meet people and attend events','Seminars, tech events, places, team immersion trips']];
+const GOALS=[['launch','⛩','Launch my company and visa','Roadmap, experts, documents, concierge'],['etiquette','礼','Train my team in business etiquette','Lessons by department, progress, retention alerts'],['network','◷','Meet people and attend events','Seminars, tech events, places, team immersion trips']];
 /* Sign-up is different for each product: Launch asks the type of business; Etiquette asks departments and invites */
 const suFlow = () => product==='launch' ? ['acct','biz','co'] : ['acct','co','dept','inv'];
 const SU_NAMES = {acct:'Your account',biz:'Your business',co:'Your company',dept:'Departments',inv:'Invite your team'};
@@ -1296,13 +1318,23 @@ function suFinish(){
  if(product==='launch'){ applyBiz(su.biz||'other'); const ph=r=>+r.p[0]; launch.forEach((_,i)=>launch[i]= su.stage==='Registered, preparing visa' ? (ph(ROAD[i])<=3?1:0) : su.stage==='Operating in Japan' ? (ph(ROAD[i])<=7?1:0) : 0); }
  invites.filter(v=>v.n.trim()&&v.e.trim()).forEach(v=>TEAM.push({n:v.n.trim(),r:dname(v.d)+(v.r==='Department lead'?' lead':''),e:v.e.trim(),d:v.d,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}));
 }
+/* Business-Japanese teachers. Free for the client: teachers pay WaWay a commission. Sample people for the prototype. */
+const TEACHERS = [
+ {n:'Aya Mori',i:'AM',focus:'Keigo for meetings and emails',lv:'Beginner to JLPT N2',sp:['English'],fmt:'Online and in person',area:'Marunouchi',price:5000},
+ {n:'Kenta Ogawa',i:'KO',focus:'Presentations and negotiation in Japanese',lv:'JLPT N3 and up',sp:['English'],fmt:'In person',area:'Shibuya',price:6000},
+ {n:'María Hayashi',i:'MH',focus:'Japanese from zero for new arrivals',lv:'Complete beginners',sp:['Spanish','English'],fmt:'Online',area:'Online',price:3800},
+ {n:'Riku Tanaka',i:'RT',focus:'Japanese for engineers and IT teams',lv:'Beginner to JLPT N3',sp:['English','Hindi'],fmt:'Online',area:'Online',price:4200},
+ {n:'Sakura Ito',i:'SI',focus:'Phone calls and customer service',lv:'JLPT N4 and up',sp:['English'],fmt:'Online and in person',area:'Shinjuku',price:4800}
+];
+let tchF='all';
 const NETEVENTS = [
- {n:'Japan IT Week (Spring)',when:'Usually April',where:'Tokyo Big Sight',type:'Trade show',depts:['eng','sales','mkt'],lang:'Mostly Japanese, some English',why:'Meet Japanese IT buyers, distributors and partners.',real:1},
- {n:'SusHi Tech Tokyo',when:'Usually spring',where:'Tokyo Big Sight',type:'Startup conference',depts:['sales','mkt','eng','hr'],lang:'English and Japanese',why:'Tokyo’s big startup and investor event, very foreigner-friendly.',real:1},
- {n:'Interop Tokyo',when:'Usually June',where:'Makuhari Messe, Chiba',type:'Technology expo',depts:['eng','ops'],lang:'Mostly Japanese',why:'Networking and infrastructure technology; strong for engineers.',real:1},
- {n:'IVS',when:'Usually summer',where:'Kyoto',type:'Startup conference',depts:['sales','mkt','fin'],lang:'Japanese and English',why:'Founders, investors and corporate partners from across Japan.',real:1},
- {n:'CEATEC',when:'Usually October',where:'Makuhari Messe, Chiba',type:'Technology exhibition',depts:['eng','mkt','sales'],lang:'Japanese, English guides',why:'Japan’s large digital and electronics show; see where Japanese corporates are investing.',real:1},
- {n:'WaWay Founders Breakfast',when:'Every 2nd Thursday · 8:00',where:'Shibuya',type:'Community meetup',depts:['sales','mkt','eng','ops','fin','hr','cs'],lang:'English',why:'Small breakfast for foreign founders. Practise meishi and self-introductions in a friendly room.',real:0}
+ {n:'Business manners workshop',when:'Monthly · weekday afternoon',where:'Marunouchi, Tokyo',type:'Etiquette workshop',depts:['sales','mkt','eng','ops','fin','hr','cs'],lang:'English and Japanese',why:'Practise meishi, bowing and meeting-room seating with a Japanese trainer, then role-play a first client visit.',go:'JR to Tokyo Station, then a 5-minute walk.',goT:'Easy · under 30 min from central Tokyo',lessons:['Exchanging meishi','Bowing','Seating order'],real:0},
+ {n:'Keigo for meetings and emails',when:'Every other Tuesday · 18:30',where:'Shibuya, Tokyo',type:'Language & etiquette class',depts:['sales','cs','hr','mkt'],lang:'English, with Japanese practice',why:'Polite Japanese for calls, meetings and emails, with real phrases your team will use the next day.',go:'JR Yamanote Line to Shibuya Station.',goT:'Easy · under 30 min from central Tokyo',lessons:['Keigo basics','Business email'],real:0},
+ {n:'Nomikai etiquette evening',when:'Monthly · Thursday 19:00',where:'Shinbashi, Tokyo',type:'Social etiquette',depts:['sales','mkt','eng','ops','fin','hr','cs'],lang:'English and Japanese',why:'Seating, pouring for others, kanpai and leaving politely: practised over a real izakaya dinner.',go:'JR or Ginza Line to Shinbashi Station.',goT:'Easy · under 30 min from central Tokyo',lessons:['Drinking etiquette'],real:0},
+ {n:'Zen and reading the air',when:'Seasonal · one day',where:'Kamakura',type:'Immersion day',depts:['sales','mkt','hr','fin'],lang:'English guide',why:'A temple morning on silence, attention and kuuki wo yomu, then a debrief on how it shows up in Japanese meetings.',go:'JR Yokosuka Line from Tokyo Station to Kamakura, about 1 hour. Travel together on one train.',goT:'Day trip · about 1 hour each way',lessons:['Reading the air'],real:0},
+ {n:'Omotenashi stay',when:'Seasonal · overnight',where:'Hakone',type:'Immersion trip',depts:['sales','cs','hr','mkt'],lang:'English guide',why:'A night at a traditional ryokan to experience Japanese hospitality from the guest side, with a session on serving clients this way.',go:'Odakyu Romancecar from Shinjuku to Hakone-Yumoto, about 1.5 hours. Reserve seats together for the group.',goT:'Overnight · about 1.5 hours each way',lessons:['Hospitality','Gift giving'],real:0},
+ {n:'Tea ceremony and business culture',when:'Seasonal · 1–2 days',where:'Kyoto',type:'Immersion trip',depts:['sales','mkt','hr','fin','ops'],lang:'English guide',why:'A tea ceremony shows harmony, order and respect for the guest, the same values behind Japanese business meetings.',go:'Tokaido Shinkansen (Nozomi) from Tokyo or Shinagawa to Kyoto, about 2 hours 15 minutes. Book group seats in one car.',goT:'1–2 days · about 2 h 15 min each way',lessons:['Harmony and consensus','Gift giving'],real:0},
+ {n:'WaWay Founders Breakfast',when:'Every 2nd Thursday · 8:00',where:'Shibuya, Tokyo',type:'Practice meetup',depts:['sales','mkt','eng','ops','fin','hr','cs'],lang:'English',why:'A small breakfast for foreign founders and teams to practise meishi and self-introductions in a friendly room.',go:'JR Yamanote Line to Shibuya Station.',goT:'Easy · under 30 min from central Tokyo',lessons:['Self-introduction','Exchanging meishi'],real:0}
 ];
 const PLACES = [
  {n:'CIC Tokyo',area:'Toranomon',type:'Innovation campus',why:'Startups, corporate innovation teams and regular evening events.'},
@@ -1315,7 +1347,9 @@ function tripModal(i){
  const ev=NETEVENTS[i];
  openModal(`<span class="tag t-ai">${esc(ev.type)}</span><h2 style="font-size:var(--fs-xl);font-weight:900;margin-top:8px">Plan a team immersion: ${esc(ev.n)}</h2><p class="note" style="margin-top:4px">${esc(ev.when)} · ${esc(ev.where)}</p>
  <label>Who is going?</label><div class="opts" style="margin-top:6px">${TEAM.map((m,k)=>`<button class="opt multi" data-trip="${k}" aria-pressed="${ev.depts.includes(m.d)}">${esc(m.n)} · ${dname(m.d)}</button>`).join('')}</div>
- <div class="sum"><b>Prep path assigned to everyone going</b><dl><dt>Before</dt><dd>Exchanging meishi · Self-introduction · Reading the air</dd><dt>On the day</dt><dd>Bring 100+ business cards; one person notes every contact</dd><dt>After</dt><dd>Thank-you emails within 48 hours (the concierge drafts them)</dd></dl></div>
+ <label>How do you want to go?</label><div class="seg2" role="group" aria-label="Group type" style="margin-top:6px"><button data-tgrp="private" aria-pressed="true">Private group · just your team</button><button data-tgrp="open" aria-pressed="false">Join an open group · lower cost</button></div>
+ ${ev.go?`<div class="sum"><b>Best way to get there</b><p style="margin:6px 0 0">${esc(ev.go)}</p><p class="note" style="text-align:left;margin:6px 0 0">${esc(ev.goT||'')}</p></div>`:''}
+ <div class="sum"><b>Prep path assigned to everyone going</b><dl><dt>Before</dt><dd>${esc((ev.lessons||['Exchanging meishi','Self-introduction']).join(' · '))}</dd><dt>On the day</dt><dd>Bring 100+ business cards; one person notes every contact</dd><dt>After</dt><dd>Thank-you emails within 48 hours (the concierge drafts them)</dd></dl></div>
  <div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="tripok" data-i="${i}">Create trip</button></div>`);
 }
 
@@ -1475,7 +1509,7 @@ function markUnit(u){
 const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><span class="lno">Lesson ${lessonNo(v[0])}</span><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
-let langPicked=false, rolePicked=false, product=null, memNew=false;
+let langPicked=false, rolePicked=false, product=null, memNew=false, intent=null;
 let introH=0, introTick=false;
 function introMeasure(){ const h=$('#ihero'); introH=h?h.offsetHeight-innerHeight:0; }
 function introPaint(){
@@ -1501,7 +1535,10 @@ function paintLogin(){
  $('#ilangs').innerHTML = LANGS.map(([k,n])=>`<button class="ilang" data-ilang="${k}" aria-pressed="${langPicked&&k===lang}" lang="${k}"><b>${HI[k]||n}</b><span>${n}</span></button>`).join('');
  const ln=LANGS.find(l=>l[0]===lang); $('#langnow').textContent = ln?ln[1]:''; $('#chlang').textContent = ({en:'Change language',es:'Cambiar idioma',ja:'言語を変更',hi:'भाषा बदलें'})[lang]||'Change language';
  $('#iprod').hidden = !langPicked;
- $('#iprods').innerHTML = [['etiquette','礼','pEtT','pEtD'],['launch','⛩','pLaT','pLaD']].map(([k,ic,tt,dd])=>`<button class="iprod ${k}" data-iprod="${k}" aria-pressed="${product===k}"><span class="ipk" aria-hidden="true">${ic}</span><b>${t(tt)}</b><span class="ipd">${t(dd)}</span></button>`).join('');
+ $('#iints').innerHTML = [['work','inWork','inWorkD'],['start','inStart','inStartD'],['both','inBoth','inBothD']].map(([k,tt,dd])=>`<button class="iint" data-iint="${k}" aria-pressed="${intent===k}"><b>${t(tt)}</b><span>${t(dd)}</span></button>`).join('');
+ $('#iprodwrap').hidden = !intent;
+ const recP = intent==='work'?['etiquette']:intent==='start'?['launch']:intent==='both'?['launch','etiquette']:[];
+ $('#iprods').innerHTML = [['etiquette','礼','pEtT','pEtD'],['launch','⛩','pLaT','pLaD']].sort((x,y)=>recP.indexOf(y[0])-recP.indexOf(x[0])||0).sort((x,y)=>(recP.includes(y[0])?1:0)-(recP.includes(x[0])?1:0)).map(([k,ic,tt,dd])=>`<button class="iprod ${k}${recP.includes(k)?' rec':''}" data-iprod="${k}" aria-pressed="${product===k}">${recP.includes(k)?`<span class="irec">${t('recFor')}</span>`:''}<span class="ipk" aria-hidden="true">${ic}</span><b>${t(tt)}</b><span class="ipd">${t(dd)}</span></button>`).join('');
  $('#ilogin').hidden = !(langPicked && product);
  $('#mlang').innerHTML = LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -1557,15 +1594,14 @@ function paintOb(){
 }
 
 /* ---------- app ---------- */
-const NAV = { manager:[['home','⌂','dash'],['team','◎','team'],['library','▤','library'],['talent','✦','talent'],['roadmap','⛩','roadmap'],['experts','⌖','experts'],['concierge','✉','concierge'],['cases','▣','cases'],['docs','▦','docs'],['brand','◇','brand']], worker:[['home','⌂','home'],['library','▤','library'],['progress','★','progress']], lead:[['home','⌂','home'],['myteam','◎','myteam'],['library','▤','library'],['progress','★','progress']] };
+const NAV = { manager:[['home','⌂','dash'],['team','◎','team'],['library','▤','library'],['roadmap','⛩','roadmap'],['experts','⌖','experts'],['concierge','✉','concierge'],['cases','▣','cases'],['docs','▦','docs'],['brand','◇','brand']], worker:[['home','⌂','home'],['library','▤','library'],['progress','★','progress']], lead:[['home','⌂','home'],['myteam','◎','myteam'],['library','▤','library'],['progress','★','progress']] };
 /* Etiquette and Launch are separate products: each has its own sign-up, navigation and plan */
 const HUBS = {
- etiquette:{k:'etiquette',ic:'礼',d:'Train your team in Japanese business etiquette',pages:[['home','⌂','overview'],['team','◎','team'],['plan','☑','plan'],['library','▤','library'],['events','◷','events'],['trips','✈','trips']]},
- launch:{k:'launch',ic:'⛩',d:'Set up your company, visa and licences',pages:[['launchhome','⌂','overview'],['roadmap','☰','roadmap'],['experts','⌖','experts'],['docs','▦','docs'],['cases','▣','cases'],['concierge','✉','concierge'],['talent','✦','candidates'],['intros','✉','intros']]},
- talent:{k:'talent',ic:'✦',d:'Find and hire bilingual people',pages:[['talent','✦','candidates'],['intros','✉','intros']]},
+ etiquette:{k:'etiquette',ic:'礼',d:'Train your team in Japanese business etiquette',pages:[['home','⌂','overview'],['team','◎','team'],['plan','☑','plan'],['library','▤','library'],['events','◷','events'],['trips','✈','trips'],['teachers','✎','teachers']]},
+ launch:{k:'launch',ic:'⛩',d:'Set up your company, visa and licences',pages:[['launchhome','⌂','overview'],['roadmap','☰','roadmap'],['experts','⌖','experts'],['docs','▦','docs'],['cases','▣','cases'],['concierge','✉','concierge']]},
  network:{k:'network',ic:'◷',d:'Seminars, tech events and team immersion trips',pages:[['events','◷','events'],['places','⌂','places'],['trips','✈','trips']]}
 };
-const PAGEHUB = {office:'launch',home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',events:'etiquette',places:'etiquette',trips:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch',talent:'launch',intros:'launch'};
+const PAGEHUB = {office:'launch',home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',events:'etiquette',teachers:'etiquette',places:'etiquette',trips:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch'};
 const evSwitch = cur => `<div class="seg2 evsw" role="group" aria-label="Events and immersion trips"><button data-page="events" aria-pressed="${cur==='events'}">${t('events')}</button><button data-page="trips" aria-pressed="${cur==='trips'}">${t('trips')}${TRIPS.length?` · ${TRIPS.length}`:''}</button></div>`;
 const homePage = () => role!=='manager' ? 'home' : product==='launch' ? 'launchhome' : 'home';
 const INTROS = [];
@@ -1885,7 +1921,7 @@ const views = {
   const filtering = catF!=='all'||(!mine&&depF!=='all')||!!q;
   const ord = lessonOrder(), num = id => { const i=ord.indexOf(id); return i<0?999:i; };
   const list = pool.filter(v=>(catF==='all'||v[1]===catF)&&(mine||depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&matchQ(lessonText(v), q)).sort((a,b)=>num(a[0])-num(b[0]));
-  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>
+  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>${role==='manager'?`<button class="card tchlink" data-page="teachers"><span class="pic" aria-hidden="true">✎</span><span class="grow"><b>Language teachers</b><span>Business Japanese teachers for your team · free to use</span></span><span aria-hidden="true">›</span></button>`:''}
   ${mine?`<div class="seg2 libtabs" role="tablist"><button role="tab" data-libtab="mine" aria-pressed="${libTab==='mine'}">For you · ${forMe.length}</button><button role="tab" data-libtab="all" aria-pressed="${libTab==='all'}">All lessons · ${base.length}</button></div>`:''}
   <div class="filters"><input class="search" id="q" type="search" placeholder="Search lessons: bowing, business cards, email…" value="${esc(q)}" aria-label="Search lessons">${mine?'':`<select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>`}</div>
   <div class="cats" role="group" aria-label="Topics"><button class="chip" data-cat="all" aria-pressed="${catF==='all'}">All topics</button>${CATS.filter(c=>pool.some(v=>v[1]===c[0])).map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${catF===c[0]}">${c[1]}</button>`).join('')}</div>
@@ -1924,7 +1960,7 @@ const views = {
    ['etiquette',`${prog}% team progress`,risk?`${risk} person needs a follow-up`:'Everyone on track',risk?'t-shu':'t-ok','Open Etiquette'],
    ['launch',`Step ${Math.min(done+1,ROAD.length)} of ${ROAD.length}`,n>=0?'Next: '+ROAD[n].t:'Every step done','t-ai','Open Launch']
   ].filter(c=>CO.goals.includes(c[0]));
-  const X=['talent','network'].filter(k=>CO.goals.includes(k));
+  const X=['network'].filter(k=>CO.goals.includes(k));
   return `<div class="choose"><p class="eyebrow">Good morning, ${esc(CO.first)}</p><h1>What do you want to work on?</h1><p class="sub">${esc(CO.name)} · two products, each with its own plan. Tap the WaWay logo any time to come back here.</p>
   ${howCard('hub')}
   <div class="prodgrid">${P.map(([k,st,nx,tg,cta])=>`<button class="prod" data-hub="${k}"><span class="pimgw">${img(PH(HUBIMG[k]))}<span class="pk" aria-hidden="true">${HUBS[k].ic}</span></span><span class="pb"><span class="plan">${k==='launch'?'Launch '+tierName(PLAN.launch):SEATS+' seats · yearly'}</span><h2>${t(k)}</h2><span class="pd">${HUBS[k].d}</span><span class="pst"><b>${esc(st)}</b><span class="tag ${tg}">${esc(nx)}</span></span><span class="btn pcta">${cta} →</span></span></button>`).join('')}</div>
@@ -2107,10 +2143,19 @@ const views = {
  },
 
  events(){
-  return `<div class="head"><div><h1>Events &amp; immersion</h1><p>Seminars, tech events and meetups in Japan, picked for your departments. Take your team for a business immersion.</p></div></div>${evSwitch('events')}
+  return `<div class="head"><div><h1>Events &amp; immersion</h1><p>Etiquette workshops and immersion trips where your team practises what it learns.</p></div></div>${evSwitch('events')}
   ${geoMap([...new Map(NETEVENTS.map((e,i)=>[EVLOC(e.where),{id:EVLOC(e.where),n:e.where+' · '+NETEVENTS.filter(x=>EVLOC(x.where)===EVLOC(e.where)).map(x=>x.n).join(', '),t:'ev'}])).values()].filter(x=>x.id),id=>{const i=NETEVENTS.findIndex(e=>EVLOC(e.where)===id); const el=document.getElementById('ec-'+i); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1400);} })}
-  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc" id="ec-${i}"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:var(--fs-xl);font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p><div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan team immersion</button><button class="btn sec sm" data-act="askc" data-q="${esc('How should my team prepare to network at '+e.n+' in Japan? Give a short checklist.')}">How to prepare</button></div>${e.real?'':'<p class="note">Sample event for the prototype.</p>'}</div>`;}).join('')}</div>
-  <p class="note">Recurring events; dates, venues and languages change every year. Check each official website before you plan.</p>`;
+  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc" id="ec-${i}"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:var(--fs-xl);font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p>${e.goT?`<p class="evgo"><b>Getting there</b> ${esc(e.goT)}</p>`:''}<div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan for my team</button></div></div>`;}).join('')}</div>
+  <p class="note">Sample events for the prototype. Dates, prices and partners are still to be confirmed.</p>`;
+ },
+ teachers(){
+  const L=TEACHERS.filter(x=>tchF==='all'||(tchF==='online'?/Online/.test(x.fmt):/person/.test(x.fmt)));
+  return `<div class="head"><div><h1>Language teachers</h1><p>Business Japanese teachers for your team. Free to use: you pay only the teacher’s lesson price.</p></div></div>
+  <div class="seg2" role="group" aria-label="Lesson format" style="margin-bottom:16px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px">${[['all','All'],['online','Online'],['person','In person']].map(([k,l])=>`<button data-tch="${k}" aria-pressed="${tchF===k}">${l}</button>`).join('')}</div>
+  <div class="grid g2">${L.map(x=>{const k=TEACHERS.indexOf(x);return `<div class="card tch"><div style="display:flex;gap:12px;align-items:center"><span class="av">${esc(x.i)}</span><div class="grow"><b style="font-size:var(--fs-lg)">${esc(x.n)}</b><span class="esub" style="display:block">${esc(x.focus)}</span></div></div>
+   <dl class="tchd"><div><dt>Level</dt><dd>${esc(x.lv)}</dd></div><div><dt>Also speaks</dt><dd>${x.sp.map(esc).join(', ')}</dd></div><div><dt>Format</dt><dd>${esc(x.fmt)}${x.area!=='Online'?' · '+esc(x.area):''}</dd></div><div><dt>Price</dt><dd>¥${x.price.toLocaleString('en')} / 50 min</dd></div></dl>
+   <button class="btn sm full" data-act="tchreq" data-i="${k}">Request a trial lesson</button></div>`;}).join('')}</div>
+  <p class="note">Sample teachers for the prototype. WaWay is paid by the teachers, never by your company.</p>`;
  },
  places(){
   return `<div class="head"><div><h1>${t('places')}</h1><p>Innovation hubs and spaces where founders meet, work and find events.</p></div></div>
@@ -2121,7 +2166,7 @@ const views = {
  },
  trips(){
   return `<div class="head"><div><h1>${t('trips')}</h1><p>Events you are attending with your team, with prep lessons and follow-ups.</p></div></div>${evSwitch('trips')}
-  ${TRIPS.length?`<div class="grid g2">${TRIPS.map(tr=>{const e=NETEVENTS[tr.ev];return `<div class="card"><b style="font-size:var(--fs-lg)">${esc(e.n)}</b><p class="note" style="margin:2px 0 10px">${esc(e.when)} · ${esc(e.where)}</p><div class="badges">${tr.who.map(k=>`<span class="tag t-ai">${esc(TEAM[k].n)}</span>`).join('')}</div><div class="tl" style="margin-top:12px"><div><time>Before</time>Prep path assigned · added to calendars</div><div><time>On the day</time>Meishi, contact notes</div><div><time>After</time>Thank-you emails within 48 h</div></div></div>`;}).join('')}</div>`:`<div class="card empty" style="padding:32px"><b style="color:var(--ink)">No trips yet</b><p>Open Events and choose “Plan team immersion”.</p><button class="btn" data-page="events">${t('events')}</button></div>`}`;
+  ${TRIPS.length?`<div class="grid g2">${TRIPS.map(tr=>{const e=NETEVENTS[tr.ev];return `<div class="card"><b style="font-size:var(--fs-lg)">${esc(e.n)}</b><p class="note" style="margin:2px 0 10px">${esc(e.when)} · ${esc(e.where)} · ${tr.grp==='open'?'Open group':'Private group'}</p>${e.go?`<p class="evgo"><b>Getting there</b> ${esc(e.go)}</p>`:''}<div class="badges">${tr.who.map(k=>`<span class="tag t-ai">${esc(TEAM[k].n)}</span>`).join('')}</div><div class="tl" style="margin-top:12px"><div><time>Before</time>Prep path assigned · added to calendars</div><div><time>On the day</time>Meishi, contact notes</div><div><time>After</time>Thank-you emails within 48 h</div></div></div>`;}).join('')}</div>`:`<div class="card empty" style="padding:32px"><b style="color:var(--ink)">No trips yet</b><p>Open Events and choose “Plan for my team”.</p><button class="btn" data-page="events">${t('events')}</button></div>`}`;
  },
  plan(){
   planSeen=true;
@@ -2186,8 +2231,8 @@ const views = {
 
 
 const GEOPTS = {pl0:{lat:35.6672,lng:139.7497},pl1:{lat:35.6585,lng:139.7024},pl2:{lat:35.6858,lng:139.7660},pl3:{lat:35.6748,lng:139.7625},
- ev_bigsight:{lat:35.6298,lng:139.7942},ev_makuhari:{lat:35.6480,lng:140.0346},ev_kyoto:{lat:35.0128,lng:135.7836},ev_shibuya:{lat:35.6580,lng:139.7016}};
-const EVLOC = w => /Big Sight/.test(w)?'ev_bigsight':/Makuhari/.test(w)?'ev_makuhari':/Kyoto/.test(w)?'ev_kyoto':/Shibuya/.test(w)?'ev_shibuya':null;
+ ev_bigsight:{lat:35.6298,lng:139.7942},ev_makuhari:{lat:35.6480,lng:140.0346},ev_kyoto:{lat:35.0128,lng:135.7836},ev_shibuya:{lat:35.6580,lng:139.7016},ev_maru:{lat:35.6812,lng:139.7671},ev_shinbashi:{lat:35.6663,lng:139.7583},ev_kamakura:{lat:35.3192,lng:139.5467},ev_hakone:{lat:35.2329,lng:139.1069}};
+const EVLOC = w => /Big Sight/.test(w)?'ev_bigsight':/Makuhari/.test(w)?'ev_makuhari':/Kyoto/.test(w)?'ev_kyoto':/Shibuya/.test(w)?'ev_shibuya':/Marunouchi/.test(w)?'ev_maru':/Shinbashi/.test(w)?'ev_shinbashi':/Kamakura/.test(w)?'ev_kamakura':/Hakone/.test(w)?'ev_hakone':null;
 function geoMap(list,pick,h=320){
  if(!(window.WA&&WA.maps)) return '';
  window._mapList=list; window._mapPick=pick;
@@ -2598,7 +2643,8 @@ function animateView(){
 /* Browser and phone back work inside the app; returning to a list restores where you were */
 const scrollMem = {}, navStack = [];
 function startNav(){ navStack.length=0; navStack.push(page); try{ history.replaceState({p:page,i:1},''); }catch(e){} }
-function go(p){ if(p!=='plan') planDept=null;
+const GONE = {talent:'launchhome',intros:'launchhome'};
+function go(p){ if(GONE[p]) p=GONE[p]; if(p!=='plan') planDept=null;
  if(stage!=='app'){ page=p; render(); window.scrollTo(0,0); return; }
  if(navStack.length>1 && navStack[navStack.length-2]===p){ history.back(); return; }
  scrollMem[page]=window.scrollY; page=p; navStack.push(p);
@@ -2712,6 +2758,8 @@ document.addEventListener('click', e=>{
  if(d.subiz){ su.biz=d.subiz; su.industry=bizBy(d.subiz)[2]; paintSignup(); return; }
  if(d.sudept){ const k=d.sudept; su.depts=su.depts.includes(k)?su.depts.filter(x=>x!==k):[...su.depts,k]; paintSignup(); return; }
  if(d.sugoal){ const k=d.sugoal; su.goals=su.goals.includes(k)?su.goals.filter(x=>x!==k):[...su.goals,k]; paintSignup(); return; }
+ if(d.tch){ tchF=d.tch; render(); return; }
+ if(d.tgrp){ document.querySelectorAll('#mbox [data-tgrp]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
  if(d.trip!==undefined){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'); return; }
  if(d.req){ const [dd,id,v]=d.req.split('|'); if(v==='1') REQ[dd].add(id); else REQ[dd].delete(id); if(LIVE()) WA.saveRequired(REQ).catch(e=>toast(e.message)); render(); return; }
  if(d.hub){ const h=HUBS[d.hub]; go(h.pages[0][0]); return; }
@@ -2722,6 +2770,7 @@ document.addEventListener('click', e=>{
  if(d.mode){ bookMode=d.mode; render(); return; }
  if(d.bslot){ bookSlot=d.bslot; render(); return; }
  if(d.ilang){ lang=d.ilang; langPicked=true; render(); const el=$('#iprod'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
+ if(d.iint){ intent=d.iint; render(); const el=$('#iprodwrap'); if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})); return; }
  if(d.iprod){ product=d.iprod; if(product==='launch'){ role='manager'; rolePicked=true; auth='signup'; } else { rolePicked=false; auth='login'; } render(); const el=$('#ilogin'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
  if(d.lang){ lang=d.lang; render(); return; }
  if(d.auth){ if(role!=='manager'&&window.WA&&WA.on){ memNew=d.auth==='signup'; paintLogin(); $('#pw0').value=''; return; } auth=d.auth; paintLogin(); return; }
@@ -2798,8 +2847,10 @@ document.addEventListener('click', e=>{
   case 'sunext': if(suStep<suFlow().length-1){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
   case 'suback': if(suStep>0){ suStep--; paintSignup(); } else { stage='login'; render(); } break;
   case 'invadd': invites.push({n:'',e:'',d:su.depts[0]||'sales',r:'Member'}); paintSignup(); break;
+  case 'tchreq': { const x=TEACHERS[+d.i]; openModal(`<h2 style="font-size:var(--fs-xl)">Trial lesson with ${esc(x.n)}</h2><p class="note" style="text-align:left;margin:4px 0 12px">${esc(x.focus)} · ¥${x.price.toLocaleString('en')} / 50 min, paid to the teacher</p><label>Who is it for?</label><div class="opts" style="margin-top:6px">${TEAM.map((m,k)=>`<button class="opt multi" data-trip="${k}" aria-pressed="false">${esc(m.n)} · ${dname(m.d)}</button>`).join('')}</div><label class="fl" for="tchnote">Anything the teacher should know?</label><textarea class="inp" id="tchnote" rows="2" maxlength="300" placeholder="For example: weekday mornings, focus on client calls"></textarea><div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="tchok" data-i="${d.i}">Send request</button></div>`); break; }
+  case 'tchok': { const who=[...document.querySelectorAll('#mbox [data-trip][aria-pressed=true]')]; if(!who.length){ toast('Choose at least one person'); break; } closeModal(); toast(`Request saved for ${TEACHERS[+d.i].n}. In this prototype the teacher is not contacted yet.`); break; }
   case 'tripnew': tripModal(+d.i); break;
-  case 'tripok': { const who=[...document.querySelectorAll('#mbox [data-trip][aria-pressed=true]')].map(x=>+x.dataset.trip); if(!who.length){ toast('Choose at least one person'); break; } TRIPS.push({ev:+d.i,who}); closeModal(); toast(`Trip created. Prep lessons assigned and added to ${who.length} calendar${who.length>1?'s':''} (demo)`); go('trips'); break; }
+  case 'tripok': { const who=[...document.querySelectorAll('#mbox [data-trip][aria-pressed=true]')].map(x=>+x.dataset.trip); if(!who.length){ toast('Choose at least one person'); break; } const gb=document.querySelector('#mbox [data-tgrp][aria-pressed=true]'); TRIPS.push({ev:+d.i,who,grp:gb?gb.dataset.tgrp:'private'}); closeModal(); toast(`Trip created. Prep lessons assigned and added to ${who.length} calendar${who.length>1?'s':''} (demo)`); go('trips'); break; }
   case 'inviteSave': { const n=$('#in_n').value.trim(), e=$('#in_e').value.trim(), dd=$('#in_d').value; if(!n||!/\S+@\S+\.\S+/.test(e)){ toast('Enter a name and a valid email'); break; } if(TEAM.some(x=>x.e.toLowerCase()===e.toLowerCase())){ toast('That email is already on your team'); break; } busy(b, WA.addMember({n,e,d:dd})).then(m=>{ TEAM.push({id:m.id,n,r:dname(dd),e,d:dd,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}); closeModal(); toast('Invite saved. Share the app link with '+e); render(); }).catch(x=>toast(x.message)); break; }
   case 'nearme': WA.locateMe().then(()=>{ toast('Sorted by distance from you'); render(); }).catch(e=>toast(e.message)); break;
   case 'clearf': catF='all'; lvlF='all'; depF='all'; q=''; render(); break;
