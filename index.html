@@ -1093,9 +1093,9 @@ html{hanging-punctuation:first allow-end}
 .dteamh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:32px 0 12px}
 .dteamh h2{font-size:var(--fs-lg);font-weight:600}.dteamh .badges{margin:0}
 .droster{padding:4px 24px}
-.drow{display:grid;grid-template-columns:40px minmax(160px,1.1fr) minmax(200px,2fr) 72px 128px;align-items:center;gap:16px;min-height:72px;border-top:1px solid var(--line)}
-.drow.dhead{min-height:40px;border-top:0;font-size:var(--fs-xs);font-weight:500;color:var(--soft)}.drow.dhead .dq{font-size:var(--fs-xs)}
-.drow .av{width:40px;height:40px;font-weight:600}
+.rrow{display:grid;grid-template-columns:40px minmax(160px,1.1fr) minmax(200px,2fr) 72px 128px;align-items:center;gap:16px;min-height:72px;border-top:1px solid var(--line)}
+.rrow.dhead{min-height:40px;border-top:0;font-size:var(--fs-xs);font-weight:500;color:var(--soft)}.rrow.dhead .dq{font-size:var(--fs-xs)}
+.rrow .av{width:40px;height:40px;font-weight:600}
 .dwho{display:flex;flex-direction:column;min-width:0}.dwho b{font-weight:600}.dwho span{font-size:var(--fs-sm);color:var(--soft)}
 .dprog{display:flex;align-items:center;gap:12px}.dprog .meter{flex:1;margin:0;height:6px}
 .dprog .meter i.risk{background:var(--shu)}.dprog .meter i.behind{background:var(--amb)}.dprog .meter i.invited{background:var(--line)}
@@ -1107,10 +1107,57 @@ html{hanging-punctuation:first allow-end}
 @media(max-width:760px){
  .dstats{grid-template-columns:1fr 1fr}.dfig.dlead,.dfig:nth-child(4){grid-column:1/-1}.dfig{padding:16px}.dfig b{font-size:26px}
  .droster{padding:4px 16px}
- .drow{grid-template-columns:40px 1fr auto;grid-template-areas:"av who st" "av prog prog";gap:4px 12px;padding:12px 0}
- .drow.dhead{display:none}.drow .av{grid-area:av;align-self:start}.dwho{grid-area:who}.dprog{grid-area:prog}.dst{grid-area:st;align-self:start}.drow .dq{display:none}
+ .rrow{grid-template-columns:40px 1fr auto;grid-template-areas:"av who st" "av prog prog";gap:4px 12px;padding:12px 0}
+ .rrow.dhead{display:none}.rrow .av{grid-area:av;align-self:start}.dwho{grid-area:who}.dprog{grid-area:prog}.dst{grid-area:st;align-self:start}.rrow .dq{display:none}
  .dsteps li .btn{margin-left:40px}
 }
+
+/* ---- impeccable polish pass ---- */
+/* F4 no shouting labels: whatever label is left reads as a quiet sub-heading */
+.eyebrow{text-transform:none;letter-spacing:0;font-size:var(--fs-sm);font-weight:600;color:var(--ink);margin:16px 0 8px}
+.vc .bd .lno,.tier .tname,.pb .plan,.irec,.osec,.otag,.comis span,.nextc .meta,.scrollcue{text-transform:none!important;letter-spacing:0!important}
+.comis span{font-size:var(--fs-sm);font-weight:600;color:var(--soft)}
+/* F1 calm cards instead of navy banners; F8 navy is the primary everywhere */
+.lnext{padding:24px;margin-bottom:8px}
+.lnext h2{font-size:var(--fs-xl);font-weight:600;letter-spacing:-.01em;margin:4px 0 6px}
+.lnext .lsub{margin:0;color:var(--soft);max-width:68ch}
+.lnext .heroacts{margin-top:16px}
+.lprog{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:var(--fs-sm);color:var(--soft)}.lprog .meter{flex:1;margin:0;height:6px}
+.lnext .stages{list-style:none;margin:0 0 20px;padding:0;display:flex;gap:4px}
+.lnext .sg::before{background:var(--line)}.lnext .sg.done::before,.lnext .sg.cur::before{background:var(--ai)}
+.lnext .sg i{background:var(--paper);border:1px solid var(--line);color:var(--soft);font-weight:600;box-shadow:none}
+.lnext .sg i .ico{width:16px;height:16px}
+.lnext .sg.done i{background:var(--ai);border-color:var(--ai);color:#fff}
+.lnext .sg.cur i{background:var(--paper);border:2px solid var(--ai);color:var(--ai);box-shadow:none}
+.lnext .sg em{color:var(--soft)}.lnext .sg.cur em{color:var(--ink);font-weight:600}
+@media(max-width:640px){.lnext .sg em{display:none}.lnext .sg.cur em{display:block;white-space:nowrap}}
+.cont{background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none!important;border-radius:16px}
+.cont:hover{transform:none;border-color:var(--ai)}
+.cimg2{background:var(--aiPale)}
+.cb{gap:6px}.cb b{font-size:var(--fs-xl);font-weight:600;letter-spacing:-.01em;line-height:1.25}.cb .note{color:var(--soft)!important}
+.cb .btn{align-self:flex-start;margin-top:10px;box-shadow:none!important}
+/* F6 and the craft floor: no bars down one side of a box */
+.alert{border:1px solid #EBC3B9;border-left-width:1px;border-radius:14px}
+.qscene{border:1px solid var(--line);border-left-width:1px}
+.rdet{border-left:1px solid var(--line)}
+.holwarn{border:1px solid #EBC3B9;border-left-width:1px}
+.mis{border-left:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.nextc{border-left:1px solid var(--line)}.nextc b{font-weight:600}
+.tmc.risk,.tmc.behind{box-shadow:none}.tmc.risk{border-color:#EBC3B9}
+.cocard{border-left:1px solid var(--line)}
+.twhy{background:none;padding:0;color:var(--shuText)}
+.dstats.teq{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.dstats.teq{grid-template-columns:1fr 1fr}.dstats.teq .dfig:nth-child(4){grid-column:auto}}
+/* F5 line icons inside content */
+.pic .ico,.tic .ico,.morei .ico{width:20px;height:20px}
+.tile .tic{font-weight:400}
+/* F9 lessons: the two promo cards sit after the lessons */
+.libmore{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;margin-top:24px}
+.libmore .tchlink{margin:0}
+/* F11 compose row keeps room for typing */
+.spk{min-height:32px;padding-inline:8px!important;margin-left:auto;text-decoration:none!important}
+/* F16 the learner path keeps its playful nodes but stops looping */
+.bubble{animation-iteration-count:3!important}.node.cur{animation-iteration-count:3!important}
 </style>
 
 <div class="app" id="app">
@@ -1647,7 +1694,7 @@ function unitCheckModal(ui){
 function markUnit(u){
  const k=ucKey(u); watched.add(k); if(LIVE()) once('done:'+k, ()=>WA.saveProgress(k)).catch(()=>{});
 }
-const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><span class="lno">Lesson ${lessonNo(v[0])}</span><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
+const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><b>${esc(v[2])}</b><span>Lesson ${lessonNo(v[0])} · ${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
 let langPicked=false, rolePicked=false, product=null, memNew=false, intent=null;
@@ -1746,7 +1793,8 @@ const PAGEHUB = {office:'launch',home:'etiquette',team:'etiquette',library:'etiq
 const evSwitch = cur => `<div class="seg2 evsw" role="group" aria-label="Events and immersion trips"><button data-page="events" aria-pressed="${cur==='events'}">${t('events')}</button><button data-page="trips" aria-pressed="${cur==='trips'}">${t('trips')}${TRIPS.length?` · ${TRIPS.length}`:''}</button></div>`;
 const HANKO = '<span class="hanko-s" role="img" aria-label="Done">済</span>';
 const NAVSVG = {"home": `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>`, "team": `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`, "plan": `<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>`, "library": `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>`, "sim": `<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>`, "events": `<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>`, "trips": `<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>`, "teachers": `<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>`, "progress": `<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>`, "roadmap": `<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15M9 3.236v15"/>`, "experts": `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`, "docs": `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/>`, "cases": `<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`, "concierge": `<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>`, "brand": `<path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0z"/>`, "places": `<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>`, "more": `<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>`};
-const NAVALIAS = {launchhome:'home',myteam:'team'};
+Object.assign(NAVSVG,{mic:`<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>`,bell:`<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>`,card:`<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>`,receipt:`<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>`,check:`<path d="M20 6 9 17l-5-5"/>`,plus:`<path d="M5 12h14"/><path d="M12 5v14"/>`});
+const NAVALIAS = {launchhome:'home',myteam:'team',loc:'places',notif:'bell'};
 const navIco = (id,fb) => { const d=NAVSVG[NAVALIAS[id]||id]; return d?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`:`<i aria-hidden="true">${fb}</i>`; };
 const homePage = () => role!=='manager' ? 'home' : product==='launch' ? 'launchhome' : 'home';
 const INTROS = [];
@@ -1776,8 +1824,7 @@ function nav(){
  $('#app').classList.toggle('noside', !list.length);
  $('#side').innerHTML = list.length ? `${prod?`<div class="prodname"><span class="prodic" aria-hidden="true">${HUBS[hub].ic}</span><div><b>${t(hub)}</b><span>${HUBS[hub].d}</span></div></div>`:`<div class="prodname"><span class="prodic" aria-hidden="true">礼</span><div><b>${esc(TEAM[meIdx()].n.split(' ')[0])}’s learning</b><span>${dname(TEAM[meIdx()].d)} · ${esc(CO.short||CO.name)}</span></div></div>`}<div class="navlist">${list.map(btn).join('')}</div>` : '';
  const mbtn = ([id,ic,k]) => `<button class="nav" data-page="${id}" ${cur(id)?'aria-current="page"':''}>${navIco(id,ic)}<span>${k==='plan'?'Plan':lbl(k)}</span></button>`;
- const mob = hub==='etiquette' ? [...list.slice(0,4).map(mbtn), `<button class="nav" data-page="events" ${['events','trips'].includes(page)?'aria-current="page"':''}>${navIco('events','◷')}<span>Events</span></button>`]
-  : list.length>5 ? [...list.slice(0,4).map(mbtn), `<button class="nav" data-act="more" ${list.slice(4).some(x=>cur(x[0]))?'aria-current="page"':''}>${navIco('more','⋯')}<span>More</span></button>`] : list.map(mbtn);
+ const mob = list.length>5 ? [...list.slice(0,4).map(mbtn), `<button class="nav" data-act="more" ${list.slice(4).some(x=>cur(x[0]))?'aria-current="page"':''}>${navIco('more','⋯')}<span>More</span></button>`] : list.map(mbtn);
  $('#mhub').innerHTML = '';
  $('#tabbar').innerHTML = `<span class="tabpill" aria-hidden="true"></span>`+mob.join(''); placePill();
  $('#crumb').innerHTML = '';
@@ -1803,7 +1850,7 @@ const PERMS = [
 function paintPerm(){
  $('#obox').innerHTML = `<div class="logo" style="width:120px" aria-hidden="true"></div>
  <h1 class="qh" style="text-align:center;margin-top:16px">${t('permT')}</h1><p class="lead" style="margin-top:6px">${t('permD')}</p>
- <div class="grid" style="gap:10px">${PERMS.map(([k,ic,tt,dd])=>`<div class="card perm"><span class="pic" aria-hidden="true">${ic}</span><div class="grow"><b>${t(tt)}</b><span>${t(dd)}</span></div><div class="pbtns">${perms[k]===null?`<button class="btn sm" data-perm="${k}" data-v="1">${t('allow')}</button><button class="btn txt sm" data-perm="${k}" data-v="0">${t('notNow')}</button>`:`<span class="tag ${perms[k]?'t-ok':'t-amb'}">${perms[k]?t('allowed'):t('off')}</span><button class="btn txt sm" data-perm="${k}" data-v="">${t('change')}</button>`}</div></div>`).join('')}</div>
+ <div class="grid" style="gap:10px">${PERMS.map(([k,ic,tt,dd])=>`<div class="card perm"><span class="pic">${navIco(k,ic)}</span><div class="grow"><b>${t(tt)}</b><span>${t(dd)}</span></div><div class="pbtns">${perms[k]===null?`<button class="btn sm" data-perm="${k}" data-v="1">${t('allow')}</button><button class="btn txt sm" data-perm="${k}" data-v="0">${t('notNow')}</button>`:`<span class="tag ${perms[k]?'t-ok':'t-amb'}">${perms[k]?t('allowed'):t('off')}</span><button class="btn txt sm" data-perm="${k}" data-v="">${t('change')}</button>`}</div></div>`).join('')}</div>
  <button class="btn full" data-act="permdone">${t('continue')}</button>
  <p class="priv"><span aria-hidden="true">🔒</span>${t('permPriv')}</p>`;
 }
@@ -1945,8 +1992,8 @@ const LESSONS = {
 const views = {
  settings(){
   const me = role==='manager' ? {n:CO.me, e:CO.email, sub:CO.role+' · '+CO.name} : (()=>{const m=TEAM[meIdx()]; return {n:m.n, e:m.e, sub:dname(m.d)+(role==='lead'?' lead':'')+' · '+CO.name};})();
-  const permRow = ([k,ic,tt,dd]) => `<div class="drow"><span class="pic" aria-hidden="true">${ic}</span><div class="grow"><b>${t(tt)}</b><span>${t(dd)}</span></div>${perms[k]===true?`<span class="tag t-ok">${t('allowed')}</span>`:`<button class="btn sec sm" data-perm="${k}" data-v="1">${t('allow')}</button>`}</div>`;
-  const st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Retention risk','t-shu'],invited:['Invite sent','t-ai']};
+  const permRow = ([k,ic,tt,dd]) => `<div class="drow"><span class="pic">${navIco(k,ic)}</span><div class="grow"><b>${t(tt)}</b><span>${t(dd)}</span></div>${perms[k]===true?`<span class="tag t-ok">${t('allowed')}</span>`:`<button class="btn sec sm" data-perm="${k}" data-v="1">${t('allow')}</button>`}</div>`;
+  const st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Needs a talk','t-shu'],invited:['Invite sent','t-ai']};
   return `<div class="head"><div><h1>${t('settings')}</h1><p>${esc(me.n)} · ${esc(me.sub)}</p></div></div>
   <div class="setgrid">
   <section class="card"><h3>Account</h3>
@@ -1967,8 +2014,8 @@ const views = {
   </section>`}
   <section class="card setwide" id="launchplan"><h3><span class="prodic" aria-hidden="true">⛩</span>Launch plan</h3><p class="note" style="margin-top:0">Company, visa and licences.</p>${tierCards()}</section>`:''}
   <section class="card"><h3>Billing</h3>
-   <div class="drow"><span class="pic" aria-hidden="true">💳</span><div class="grow"><b>Payment method</b><span>No card added yet.</span></div><button class="btn sm" data-act="paymethod">Add payment method</button></div>
-   <div class="drow"><span class="pic" aria-hidden="true">🧾</span><div class="grow"><b>Invoices</b><span>Invoices with your company name and tax details.</span></div></div>
+   <div class="drow"><span class="pic">${navIco('card','')}</span><div class="grow"><b>Payment method</b><span>No card added yet.</span></div><button class="btn sm" data-act="paymethod">Add payment method</button></div>
+   <div class="drow"><span class="pic">${navIco('receipt','')}</span><div class="grow"><b>Invoices</b><span>Invoices with your company name and tax details.</span></div></div>
    <p class="note">Payments will be processed by Stripe. WaWay never stores card numbers. Demo: changing plans takes no payment.</p>
   </section>
   ${product==='launch'?'':`<section class="card setwide"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Employees</h3><span class="tag t-ai">${TEAM.length} of ${SEATS} seats</span></div>
@@ -2006,14 +2053,14 @@ const views = {
    ${howCard('worker')}
    ${coCard()}
    ${myCV().length?`<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 6px">From ${esc(CO.name||'your company')}</h3>${cvList(myCV(),false)}</div>`:''}
-   ${next?`<button class="cont" data-vid="${next[0]}"><span class="cimg2">${img(lessonImg(next))}</span><span class="cb"><span class="eyebrow">${isReq?`Required · lesson ${rq.indexOf(next)+1} of ${rq.length}`:'Up next'} · ${next[3]} min</span><b>${esc(next[2])}</b><span class="note" style="margin:0">${esc(cat(next[1])[1])}</span><span class="btn big">▶ Continue</span></span></button>`:''}
+   ${next?`<button class="cont" data-vid="${next[0]}"><span class="cimg2">${img(lessonImg(next))}</span><span class="cb"><b>${esc(next[2])}</b><span class="note" style="margin:0">${isReq?`Required lesson ${rq.indexOf(next)+1} of ${rq.length}`:'Up next'} · ${next[3]} min · ${esc(cat(next[1])[1])}</span><span class="btn">Continue</span></span></button>`:''}
    <div class="card" style="margin-top:16px"><div class="rqh"><h3 style="margin:0">Your required lessons</h3><span class="tag ${rqd===rq.length?'t-ok':'t-amb'}">${rqd}/${rq.length} done</span></div><div class="meter" style="margin:8px 0 6px"><i style="width:${rq.length?rqd/rq.length*100:0}%;background:${rqd===rq.length?'var(--ok)':'var(--ai)'}"></i></div>
    <ol class="rqlist">${rq.map((v,i)=>{const d=watched.has(v[0]), nx=v===next; return `<li><button class="rqi ${d?'done':''} ${nx?'nx':''}" data-vid="${v[0]}"><span class="n" aria-hidden="true">${d?'✓':i+1}</span><span class="grow"><b>${esc(v[2])}</b><span>${v[3]} min · ${esc(cat(v[1])[1])}</span></span><span class="go">${d?'Review':nx?'Start':'Open'}</span></button></li>`;}).join('')}</ol></div>
-   <button class="card tchlink" data-page="sim" style="margin-top:16px"><span class="pic" aria-hidden="true">◈</span><span class="grow"><b>Practise a real meeting · ${SIMMIN} min</b><span>${esc(SIMENV[me.d]?SIMENV[me.d][0]:'A client meeting')} with an AI partner${SIMBEST[me.d]!=null?` · your best: ${SIMBEST[me.d]}/100`:''}, then feedback on your mistakes.</span></span><span aria-hidden="true">›</span></button>
+   <button class="card tchlink" data-page="sim" style="margin-top:16px"><span class="pic">${navIco('sim','')}</span><span class="grow"><b>Practise a real meeting · ${SIMMIN} min</b><span>${esc(SIMENV[me.d]?SIMENV[me.d][0]:'A client meeting')} with an AI partner${SIMBEST[me.d]!=null?` · your best: ${SIMBEST[me.d]}/100`:''}, then feedback on your mistakes.</span></span><span aria-hidden="true">›</span></button>
    ${dv.length?`<h3 class="sech">More for ${dname(me.d)}</h3><div class="vgrid">${dv.map(card).join('')}</div>`:''}
    <button class="btn sec" data-page="library" style="margin-top:20px">Browse all lessons</button>`;
   }
-  if(!TEAM.length) return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette.</p></div></div>${howCard('etiquette')}<section class="hero"><p class="eyebrow">Step 1 of 3</p><h2>Invite your team</h2><p>Each person answers a few questions and gets the lessons for their department.</p><div class="heroacts"><button class="btn big" data-act="invite">Invite team member</button></div></section>`;
+  if(!TEAM.length) return `<div class="head"><div><h1>${t('etiquette')}</h1><p>How your team is learning Japanese business etiquette</p></div></div>${howCard('etiquette')}<section class="card dsetup"><div class="dsh"><h2>Invite your team</h2><span>Step 1 of 3</span></div><p class="note" style="margin:0 0 16px">Each person answers a few questions and gets the lessons for their department.</p><button class="btn" data-act="invite">Invite team member</button></section>`;
   const risk = TEAM.find(m=>m.s==='risk'), behind=TEAM.filter(m=>m.s==='behind'||m.s==='risk'), prog=Math.round(TEAM.reduce((a,m)=>a+m.p,0)/TEAM.length);
   const steps=[
    ['Invite your team',`${TEAM.length} people invited`,true,'invite','Invite more'],
@@ -2022,7 +2069,7 @@ const views = {
   ];
   const ci=steps.findIndex(x=>!x[2]);
   const onT=TEAM.filter(m=>m.s==='ok').length, qs=TEAM.filter(m=>m.q!=null), qavg=qs.length?Math.round(qs.reduce((a,m)=>a+m.q,0)/qs.length):null;
-  const STAT={ok:'On track',behind:'Behind',risk:'Needs a talk',invited:'Invited'};
+  const STAT={ok:'On track',behind:'Behind',risk:'Needs a talk',invited:'Invite sent'};
   const seen = l => /ago|today|yesterday/i.test(l) ? 'active '+l.toLowerCase() : l.charAt(0).toLowerCase()+l.slice(1);
   return `<div class="head"><div><h1>${esc(CO.name||'Your team')}</h1><p>How your team is learning Japanese business etiquette</p></div><div class="hbtns">${planChip('etiquette')}</div></div>
   ${howCard('etiquette')}
@@ -2037,27 +2084,27 @@ const views = {
   </section>
   ${risk?`<div class="dalert" role="status"><span class="ddot" aria-hidden="true"></span><div class="grow"><b>${esc(risk.n)} may be at risk of leaving</b><span>${esc(String(risk.why).replace(/\.$/,''))}</span></div><button class="btn sm" data-act="contact" data-i="${TEAM.indexOf(risk)}">${t('contact')} ${esc(risk.n.split(' ')[0])}</button></div>`:''}
   <div class="dteamh"><h2>Your team</h2><div class="badges"><button class="btn sec sm" data-page="team">Manage team</button><button class="btn sec sm" data-act="assignOpen">${t('assign')}</button></div></div>
-  <div class="card droster"><div class="drow dhead" aria-hidden="true"><span></span><span>Person</span><span>Required lessons</span><span class="dq">Checks</span><span>Status</span></div>
-  ${TEAM.map((m,i)=>{const r=reqIds(m.d).length, dn=reqDone(m,i), full=r>0&&dn===r; return `<div class="drow"><span class="av">${esc(m.n[0])}</span><div class="dwho"><b>${esc(m.n)}</b><span>${dname(m.d)} · ${esc(seen(m.last))}</span></div>
+  <div class="card droster"><div class="rrow dhead" aria-hidden="true"><span></span><span>Person</span><span>Required lessons</span><span class="dq">Checks</span><span>Status</span></div>
+  ${TEAM.map((m,i)=>{const r=reqIds(m.d).length, dn=reqDone(m,i), full=r>0&&dn===r; return `<div class="rrow"><span class="av">${esc(inits(m.n))}</span><div class="dwho"><b>${esc(m.n)}</b><span>${dname(m.d)} · ${esc(seen(m.last))}</span></div>
    <div class="dprog"><div class="meter"><i class="${m.s}" style="width:${m.p}%"></i></div><span class="num">${m.p}%</span>${full?HANKO:''}</div>
    <span class="num dq">${m.q!=null?m.q+'%':'–'}</span><span class="dst ${m.s}"><i aria-hidden="true"></i>${STAT[m.s]||''}</span></div>`;}).join('')}
   </div>`;
  },
  team(){
-  const st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Needs attention','t-shu'],invited:['Invite sent','t-ai']};
+  const st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Needs a talk','t-shu'],invited:['Invite sent','t-ai']};
   const active=TEAM.filter(m=>m.s!=='invited'), attn=TEAM.filter(m=>m.s==='risk'||m.s==='behind'), avg=active.length?Math.round(active.reduce((a,m)=>a+m.p,0)/active.length):0;
   const depts=[...new Set(TEAM.map(m=>m.d))];
   const shown=TEAM.map((m,i)=>[m,i]).filter(([m])=>teamF==='all'||(teamF==='attn'?(m.s==='risk'||m.s==='behind'):m.d===teamF)).sort((a,b)=>({risk:0,behind:1,ok:2,invited:3}[a[0].s]-{risk:0,behind:1,ok:2,invited:3}[b[0].s]));
   return `<div class="head"><div><h1>${t('team')}</h1><p>Everyone learning with ${esc(CO.name||'your company')}. Lessons follow each person’s department.</p></div><div class="hbtns"><button class="btn sec" data-act="assignOpen">${t('assign')}</button><button class="btn" data-act="invite">+ Invite</button></div></div>
-  <div class="tstats">
-   <div class="tst"><b>${TEAM.length}</b><span>People</span></div>
-   <div class="tst"><b>${avg}%</b><span>Average progress</span><div class="meter"><i style="width:${avg}%"></i></div></div>
-   <div class="tst ok"><b>${TEAM.filter(m=>m.s==='ok').length}</b><span>On track</span></div>
-   <div class="tst warn"><b>${attn.length}</b><span>Need attention</span></div>
-  </div>
+  <section class="dstats teq" aria-label="Team at a glance">
+   <div class="dfig"><span>People</span><b>${TEAM.length}</b></div>
+   <div class="dfig"><span>Average progress</span><b>${avg}%</b></div>
+   <div class="dfig"><span>On track</span><b>${TEAM.filter(m=>m.s==='ok').length}<small> of ${TEAM.length}</small></b></div>
+   <div class="dfig"><span>Need a word</span><b class="${attn.length?'warn':''}">${attn.length}</b></div>
+  </section>
   <div class="cats tfil" role="group" aria-label="Show">
    <button class="chip" data-teamf="all" aria-pressed="${teamF==='all'}">Everyone · ${TEAM.length}</button>
-   ${attn.length?`<button class="chip" data-teamf="attn" aria-pressed="${teamF==='attn'}">Needs attention · ${attn.length}</button>`:''}
+   ${attn.length?`<button class="chip" data-teamf="attn" aria-pressed="${teamF==='attn'}">Need a word · ${attn.length}</button>`:''}
    ${depts.map(d=>`<button class="chip" data-teamf="${d}" aria-pressed="${teamF===d}">${dname(d)}</button>`).join('')}
   </div>
   <div class="tgrid">${shown.map(([m,i])=>{const r=reqIds(m.d).length, dn=reqDone(m,i), lead=Object.entries(LEADS).some(([dd,ix])=>ix===i);
@@ -2079,13 +2126,14 @@ const views = {
   const filtering = catF!=='all'||(!mine&&depF!=='all')||!!q;
   const ord = lessonOrder(), num = id => { const i=ord.indexOf(id); return i<0?999:i; };
   const list = pool.filter(v=>(catF==='all'||v[1]===catF)&&(mine||depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&matchQ(lessonText(v), q)).sort((a,b)=>num(a[0])-num(b[0]));
-  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>${role==='manager'?`<button class="card tchlink" data-page="teachers"><span class="pic" aria-hidden="true">✎</span><span class="grow"><b>Language teachers</b><span>Business Japanese teachers for your team · free to use</span></span><span aria-hidden="true">›</span></button>`:''}<button class="card tchlink" data-page="sim"><span class="pic" aria-hidden="true">◈</span><span class="grow"><b>Business simulation · 10 min</b><span>${role==='manager'?'A meeting with an AI partner for each department. Choose what your team should practise.':'Practise a real meeting with an AI partner, then see what to change.'}</span></span><span aria-hidden="true">›</span></button>
+  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>
   ${mine?`<div class="seg2 libtabs" role="tablist"><button role="tab" data-libtab="mine" aria-pressed="${libTab==='mine'}">For you · ${forMe.length}</button><button role="tab" data-libtab="all" aria-pressed="${libTab==='all'}">All lessons · ${base.length}</button></div>`:''}
   <div class="filters"><input class="search" id="q" type="search" placeholder="Search lessons: bowing, business cards, email…" value="${esc(q)}" aria-label="Search lessons">${mine?'':`<select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>`}</div>
   <div class="cats" role="group" aria-label="Topics"><button class="chip" data-cat="all" aria-pressed="${catF==='all'}">All topics</button>${CATS.filter(c=>pool.some(v=>v[1]===c[0])).map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${catF===c[0]}">${c[1]}</button>`).join('')}</div>
   ${filtering?`<div class="resbar"><span>${list.length} lesson${list.length===1?'':'s'} found</span><button class="btn txt sm" data-act="clearf">✕ Clear search and topic</button></div>`:''}
   ${!mine&&!filtering?`<h3 class="sech">Learning paths</h3><div class="grid g3" style="margin-bottom:24px">${PATHS.map(p=>`<div class="card path">${ring(pct(p[1]))}<div class="grow"><b>${p[0]}</b><span>${p[1].length} lessons · ${p[1].reduce((a,id)=>a+vby(id)[3],0)} min</span></div></div>`).join('')}</div><h3 class="sech">All lessons</h3>`:''}
   ${list.length?`<div class="vgrid">${list.map(card).join('')}</div>`:`<div class="card empty" style="padding:28px"><b style="color:var(--ink)">No lessons match</b><p>Try another word or topic.</p><button class="btn sec" data-act="clearf">Show all lessons</button></div>`}
+  <div class="libmore">${role==='manager'?`<button class="card tchlink" data-page="teachers"><span class="pic">${navIco('teachers','')}</span><span class="grow"><b>Language teachers</b><span>Business Japanese teachers for your team · free to use</span></span><span aria-hidden="true">›</span></button>`:''}<button class="card tchlink" data-page="sim"><span class="pic">${navIco('sim','')}</span><span class="grow"><b>Business simulation · 10 min</b><span>${role==='manager'?'A meeting with an AI partner for each department. Choose what your team should practise.':'Practise a real meeting with an AI partner, then see what to change.'}</span></span><span aria-hidden="true">›</span></button></div>
   <p class="photocredit">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>`;
  },
  video(){
@@ -2093,8 +2141,8 @@ const views = {
   return `<div class="obar"><button class="btn sec sm" data-page="library">‹ ${t('library')}</button><button class="xbtn" data-page="library" aria-label="Close">×</button></div>
   <div class="vlayout"><div>
    <div class="player" style="background:${c[3]}">${img(lessonImg(v).replace('w=720','w=1400'),'pimg')}<span class="kanji" aria-hidden="true">${c[2]}</span><button class="play" data-act="play" aria-label="Play lesson">▶</button><div class="pbar"><i id="pb"></i></div></div>
-   <p class="eyebrow" style="margin:18px 0 0">Lesson ${lessonNo(v[0])}</p><h1 style="font-size:clamp(24px,3vw,32px);font-weight:900;margin-top:4px">${esc(v[2])}</h1>
-   <p style="color:var(--soft);margin:6px 0 0">${esc(c[1])}${v[6]?' · '+dname(v[6]):''} · ${v[4]} · ${v[3]} min · ${t('subs')}</p>
+   <h1 style="font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.02em;margin-top:18px">${esc(v[2])}</h1>
+   <p style="color:var(--soft);margin:6px 0 0">Lesson ${lessonNo(v[0])} · ${esc(c[1])}${v[6]?' · '+dname(v[6]):''} · ${v[4]} · ${v[3]} min · ${t('subs')}</p>
    ${(()=>{const L2=LESSONS[vid]; return `<div class="card" style="margin-top:16px"><h3>Key points</h3><ol style="margin:0;padding-left:20px;display:grid;gap:8px">${L2.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
    <div class="dd" style="margin-top:12px"><div style="background:var(--okPale)"><b style="color:var(--okText)">Do</b><ul>${L2.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div style="background:var(--shuPale)"><b style="color:var(--shuText)">Don't</b><ul>${L2.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
   </div><div>
@@ -2119,7 +2167,7 @@ const views = {
    ['launch',`Step ${Math.min(done+1,ROAD.length)} of ${ROAD.length}`,n>=0?'Next: '+ROAD[n].t:'Every step done','t-ai','Open Launch']
   ].filter(c=>CO.goals.includes(c[0]));
   const X=['network'].filter(k=>CO.goals.includes(k));
-  return `<div class="choose"><p class="eyebrow">Good morning, ${esc(CO.first)}</p><h1>What do you want to work on?</h1><p class="sub">${esc(CO.name)} · two products, each with its own plan. Tap the WaWay logo any time to come back here.</p>
+  return `<div class="choose"><h1>What do you want to work on, ${esc(CO.first)}?</h1><p class="sub">${esc(CO.name)} · two products, each with its own plan. Tap the WaWay logo any time to come back here.</p>
   ${howCard('hub')}
   <div class="prodgrid">${P.map(([k,st,nx,tg,cta])=>`<button class="prod" data-hub="${k}"><span class="pimgw">${img(PH(HUBIMG[k]))}<span class="pk" aria-hidden="true">${HUBS[k].ic}</span></span><span class="pb"><span class="plan">${k==='launch'?'Launch '+tierName(PLAN.launch):SEATS+' seats · yearly'}</span><h2>${t(k)}</h2><span class="pd">${HUBS[k].d}</span><span class="pst"><b>${esc(st)}</b><span class="tag ${tg}">${esc(nx)}</span></span><span class="btn pcta">${cta} →</span></span></button>`).join('')}</div>
   ${X.length?`<div class="also"><span>Also included with any plan</span>${X.map(k=>`<button class="chip" data-hub="${k}"><span aria-hidden="true">${HUBS[k].ic}</span> ${t(k)}</button>`).join('')}</div>`:''}</div>`;
@@ -2130,12 +2178,11 @@ const views = {
   const nm = ph => ph.split(' · ').slice(1).join(' · ');
   return `<div class="head"><div><h1>${t('launch')}</h1><p>Company, visa and paperwork, one step at a time.</p></div><div class="hbtns">${planChip('launch')}</div></div>
   ${howCard('launch')}
-  <section class="hero">
-   <div class="stages" aria-label="Stages">${phases.map((ph,i)=>`<span class="sg ${i<ci?'done':i===ci?'cur':''}" title="${esc(nm(ph))}"><i>${i<ci?'✓':i+1}</i><em>${esc(nm(ph))}</em></span>`).join('')}</div>
-   <p class="eyebrow">Stage ${ci+1} of ${phases.length} · ${esc(nm(curP))}</p>
-   ${n>=0?`<h2>Your next step: ${esc(ROAD[n].t)}</h2><p>${esc(ROAD[n].d)}</p>
-   <div class="heroacts"><button class="btn big" data-rgo="${n}">Start this step →</button>${hasL('pro')?`<button class="btn sec" data-page="concierge">Ask the concierge</button>`:''}</div>`:`<h2>Every step is done. おめでとう!</h2><p>Your company is ready for business in Japan.</p>`}
-   <div class="heromini"><span>${done} of ${ROAD.length} steps done</span><div class="meter"><i style="width:${done/ROAD.length*100}%"></i></div></div>
+  <section class="card lnext">
+   <ol class="stages" aria-label="Stages">${phases.map((ph,i)=>`<li class="sg ${i<ci?'done':i===ci?'cur':''}" ${i===ci?'aria-current="step"':''}><i>${i<ci?navIco('check','✓'):i+1}</i><em>${esc(nm(ph))}</em></li>`).join('')}</ol>
+   ${n>=0?`<h2>Your next step: ${esc(ROAD[n].t)}</h2><p class="lsub">${esc(ROAD[n].d)}</p>
+   <div class="heroacts"><button class="btn" data-rgo="${n}">Start this step</button>${hasL('pro')?`<button class="btn sec" data-page="concierge">Ask the concierge</button>`:''}</div>`:`<h2>Every step is done</h2><p class="lsub">Your company is ready for business in Japan. おめでとうございます</p>`}
+   <div class="lprog"><span>Stage ${ci+1} of ${phases.length}, ${esc(nm(curP).toLowerCase())} · ${done} of ${ROAD.length} steps done</span><div class="meter"><i style="width:${done/ROAD.length*100}%"></i></div></div>
   </section>
   <h3 class="sech">Coming up</h3>
   <div class="grid g2">
@@ -2144,9 +2191,9 @@ const views = {
   </div>
   <h3 class="sech">Also on your list</h3>
   <div class="grid g3">
-   <button class="card tile" data-page="docs"><span class="tic" aria-hidden="true">▦</span><b>${up}/${DOCS.length}</b><span>Documents uploaded</span></button>
-   <button class="card tile" data-page="cases"><span class="tic" aria-hidden="true">▣</span><b>${CASES.filter(c=>c.tag==='t-shu'||c.tag==='t-amb').length}</b><span>Things waiting on you</span></button>
-   <button class="card tile" data-page="roadmap"><span class="tic" aria-hidden="true">${bizBy(CO.biz)[1]}</span><b>${ROAD.filter(r=>r.p.startsWith('7')).length}</b><span>Licence steps for ${esc(bizBy(CO.biz)[2].toLowerCase())}${hasL('pro')?'':' · 🔒 Pro'}</span></button>
+   <button class="card tile" data-page="docs"><span class="tic">${navIco('docs','')}</span><b>${up}/${DOCS.length}</b><span>Documents uploaded</span></button>
+   <button class="card tile" data-page="cases"><span class="tic">${navIco('cases','')}</span><b>${CASES.filter(c=>c.tag==='t-shu'||c.tag==='t-amb').length}</b><span>Things waiting on you</span></button>
+   <button class="card tile" data-page="roadmap"><span class="tic">${navIco('roadmap','')}</span><b>${ROAD.filter(r=>r.p.startsWith('7')).length}</b><span>Licence steps for ${esc(bizBy(CO.biz)[2].toLowerCase())}${hasL('pro')?'':' · in Pro'}</span></button>
   </div>`;
  },
  intros(){
@@ -2161,7 +2208,7 @@ const views = {
   const ni=n?n.steps.find(i=>!launch[i]):-1, nr=ni>=0?ROAD[ni]:null;
   return `<div class="head"><div><h1>${t('roadmap')}</h1><p>${done} of ${ROAD.length} steps done · ${S.length} offices for ${esc(b[2].toLowerCase())}</p></div><div class="hbtns"><div class="seg2" role="group" aria-label="View"><button data-rmview="street" aria-pressed="true">Street</button><button data-rmview="list" aria-pressed="false">List</button></div></div></div>
   <div class="rmtop">
-   ${nr?`<div class="nextc" data-off="${n.id}"><div class="nxt"><span class="meta">Next step · ${esc(plName(n.id))}</span><b>${esc(nr.t)}</b><span class="of">${esc(PROS[nr.w][0])}</span></div><div class="acts"><button class="btn shu" data-act="tick" data-i="${ni}">Mark done</button><button class="chev" data-off="${n.id}" aria-label="Open ${esc(plName(n.id))}">›</button></div></div>`:`<div class="nextc"><div class="nxt"><span class="meta" style="color:var(--ok)">All done</span><b>Every step is complete. You're ready to open. おめでとう!</b></div></div>`}
+   ${nr?`<div class="nextc" data-off="${n.id}"><div class="nxt"><b>${esc(nr.t)}</b><span class="of">Next step at ${esc(plName(n.id))} · ${esc(PROS[nr.w][0])}</span></div><div class="acts"><button class="btn" data-act="tick" data-i="${ni}">Mark done</button><button class="chev" data-off="${n.id}" aria-label="Open ${esc(plName(n.id))}">›</button></div></div>`:`<div class="nextc"><div class="nxt"><span class="meta" style="color:var(--ok)">All done</span><b>Every step is complete. You're ready to open. おめでとう!</b></div></div>`}
    <div class="rsearch" role="search"><label for="rq" class="sr">Search a step, office or document</label><input id="rq" class="search" type="search" autocomplete="off" placeholder="Search a step, office or document…" value="${esc(rmQ)}">${rmQ.trim()?rmResults(S):''}</div>
   </div>
   <div class="streetwrap"><div class="street" id="street" tabindex="0" aria-label="Street of offices. Scroll sideways or use the arrow keys."><div class="scene">
@@ -2196,7 +2243,7 @@ const views = {
     <div class="omap">${who.length?`<button class="btn sec" data-act="findpro" data-pt="${who[0]}">See all ${esc(PROS[who[0]][0].toLowerCase())}s</button>`:''}${hasL('pro')?`<button class="btn sec" data-act="askoffice" data-id="${id}">Ask the concierge</button>`:''}</div></section>
   </div></div>
   <nav class="onav" aria-label="Other offices">${prev?`<button data-off="${prev.id}"><small>‹ Previous stop</small><b>${esc(plName(prev.id))}</b></button>`:'<span></span>'}${next?`<button data-off="${next.id}"><small>Next stop ›</small><b>${esc(plName(next.id))}</b></button>`:'<span></span>'}</nav>
-  <div class="odock">${now!=null&&!locked(now)?`<span class="txt">Next here<b>${esc(ROAD[now].t)}</b></span><button class="btn shu" data-act="tick" data-i="${now}">Mark done</button>`:`<span class="txt"><b>${dn===p.steps.length?'All steps here are done':'Next steps here need Launch Pro'}</b>${next?'Continue to '+esc(plName(next.id)):''}</span>${next?`<button class="btn" data-off="${next.id}">Next stop</button>`:''}`}</div>`;
+  <div class="odock">${now!=null&&!locked(now)?`<span class="txt">Next here<b>${esc(ROAD[now].t)}</b></span><button class="btn" data-act="tick" data-i="${now}">Mark done</button>`:`<span class="txt"><b>${dn===p.steps.length?'All steps here are done':'Next steps here need Launch Pro'}</b>${next?'Continue to '+esc(plName(next.id)):''}</span>${next?`<button class="btn" data-off="${next.id}">Next stop</button>`:''}`}</div>`;
  },
  roadmapList(){
   const n=launch.indexOf(0), phases=[...new Set(ROAD.map(r=>r.p))], done=launch.filter(Boolean).length, b=bizBy(CO.biz);
@@ -2220,7 +2267,7 @@ const views = {
  experts(){
   const list=EXPERTS.filter(e=>(expT==='all'||e.t===expT)&&(expLang==='all'||e.langs.includes(expLang))&&(!expFF||e.ff)&&matchQ(normQ(e.n+' '+e.area+' '+e.svc.join(' ')+' '+(e.addr||'')+' '+PROS[e.t][0]+' '+PROS[e.t][1]+' '+({gyo:'gyoseishoshi gyouseishoshi ぎょうせいしょし',shiho:'shihoshoshi shihou shoshi しほうしょし',zei:'zeirishi ぜいりし',sha:'sharoushi sharoshi しゃろうし',ben:'bengoshi べんごし',pub:'koteki madoguchi'}[e.t]||'')), expQ));
   if(window.WA&&WA.me) list.sort((a,b)=>(WA.km(a.id)??1e9)-(WA.km(b.id)??1e9));
-  const recBlock=(()=>{ if(!hasL('complete')) return `<div class="card upsell"><span class="pic" aria-hidden="true">★</span><div class="grow"><b>Get experts matched to your business</b><span>Included in Launch Complete.</span></div><button class="btn sm" data-act="plans">See plans</button></div>`;
+  const recBlock=(()=>{ if(!hasL('complete')) return `<div class="card upsell"><span class="pic">${navIco('experts','')}</span><div class="grow"><b>Get experts matched to your business</b><span>Included in Launch Complete.</span></div><button class="btn sm" data-act="plans">See plans</button></div>`;
     const need=[...new Set(ROAD.filter((r,i)=>!launch[i]).map(r=>r.w))].filter(w=>!['you','wa'].includes(w));
     const rec=need.map(w=>EXPERTS.filter(e=>e.t===w&&!e.pub).sort((a,b)=>(b.ff?1:0)-(a.ff?1:0))[0]).filter(Boolean).slice(0,3);
     return rec.length?`<p class="eyebrow">Recommended for your next steps</p><div class="grid g3 recs">${rec.map(e=>`<button class="card rec" data-exp="${e.id}"><b>${esc(e.n)}</b><span class="esub">${PROS[e.t][0]} · ${esc(e.area)}</span><span class="efor">For: ${esc((ROAD.find((r,i)=>!launch[i]&&r.w===e.t)||{t:''}).t)}</span></button>`).join('')}</div>`:''; })();
@@ -2279,7 +2326,7 @@ const views = {
   <div class="chat"><div class="msgs" id="msgs">${chat.map(chatHTML).join('')}</div>
   <div class="sugg">${sug.map(s=>`<button class="chip" data-act="askc" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
   ${micBar()}
-  <form class="compose" id="cform"><input id="cin" maxlength="2000" autocomplete="off" placeholder="${SR?'Ask or speak in any language…':'Ask in any language…'}" aria-label="Message the concierge">${micBtn('c')}${spkBtn()}<button class="btn" type="submit" ${chatBusy?'disabled':''}>Send</button></form></div>
+  <form class="compose" id="cform"><input id="cin" maxlength="2000" autocomplete="off" placeholder="${SR?'Ask or speak in any language…':'Ask in any language…'}" aria-label="Message the concierge">${micBtn('c')}<button class="btn" type="submit" ${chatBusy?'disabled':''}>Send</button></form></div>
   ${micHint('c')}
   <p class="note">AI answers can be wrong. Check important details with the professional.</p>`;
  },
@@ -2291,7 +2338,7 @@ const views = {
    <div class="chat simchat"><div class="msgs" id="smsgs">${sim.msgs.map(simBub).join('')}</div>
    <div class="sugg" aria-label="Actions">${[['Bow','*bows*'],['Offer my card','*offers my business card with both hands*'],['Take their card','*receives the card with both hands and reads it*'],['Wait in silence','*waits in silence*']].map(([l,a])=>`<button class="chip" data-act="simact" data-a="${esc(a)}">${l}</button>`).join('')}</div>
    ${micBar()}
-   <form class="compose" id="sform"><input id="sin" maxlength="1000" autocomplete="off" placeholder="Say or type your answer…" aria-label="Your answer">${micBtn('sim')}${spkBtn()}<button class="btn" type="submit" ${sim.busy?'disabled':''}>Send</button></form></div>
+   <form class="compose" id="sform"><input id="sin" maxlength="1000" autocomplete="off" placeholder="Say or type your answer…" aria-label="Your answer">${micBtn('sim')}<button class="btn" type="submit" ${sim.busy?'disabled':''}>Send</button></form></div>
    <div class="simopts">${SR?`<div class="seg2" role="group" aria-label="Language you speak"><button data-act="simja" data-v="0" aria-pressed="${!simJa}">I speak English</button><button data-act="simja" data-v="1" aria-pressed="${simJa}">日本語で話す</button></div>`:''}<p class="note" style="margin:0">Write actions between asterisks, like *bow*.</p></div>
    ${micHint('sim')}`;
   }
@@ -2310,10 +2357,10 @@ const views = {
    <label class="fl" for="simfd">Department</label><select class="sel" id="simfd" data-simfd>${ds.map(d=>`<option value="${d}" ${d===fd?'selected':''}>${dname(d)}</option>`).join('')}</select>
    <div class="cats" style="margin-top:10px">${SIMFOC.map(([k,l])=>`<button class="chip" data-act="simmf" data-k="${k}" aria-pressed="${mf.includes(k)}">${l}</button>`).join('')}</div></section>`:''}
   <h3 class="sech">1 · Choose the meeting</h3>
-  <div class="simenv">${ds.map(d=>{const e=SIMENV[d]; return `<button class="card senv" data-act="simdept" data-d="${d}" aria-pressed="${d===dept}"><span class="simk" aria-hidden="true">${e[4]}</span><span class="grow"><span class="eyebrow">${dname(d)}</span><b>${esc(e[0])}</b><span>with ${esc(e[1])}, ${esc(e[2])}</span></span></button>`;}).join('')}</div>
+  <div class="simenv">${ds.map(d=>{const e=SIMENV[d]; return `<button class="card senv" data-act="simdept" data-d="${d}" aria-pressed="${d===dept}"><span class="simk" aria-hidden="true">${e[4]}</span><span class="grow"><b>${esc(e[0])}</b><span>${dname(d)} · with ${esc(e[1])}, ${esc(e[2])}</span></span></button>`;}).join('')}</div>
   <h3 class="sech">2 · What should the AI test you on?</h3>
   <p class="note" style="margin:-4px 0 10px">Pick up to 6. ${Object.keys(why).length?'We picked the ones you need most.':'Pick what you find hardest.'}</p>
-  <div class="cats simfoc">${SIMFOC.map(([k,l])=>`<button class="chip" data-act="simfoc" data-k="${k}" data-d="${dept}" aria-pressed="${fk.includes(k)}">${l}${why[k]?`<small>${whyT[why[k]]}</small>`:''}</button>`).join('')}</div>
+  ${(()=>{ const ord=[...SIMFOC].sort((a,b)=>(fk.includes(b[0])-fk.includes(a[0]))||(!!why[b[0]]-!!why[a[0]])), shown=simAll?ord:ord.slice(0,Math.max(6,fk.length)); return `<div class="cats simfoc">${shown.map(([k,l])=>`<button class="chip" data-act="simfoc" data-k="${k}" data-d="${dept}" aria-pressed="${fk.includes(k)}">${l}${why[k]?`<small>${whyT[why[k]]}</small>`:''}</button>`).join('')}${ord.length>shown.length?`<button class="btn txt sm" data-act="simall">Show all ${ord.length}</button>`:''}</div>`; })()}
   <label class="fl" for="simnote">Anything you keep getting wrong? <span style="font-weight:400;color:var(--soft)">(optional)</span></label>
   <textarea class="inp" id="simnote" rows="2" maxlength="200" placeholder="For example: I talk too fast and forget to pause">${esc(simSet.note)}</textarea>
   <div class="simgo"><button class="btn big" data-act="simstart">Start the ${SIMMIN}-minute meeting</button><p class="note" style="margin:0">Type or speak your answers. At the end you get a score, what to change, and lessons for your mistakes.</p></div>
@@ -2333,7 +2380,7 @@ const views = {
   const cats=[...new Set(DOCS.map(d=>d.c))], up=DOCS.filter(d=>FILES[d.id]).length;
   return `<div class="head"><div><h1>${t('docs')}</h1><p>Keep copies of every document organised. When you visit a place, WaWay shows exactly what to bring.</p></div><span class="tag t-ai">${up} of ${DOCS.length} uploaded</span></div>
   <h3 style="font-size:var(--fs-lg);margin:0 0 10px">Upcoming visits</h3>
-  <div class="grid g2" style="margin-bottom:20px">${VISITS.map((v,i)=>{const r=v.docs.filter(id=>FILES[id]).length;return `<div class="card visit"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:var(--fs-md)">${esc(v.place)}</b><div class="note" style="margin:2px 0 0">${esc(v.when)} · ${esc(v.why)}</div>${closedWarn(v.when)}</div><span class="tag ${r===v.docs.length?'t-ok':'t-amb'}">${r}/${v.docs.length} ready</span></div><div class="meter"><i style="width:${r/v.docs.length*100}%;background:${r===v.docs.length?'var(--ok)':'var(--amb)'}"></i></div><div class="badges" style="margin-top:10px"><button class="btn sm" data-act="arrive" data-i="${i}">I’m here: show documents</button></div></div>`;}).join('')}</div>
+  <div class="grid g2" style="margin-bottom:20px">${VISITS.map((v,i)=>{const r=v.docs.filter(id=>FILES[id]).length;return `<div class="card visit"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:var(--fs-md)">${esc(v.place)}</b><div class="note" style="margin:2px 0 0">${esc(v.when)} · ${esc(v.why)}</div>${closedWarn(v.when)}</div><span class="tag ${r===v.docs.length?'t-ok':'t-amb'}">${r}/${v.docs.length} ready</span></div><div class="meter"><i style="width:${r/v.docs.length*100}%;background:${r===v.docs.length?'var(--ok)':'var(--amb)'}"></i></div><div class="badges" style="margin-top:10px"><button class="btn sec sm" data-act="arrive" data-i="${i}">I’m here: show documents</button></div></div>`;}).join('')}</div>
   ${cats.map(c=>`<section class="phase"><h2>${c} <small>${DOCS.filter(d=>d.c===c&&FILES[d.id]).length}/${DOCS.filter(d=>d.c===c).length}</small></h2><div class="card" style="padding:4px 16px">${DOCS.filter(d=>d.c===c).map(d=>docRow(d)).join('')}</div></section>`).join('')}
   <p class="note">WaWay stores copies so you can organise and find them. It does not certify, stamp or replace official documents: bring the originals wherever an original or official seal is required. In this prototype, uploads stay in this browser tab and are not saved.</p>`;
  },
@@ -2341,7 +2388,7 @@ const views = {
  events(){
   return `<div class="head"><div><h1>Events &amp; immersion</h1><p>Etiquette workshops and immersion trips where your team practises what it learns.</p></div></div>${evSwitch('events')}
   ${geoMap([...new Map(NETEVENTS.map((e,i)=>[EVLOC(e.where),{id:EVLOC(e.where),n:e.where+' · '+NETEVENTS.filter(x=>EVLOC(x.where)===EVLOC(e.where)).map(x=>x.n).join(', '),t:'ev'}])).values()].filter(x=>x.id),id=>{const i=NETEVENTS.findIndex(e=>EVLOC(e.where)===id); const el=document.getElementById('ec-'+i); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1400);} })}
-  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc" id="ec-${i}"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:var(--fs-xl);font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p>${e.goT?`<p class="evgo"><b>Getting there</b> ${esc(e.goT)}</p>`:''}<div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan for my team</button></div></div>`;}).join('')}</div>
+  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc" id="ec-${i}"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:var(--fs-xl);font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p>${e.goT?`<p class="evgo"><b>Getting there</b> ${esc(e.goT)}</p>`:''}<div class="badges" style="margin-top:12px"><button class="btn sec sm" data-act="tripnew" data-i="${i}">Plan for my team</button></div></div>`;}).join('')}</div>
   <p class="note">Sample events for the prototype. Dates, prices and partners are still to be confirmed.</p>`;
  },
  teachers(){
@@ -2350,7 +2397,7 @@ const views = {
   <div class="seg2" role="group" aria-label="Lesson format" style="margin-bottom:16px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px">${[['all','All'],['online','Online'],['person','In person']].map(([k,l])=>`<button data-tch="${k}" aria-pressed="${tchF===k}">${l}</button>`).join('')}</div>
   <div class="grid g2">${L.map(x=>{const k=TEACHERS.indexOf(x);return `<div class="card tch"><div style="display:flex;gap:12px;align-items:center"><span class="av">${esc(x.i)}</span><div class="grow"><b style="font-size:var(--fs-lg)">${esc(x.n)}</b><span class="esub" style="display:block">${esc(x.focus)}</span></div></div>
    <dl class="tchd"><div><dt>Level</dt><dd>${esc(x.lv)}</dd></div><div><dt>Also speaks</dt><dd>${x.sp.map(esc).join(', ')}</dd></div><div><dt>Format</dt><dd>${esc(x.fmt)}${x.area!=='Online'?' · '+esc(x.area):''}</dd></div><div><dt>Price</dt><dd>¥${x.price.toLocaleString('en')} / 50 min</dd></div></dl>
-   <button class="btn sm full" data-act="tchreq" data-i="${k}">Request a trial lesson</button></div>`;}).join('')}</div>
+   <button class="btn sec sm full" data-act="tchreq" data-i="${k}">Request a trial lesson</button></div>`;}).join('')}</div>
   <p class="note">Sample teachers for the prototype. WaWay is paid by the teachers, never by your company.</p>`;
  },
  places(){
@@ -2362,7 +2409,7 @@ const views = {
  },
  trips(){
   return `<div class="head"><div><h1>${t('trips')}</h1><p>Events you are attending with your team, with prep lessons and follow-ups.</p></div></div>${evSwitch('trips')}
-  ${TRIPS.length?`<div class="grid g2">${TRIPS.map(tr=>{const e=NETEVENTS[tr.ev];return `<div class="card"><b style="font-size:var(--fs-lg)">${esc(e.n)}</b><p class="note" style="margin:2px 0 10px">${esc(e.when)} · ${esc(e.where)} · ${tr.grp==='open'?'Open group':'Private group'}</p>${e.go?`<p class="evgo"><b>Getting there</b> ${esc(e.go)}</p>`:''}<div class="badges">${tr.who.map(k=>`<span class="tag t-ai">${esc(TEAM[k].n)}</span>`).join('')}</div><div class="tl" style="margin-top:12px"><div><time>Before</time>Prep path assigned · added to calendars</div><div><time>On the day</time>Meishi, contact notes</div><div><time>After</time>Thank-you emails within 48 h</div></div></div>`;}).join('')}</div>`:`<div class="card empty" style="padding:32px"><b style="color:var(--ink)">No trips yet</b><p>Open Events and choose “Plan for my team”.</p><button class="btn" data-page="events">${t('events')}</button></div>`}`;
+  ${TRIPS.length?`<div class="grid g2">${TRIPS.map(tr=>{const e=NETEVENTS[tr.ev];return `<div class="card"><b style="font-size:var(--fs-lg)">${esc(e.n)}</b><p class="note" style="margin:2px 0 10px">${esc(e.when)} · ${esc(e.where)} · ${tr.grp==='open'?'Open group':'Private group'}</p>${e.go?`<p class="evgo"><b>Getting there</b> ${esc(e.go)}</p>`:''}<div class="badges">${tr.who.map(k=>`<span class="tag t-ai">${esc(TEAM[k].n)}</span>`).join('')}</div><div class="tl" style="margin-top:12px"><div><time>Before</time>Prep path assigned · added to calendars</div><div><time>On the day</time>Meishi, contact notes</div><div><time>After</time>Thank-you emails within 48 h</div></div></div>`;}).join('')}</div>`:`<div class="card empty" style="padding:32px"><b style="color:var(--ink)">No trips yet</b><p>Open Events and choose “Plan for my team”.</p><button class="btn" data-page="events">Browse events</button></div>`}`;
  },
  plan(){
   planSeen=true;
@@ -2407,7 +2454,7 @@ const views = {
   <nav class="onav" aria-label="Other departments" style="margin-bottom:24px">${prev?`<button data-pdept="${prev}"><small>‹ Previous</small><b>${dname(prev)}</b></button>`:'<span></span>'}${next?`<button data-pdept="${next}"><small>Next ›</small><b>${dname(next)}</b></button>`:'<span></span>'}</nav>`;
  },
  myteam(){
-  const d=TEAM[0].d, list=myTeam(), st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Retention risk','t-shu'],invited:['Invite sent','t-ai']};
+  const d=TEAM[0].d, list=myTeam(), st={ok:['On track','t-ok'],behind:['Behind','t-amb'],risk:['Needs a talk','t-shu'],invited:['Invite sent','t-ai']};
   const avg=list.length?Math.round(list.reduce((a,[m])=>a+m.p,0)/list.length):0;
   return `<div class="head"><div><h1>${dname(d)} · ${t('myteam')}</h1><p>You are the ${dname(d)} lead. You see your department only.</p></div></div>
   <div class="grid g3"><div class="card stat"><b>${avg}%</b><span>Team progress</span><div class="meter"><i style="width:${avg}%"></i></div></div><div class="card stat"><b>${list.filter(([m])=>m.s==='ok').length}/${list.length}</b><span>On track</span><div class="meter"><i style="width:${list.filter(([m])=>m.s==='ok').length/list.length*100}%;background:var(--ok)"></i></div></div><div class="card stat"><b>${reqIds(d).length}</b><span>Required lessons per person</span><div class="meter"><i style="width:100%;background:var(--amb)"></i></div></div></div>
@@ -2415,12 +2462,12 @@ const views = {
  },
 
  brand(){
-  const C=[['Brand · ai-iro','#1B2640','Logo, text, headings, the one main button per screen'],['Accent · shu','#C8432B','Alerts, retention risk, Business Ready hanko, due dates. Use sparingly'],['Background · washi','#F4F2EC','Page background'],['Surface · white','#FFFFFF','Cards, panels, inputs'],['Tint · ai pale','#E8EBF4','Secondary buttons, selected states, chips'],['Success · matcha','#4F7A3A','On track, completed lessons'],['Warning · kincha','#B9811A','Behind schedule'],['Muted text','#5F6470','Supporting text, labels']];
+  const C=[['Brand · ai-iro','#1B2640','Logo, text, headings, the one main button per screen'],['Accent · shu','#C8432B','Alerts, retention risk, Business Ready hanko, due dates. Use sparingly'],['Background · washi','#F4F2EC','Page background'],['Surface · white','#FFFFFF','Cards, panels, inputs'],['Tint · ai pale','#E8EBF4','Secondary buttons, selected states, chips'],['Success · matcha','#4F7A3A','On track, completed lessons'],['Warning · kincha','#B9811A','Behind schedule'],['Muted text','#5E5A51','Supporting text, labels']];
   return `<div class="head"><div><h1>Brand colours</h1><p>Palette 1 · Ai and shu. Built around the navy in the Waway logo.</p></div></div>
   <div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:16px"><div class="logo" style="width:120px;margin:0" aria-hidden="true"></div><div class="grow"><b>Colour hierarchy · 60 / 30 / 10</b><div class="ratio" aria-hidden="true"><i style="flex:60;background:#F4F2EC;border:1px solid var(--line)"></i><i style="flex:30;background:#1B2640"></i><i style="flex:10;background:#C8432B"></i></div><span>60% washi background and white cards · 30% ai navy for text and the main action · 10% shu vermilion only where attention is needed.</span></div></div>
   <div class="bs">${C.map(c=>`<div class="sw"><div class="c" style="background:${c[1]}"></div><div><b>${c[0]}</b><code>${c[1]}</code><br><span style="color:var(--soft);font-size:var(--fs-sm)">${c[2]}</span></div></div>`).join('')}</div>
   <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Rules</h3><ul style="margin:0;padding-left:20px;color:var(--soft)"><li>One filled navy button per screen; everything else is pale or text.</li><li>Status colours always come with a word (On track, Behind, Retention risk).</li><li>Vermilion never for decoration, so it keeps meaning "look here".</li><li>Text on colour uses the darkest shade of that colour, never plain black.</li></ul></div>
-  <div class="card"><h3>In use</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn sm">Assign a path</button><button class="btn sec sm">Contact</button><span class="tag t-ok">On track</span><span class="tag t-amb">Behind</span><span class="tag t-shu">Retention risk</span></div><div style="display:flex;gap:14px;align-items:center;margin-top:14px"><span class="hanko" aria-hidden="true">Business<br>Ready</span><span style="color:var(--soft);font-size:var(--fs-sm)">The hanko badge is the main place the accent appears.</span></div></div></div>`;
+  <div class="card"><h3>In use</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn sm">Assign a path</button><button class="btn sec sm">Contact</button><span class="tag t-ok">On track</span><span class="tag t-amb">Behind</span><span class="tag t-shu">Needs a talk</span></div><div style="display:flex;gap:14px;align-items:center;margin-top:14px"><span class="hanko" aria-hidden="true">Business<br>Ready</span><span style="color:var(--soft);font-size:var(--fs-sm)">The hanko badge is the main place the accent appears.</span></div></div></div>`;
  },
 };
 
@@ -2543,9 +2590,9 @@ function micWhy(where){
  <div class="row"><button class="btn sec" data-act="close">Not now</button>${where?`<button class="btn" data-act="micok" data-w="${where}">Turn on microphone</button>`:''}</div>`);
 }
 const micBtn = where => SR ? `<button type="button" class="btn mic ${VOICE.on===where?'on':''}" data-act="mic" data-w="${where}" aria-pressed="${VOICE.on===where}" aria-label="${VOICE.on===where?'Stop listening':'Speak instead of typing'}">${VOICE.on===where?'■':'🎙'}</button>` : '';
-const spkBtn = () => ('speechSynthesis' in window) ? `<button type="button" class="btn sec mic" data-act="mute" aria-pressed="${!VOICE.muted}" aria-label="${VOICE.muted?'Answers are not read aloud. Turn on':'Answers are read aloud when you speak. Turn off'}" title="${VOICE.muted?'Read answers aloud: off':'Read answers aloud: on'}">${VOICE.muted?'🔇':'🔊'}</button>` : '';
+const spkBtn = () => ('speechSynthesis' in window) ? `<button type="button" class="btn txt sm spk" data-act="mute" aria-pressed="${!VOICE.muted}">Read answers aloud: ${VOICE.muted?'off':'on'}</button>` : '';
 const micBar = () => SR ? `<div class="micbar" role="status" ${VOICE.on?'':'hidden'}><span class="dot" aria-hidden="true"></span><span><b>Microphone on · listening.</b> It turns off when you stop talking. Nothing is recorded.</span></div>` : '';
-const micHint = where => SR ? `<p class="note michint">🎙 Tap the mic to ${where==='sim'?'answer':'ask'} out loud. The microphone is only on while the button is red, and nothing is recorded. <button class="btn txt sm" data-act="micwhy" data-w="${where}">Why we ask</button></p>` : '';
+const micHint = where => SR ? `<p class="note michint">Tap the mic to ${where==='sim'?'answer':'ask'} out loud. The microphone is only on while the button is red, and nothing is recorded. <button class="btn txt sm" data-act="micwhy" data-w="${where}">Why we ask</button>${spkBtn()}</p>` : '';
 function micPaint(){
  document.querySelectorAll('[data-act="mic"]').forEach(b=>{ const on=VOICE.on===b.dataset.w; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=on?'■':'🎙'; b.setAttribute('aria-label',on?'Stop listening':'Speak instead of typing'); });
  document.querySelectorAll('.micbar').forEach(x=>x.hidden=!VOICE.on);
@@ -2686,7 +2733,7 @@ const SIMCAT = {greet:['greet','intro'],meishi:['meishi'],meet:['seat','silence'
 const SIMMIN = 10;
 let SIMS=[]; try{ SIMS=JSON.parse(localStorage.getItem('wa_sims')||'[]'); }catch(e){}
 const SIMBEST={};
-let sim=null, simSet={dept:null,focus:null,note:''}, simFocDept=null, simTick=null;
+let sim=null, simSet={dept:null,focus:null,note:''}, simFocDept=null, simTick=null, simAll=false;
 const simMe = () => (TEAM[meIdx()]&&role!=='manager') ? TEAM[meIdx()] : {n:CO.me||'you',d:(CO.depts&&CO.depts[0])||'sales'};
 const simDepts = () => { const ds=role==='manager'?[...new Set([...(CO.depts||[]),...TEAM.map(m=>m.d)])]:[simMe().d]; const all=Object.keys(SIMENV); return [...ds.filter(d=>SIMENV[d]), ...all.filter(d=>!ds.includes(d))]; };
 function simSuggest(dept){
@@ -2776,7 +2823,7 @@ async function simEnd(auto){
 function simFbHTML(fb, s){
  const e=SIMENV[s.d||s.dept], recs=[...new Set((fb.practise||[]).flatMap(c=>V.filter(v=>v[1]===c).map(v=>v[0])))].map(vby).filter(Boolean).sort((a,b)=>watched.has(a[0])-watched.has(b[0])).slice(0,3);
  return `<section class="card simfb">
-  <div class="simscore"><span class="ring ${fb.score>=QPASS?'ok':fb.score>=60?'mid':'low'}" style="--p:${fb.score}"><b>${fb.score}</b><small>/100</small></span><div class="grow"><p class="eyebrow">${esc(e[0])} · with ${esc(e[1])}</p><h2>${fb.score>=QPASS?'Well handled':fb.score>=60?'Good start, a few things to fix':'Worth another try'}</h2><p>${esc(fb.summary)}</p></div></div>
+  <div class="simscore"><span class="ring ${fb.score>=QPASS?'ok':fb.score>=60?'mid':'low'}" style="--p:${fb.score}"><b>${fb.score}</b><small>/100</small></span><div class="grow"><h2>${fb.score>=QPASS?'Well handled':fb.score>=60?'Good start, a few things to fix':'Worth another try'}</h2><p class="note" style="margin:0 0 4px">${esc(e[0])} · with ${esc(e[1])}</p><p>${esc(fb.summary)}</p></div></div>
   ${fb.sample?'<p class="note" style="margin-top:0">Sample feedback: sign in to get a full review from the AI coach.</p>':''}
   ${fb.well.length?`<h3 class="simh">What went well</h3><ul class="simwell">${fb.well.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${fb.mistakes.length?`<h3 class="simh">What to change</h3><div class="simmis">${fb.mistakes.map(x=>`<div class="mis"><q>${esc(x.moment)}</q><p>${esc(x.why)}</p><p class="better"><b>Try instead:</b> ${esc(x.better)}</p></div>`).join('')}</div>`:''}
@@ -2949,7 +2996,7 @@ function vidEmbed(url){
 const myCV = () => PROFILE.videos.filter(v=>role==='manager'||v.d==='all'||v.d===(TEAM[meIdx()]||{}).d);
 function saveProfile(msg){ if(LIVE()) WA.updateCompany({profile:PROFILE}).then(()=>toast(msg),e=>toast('Could not save: '+e.message)); else toast(msg+' (demo)'); }
 const coCard = () => { const P=PROFILE; if(!P.mission&&!P.values.length&&!P.welcome) return '';
- return `<section class="cocard"><div class="coh"><span class="col">${esc(inits(CO.name||'Co'))}</span><div><span class="eyebrow">Our company</span><b>${esc(CO.name||'')}</b></div></div>
+ return `<section class="cocard"><div class="coh"><span class="col">${esc(inits(CO.name||'Co'))}</span><div><b>${esc(CO.name||'')}</b></div></div>
  ${P.welcome?`<p class="cowel">${esc(P.welcome)}</p>`:''}${P.mission?`<p class="comis"><span>Mission</span>${esc(P.mission)}</p>`:''}
  ${P.values.length?`<ul class="coval">${P.values.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}</section>`; };
 const cvList = (list,edit) => list.map(v=>`<div class="cvrow"><button class="cvplay" data-cv="${esc(v.id)}" aria-label="Play ${esc(v.t)}"><span aria-hidden="true">▶</span></button><div class="grow"><b>${esc(v.t)}</b><span>${v.min?v.min+' min · ':''}${v.d==='all'?'Everyone':dname(v.d)} · company lesson${watched.has('cv:'+v.id)?' · <em class="ok">watched</em>':''}</span></div>${edit?`<button class="btn txt sm" data-cvdel="${esc(v.id)}" aria-label="Remove ${esc(v.t)}">Remove</button>`:''}</div>`).join('');
@@ -3315,7 +3362,7 @@ document.addEventListener('click', e=>{
   case 'changelang': $('#ilang').scrollIntoView({behavior:'smooth',block:'start'}); break;
   case 'howok': howSeen[d.k]=1; render(); break;
   case 'howto': { const k=howKey(); openModal(`<h2 style="margin:0 0 12px">${HOWTO[k][0]}</h2><ol class="howlist">${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><button class="btn sec full" data-tour="replay" style="margin-bottom:8px">Take the app tour again</button><button class="btn full" data-act="close">Got it</button>`); break; }
-  case 'more': { const l=HUBS[product].pages.slice(4); openModal(`<h2 style="margin:0 0 12px">More in ${t(product)}</h2>${l.map(([id,ic,k])=>`<button class="morei" data-page="${id}"><i aria-hidden="true">${ic}</i>${t(k)}</button>`).join('')}`); break; }
+  case 'more': { const l=HUBS[product].pages.slice(4); openModal(`<h2 style="margin:0 0 12px">More in ${t(product)}</h2>${l.map(([id,ic,k])=>`<button class="morei" data-page="${id}">${navIco(id,ic)}${t(k)}</button>`).join('')}`); break; }
   case 'seatplus': SEATS++; render(); break;
   case 'seatminus': if(SEATS>TEAM.length){ SEATS--; render(); } else toast('Remove an employee first: all seats are in use'); break;
   case 'holall': openModal(`<h2 style="margin:0 0 4px">Japanese holidays and office closures</h2><p class="note" style="margin:0 0 12px">Public offices, the Legal Affairs Bureau, immigration and banks are closed on these days and at weekends.</p><div class="card" style="padding:4px 16px">${upcomingHol(40).map(holRow).join('')}</div>${holSrc()}`); break;
@@ -3353,6 +3400,7 @@ document.addEventListener('click', e=>{
   case 'simja': simJa=d.v==='1'; document.querySelectorAll('[data-act="simja"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===d.v)); toast(simJa?'Speak Japanese: the mic now listens in Japanese':'The mic now listens in '+(LANGS.find(l=>l[0]===lang)||['','English'])[1]); break;
   case 'simagain': { const fb=sim.fb, ks=[...new Set((fb.practise||[]).flatMap(c=>SIMCAT[c]||[]).concat(sim.focus))].slice(0,6); simSet={dept:sim.dept,focus:{dept:sim.dept,keys:ks},note:(fb.mistakes[0]?('Last time: '+fb.mistakes[0].moment).slice(0,200):sim.note)}; sim=null; render(); window.scrollTo(0,0); toast('Your mistakes are now the focus. Start when ready.'); break; }
   case 'simnew': sim=null; render(); window.scrollTo(0,0); break;
+  case 'simall': { const nt=$('#simnote'); if(nt) simSet.note=nt.value; simAll=true; render(); break; }
   case 'simfbretry': if(sim){ sim.ended=false; simEnd(false); } break;
   case 'simold': { const o=SIMS[+d.i]; if(o) openModal(`<h2 style="font-size:var(--fs-xl)">${esc(SIMENV[o.d][0])}</h2>`+simFbHTML(o.fb,o)); break; }
   case 'docview': { const f=FILES[d.id], doc=DOCS.find(x=>x.id===d.id)||{n:f.name}; openModal(`<h2 style="font-size:var(--fs-xl)">${esc(doc.n)}</h2><p class="note" style="margin:4px 0 12px">${esc(f.name)} · ${esc(f.date)}</p><div class="dview" id="dview"><p class="note">Loading…</p></div>`); WA.docUrl(f.path).then(u=>{ const el=$('#dview'); if(!el) return; const ext=(f.name.split('.').pop()||'').toLowerCase(), img=['png','jpg','jpeg','gif','webp','heic','avif'].includes(ext); el.innerHTML=(img?`<img src="${u}" alt="${esc(doc.n)}">`:ext==='pdf'?`<iframe src="${u}" title="${esc(doc.n)}"></iframe>`:`<p>Preview isn’t available for this file type.</p>`)+`<div class="badges"><a class="btn sec sm" href="${u}" target="_blank" rel="noopener" download="${esc(f.name)}">Download</a><button class="btn sm" data-act="mclose">Done</button></div>`; }).catch(e=>{ closeModal(); toast(e.message); }); break; }
