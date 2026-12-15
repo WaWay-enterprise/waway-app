@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WaWay Business</title>
+<title>WaWay · Do business the Japanese way</title>
+<meta name="description" content="WaWay trains foreign teams in Japanese business etiquette, with lessons by department and a 10-minute AI meeting simulation, and guides founders step by step through opening a company in Japan.">
+<link rel="canonical" href="https://waway.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WaWay">
+<meta property="og:url" content="https://waway.vercel.app/">
+<meta property="og:title" content="WaWay · Do business the Japanese way">
+<meta property="og:description" content="Business etiquette training for teams, and a roadmap to launch your company in Japan.">
+<meta property="og:image" content="https://waway.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WaWay logo, the headline “Do business the Japanese way.” and the kanji 礼 on a navy tile">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WaWay · Do business the Japanese way">
+<meta name="twitter:description" content="Business etiquette training for teams, and a roadmap to launch your company in Japan.">
+<meta name="twitter:image" content="https://waway.vercel.app/assets/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <script src="config.js"></script>
 <script>/* Load Supabase only when it is configured, so it never slows the first paint in demo mode */
 if(window.WAWAY_CONFIG&&WAWAY_CONFIG.supabaseUrl&&WAWAY_CONFIG.supabaseAnonKey) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"><\/script>');</script>
@@ -20,7 +38,7 @@ if(window.WAWAY_CONFIG&&WAWAY_CONFIG.supabaseUrl&&WAWAY_CONFIG.supabaseAnonKey) 
    PICTURE: the working web app: logo login, onboarding interview, calendar link, dashboard, library, team.
    COLOUR and TYPE: washi white, sumi ink, ai-iro navy from the logo for primary actions, shu vermilion as the hanko accent. Zen Kaku Gothic New.
    LAYOUT: centred single column for login and onboarding; sidebar app on desktop, bottom tabs on phones. */
-:root{color-scheme:light only;--bg:light-dark(#F4F2EC,#111316);--paper:light-dark(#FFFFFF,#1b1e23);--ink:light-dark(#1B2640,#ecebe6);--soft:light-dark(#5F6470,#a2a5a9);--line:light-dark(#E2DFD6,#2b2f35);--ai:light-dark(#1B2640,#a9b8ef);--aiInk:light-dark(#FFFFFF,#0e1430);--aiPale:light-dark(#E8EBF4,#1f2742);--shu:light-dark(#C8432B,#f08a6e);--shuText:light-dark(#A3341F,#f08a6e);--shuPale:light-dark(#FBEBE6,#3a201a);--ok:light-dark(#4F7A3A,#9ccc85);--okText:light-dark(#3B5C2B,#9ccc85);--okPale:light-dark(#E6EFDF,#1f3318);--amb:light-dark(#B9811A,#f1c36b);--ambText:light-dark(#7A5410,#f1c36b);--ambPale:light-dark(#F7EDD6,#3a2e12)}
+:root{color-scheme:light only;--bg:light-dark(#F4F2EC,#15140F);--paper:light-dark(#FFFFFF,#1E1D19);--ink:light-dark(#1B2640,#ecebe6);--soft:light-dark(#5E5A51,#A8A49A);--line:light-dark(#E2DFD6,#34312B);--ai:light-dark(#1B2640,#a9b8ef);--aiInk:light-dark(#FFFFFF,#0e1430);--aiPale:light-dark(#E8EBF4,#1f2742);--shu:light-dark(#C8432B,#f08a6e);--shuText:light-dark(#A3341F,#f08a6e);--shuPale:light-dark(#FBEBE6,#3a201a);--ok:light-dark(#4F7A3A,#9ccc85);--okText:light-dark(#3B5C2B,#9ccc85);--okPale:light-dark(#E6EFDF,#1f3318);--amb:light-dark(#B9811A,#f1c36b);--ambText:light-dark(#7A5410,#f1c36b);--ambPale:light-dark(#F7EDD6,#3a2e12);--aiDeep:#2B3D66}
 
 *{box-sizing:border-box;min-width:0}
 :root{--fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:18px;--fs-xl:22px;--fs-2x:26px}
@@ -37,7 +55,7 @@ button{cursor:pointer}
 <body>
 
 <style>
-.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px 40px}
+.gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px 40px}
 .box{width:100%;max-width:520px}
 .logo{width:min(220px,60vw);aspect-ratio:520/477;margin:0 auto 6px;background:var(--ink);-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
 .lead{color:var(--soft);text-align:center;margin:10px 0 22px}
@@ -90,9 +108,11 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
   </section>
   <section class="istep ilogin" id="iprod" hidden>
     <p class="inum">2</p>
-    <h2 data-t="prodQ"></h2>
-    <p class="isub" data-t="prodSub"></p>
-    <div class="iprods" id="iprods" role="group" aria-label="Products"></div>
+    <h2 data-t="intentQ"></h2>
+    <p class="isub" data-t="intentSub"></p>
+    <div class="iints" id="iints" role="group" aria-label="What brings you to Japan"></div>
+    <div id="iprodwrap" hidden><h3 class="iprodh" data-t="prodQ"></h3>
+    <div class="iprods" id="iprods" role="group" aria-label="Products"></div></div>
   </section>
   <section class="istep ilogin" id="ilogin" hidden>
     <p class="inum">3</p>
@@ -160,9 +180,9 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
 <div class="gate ob" id="onboard"><div class="box" id="obox"></div></div>
 
 <style>
-.app{display:none;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.app{display:none;grid-template-columns:240px minmax(0,1fr);min-height:100vh;min-height:100svh}
 .app.on{display:grid}
-.side{background:var(--paper);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;gap:4px}
 .side .sb{display:flex;align-items:center;gap:10px;padding:0 10px 16px;font-weight:900;font-size:var(--fs-xl)}
 .nav{display:flex;align-items:center;gap:10px;border:0;background:none;width:100%;text-align:left;padding:0 12px;min-height:44px;border-radius:12px;color:var(--soft);font-weight:500}
 .nav[aria-current=page]{background:var(--aiPale);color:var(--ai);font-weight:700}
@@ -179,7 +199,7 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
  .mtop{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 16px 0}
  .mtop select{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
- .tabbar .nav{flex-direction:column;gap:2px;font-size:var(--fs-xs);padding:4px;justify-content:center;min-height:52px;text-align:center}
+ .tabbar .nav{flex-direction:column;gap:2px;font-size:var(--fs-xs);padding:4px;justify-content:center;min-height:52px;text-align:center;font-weight:500}
  .tabbar .nav i{font-size:var(--fs-lg)}
 }
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -228,7 +248,7 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
 .vc{border:1px solid var(--line);background:var(--paper);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
 .thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center;color:#fff}
 .thumb .kanji{font-size:44px;font-weight:900;opacity:.9}
-.thumb .len{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);font-size:var(--fs-xs);border-radius:6px;padding:2px 6px}
+.thumb .len{position:absolute;right:8px;bottom:8px;background:rgba(20,28,49,.72);font-size:var(--fs-xs);font-weight:700;border-radius:6px;padding:2px 6px}
 .thumb .done{position:absolute;left:8px;top:8px;background:#fff;color:#0b7a55;font-size:var(--fs-xs);font-weight:700;border-radius:6px;padding:2px 8px}
 .thumb .dp{position:absolute;left:8px;bottom:8px;background:#fff;color:#1b2640;font-size:var(--fs-xs);font-weight:700;border-radius:6px;padding:2px 8px}
 .vc .bd{padding:12px 14px 14px;display:grid;gap:6px}
@@ -311,7 +331,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .ecard b{font-size:var(--fs-md);font-weight:700;line-height:1.3}
 .ecard .meta{font-size:var(--fs-sm);color:var(--soft)}
 .esub{font-size:var(--fs-sm);color:var(--soft);line-height:1.4}
-.elang{font-size:var(--fs-xs);color:var(--soft);letter-spacing:.01em}
+.elang{font-size:var(--fs-xs);color:var(--soft);letter-spacing:.01em;font-weight:500}
 .efor{font-size:var(--fs-sm);color:var(--ink);margin-top:4px}
 .elist{display:grid;gap:8px}
 .ecard .top b{flex:1;min-width:0}.ecard .top .tag{flex:none}
@@ -333,7 +353,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .tgl{display:flex;align-items:center;gap:8px;min-height:46px;font-size:var(--fs-sm)}
 .tgl input{width:20px;height:20px;accent-color:#1B2640}
-.chat{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;min-height:60vh;max-height:calc(100vh - 220px)}
+.chat{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;min-height:60vh;min-height:60svh;max-height:calc(100vh - 220px);max-height:calc(100svh - 220px)}
 .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .bub{max-width:min(560px,88%);padding:10px 14px;border-radius:16px;font-size:var(--fs-sm);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .bub.u{align-self:flex-end;background:var(--ai);color:var(--aiInk);border-bottom-right-radius:4px}
@@ -351,7 +371,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px;display:grid;gap:6px;font-size:var(--fs-sm)}
 .tl div{position:relative}.tl div::before{content:"";position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ai)}
 .tl time{font-weight:700;margin-right:8px}
-@media(max-width:860px){.tabbar{overflow-x:auto}.tabbar .nav{flex:none;width:auto;min-width:72px}.chat{min-height:0;height:calc(100vh - 300px);max-height:none}}
+@media(max-width:860px){.tabbar{overflow-x:visible}.tabbar .nav{flex:1 1 0;width:auto;min-width:0}.chat{min-height:0;height:calc(100vh - 300px);height:calc(100svh - 300px);max-height:none}}
 .drow{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .drow:first-child{border-top:0}
 .drow .grow span{display:block;font-size:var(--fs-sm);color:var(--soft)}
@@ -361,7 +381,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .hubseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--bg);border-radius:12px;padding:4px;margin:6px 0 10px}
 .hubseg button{border:0;background:none;border-radius:9px;min-height:40px;font-size:var(--fs-sm);font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2;padding:4px 2px}
 .hubseg button span{font-size:var(--fs-sm)}
-.hubseg button[aria-pressed=true]{background:var(--paper);color:var(--ai);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hubseg button[aria-pressed=true]{background:var(--paper);color:var(--ai);box-shadow:0 1px 2px rgba(27,38,64,.12)}
 .side .hubseg{grid-auto-flow:row;grid-template-columns:1fr 1fr}
 .hubname{margin:4px 12px 6px;font-size:var(--fs-xs);color:var(--soft);font-weight:700}
 .hubcard{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:280px}
@@ -385,7 +405,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .evc h3{text-wrap:balance}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--bg);border-radius:10px;padding:3px;flex:none}
 .seg2 button{border:0;background:none;border-radius:8px;min-height:36px;padding:0 12px;font-size:var(--fs-sm);font-weight:700;color:var(--soft)}
-.seg2 button[aria-pressed=true]{background:var(--paper);color:var(--ai);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg2 button[aria-pressed=true]{background:var(--paper);color:var(--ai);box-shadow:0 1px 2px rgba(27,38,64,.12)}
 .seg2 button[aria-pressed=true]:first-child{background:var(--ai);color:var(--aiInk)}
 .thumb .rq{position:absolute;right:8px;top:8px;background:var(--shu);color:#fff;font-size:var(--fs-xs);font-weight:700;border-radius:6px;padding:2px 8px}
 .app.on{display:block}
@@ -398,12 +418,12 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .gear[aria-current=page]{background:var(--ai);color:var(--aiInk);border-color:var(--ai)}
 #mlang{display:none}
 .main{margin:0 auto;padding-bottom:190px!important}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(27,38,64,.07)}
 .dock .in{max-width:860px;margin:0 auto;display:grid;gap:6px}
 .dock #mhub:empty,.dock .tabbar:empty{display:none!important}
 .dock .hubseg{margin:0!important;grid-auto-flow:column!important;grid-template-columns:none!important}
-.dock .tabbar{display:flex!important;position:static!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;overflow-x:auto;justify-content:center;gap:2px}
-.dock .tabbar .nav{flex:1 0 auto;flex-direction:column;gap:2px;font-size:var(--fs-xs);padding:4px 6px;justify-content:center;min-height:52px;text-align:center;width:auto;max-width:130px}
+.dock .tabbar{display:flex!important;position:static!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;overflow-x:visible;justify-content:center;gap:2px}
+.dock .tabbar .nav{flex:1 0 auto;flex-direction:column;gap:2px;font-size:var(--fs-xs);padding:4px 6px;justify-content:center;min-height:52px;text-align:center;width:auto;max-width:130px;font-weight:500}
 .dock .tabbar .nav i{font-size:var(--fs-lg)}
 .setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .setwide{grid-column:1/-1}
@@ -412,7 +432,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .emp{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
 .emp:first-child{border-top:0}
 .emp .grow span{display:block;font-size:var(--fs-sm);color:var(--soft)}
-.emp .hist{font-size:var(--fs-xs);color:var(--soft)}
+.emp .hist{font-size:var(--fs-xs);color:var(--soft);font-weight:500}
 .emp select{min-height:40px;font-size:var(--fs-sm)}
 .addemp{display:grid;grid-template-columns:1.2fr 1.4fr 1fr auto;gap:8px;align-items:center}
 .addemp .inp{margin-top:0}
@@ -422,12 +442,12 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .pstats b{display:block;font-size:var(--fs-2x);font-weight:900}.pstats span{font-size:var(--fs-sm);color:var(--soft)}
 .trail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 30px}
 .unit{width:min(560px,100%);background:var(--ai);color:var(--aiInk);border-radius:18px;padding:14px 18px;margin:18px 0 10px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center}
-.unit span{grid-row:1;font-size:var(--fs-xs);opacity:.8}.unit b{grid-column:1/3;font-size:var(--fs-lg)}.unit em{grid-column:3;grid-row:1/3;font-style:normal;font-weight:900}
+.unit span{grid-row:1;font-size:var(--fs-xs);opacity:.8;font-weight:500}.unit b{grid-column:1/3;font-size:var(--fs-lg)}.unit em{grid-column:3;grid-row:1/3;font-style:normal;font-weight:900}
 .node-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;padding:6px 0}
-.node{width:72px;height:72px;border-radius:50%;border:0;display:grid;place-items:center;font-size:var(--fs-2x);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .1s}
-.node:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.node.done{background:var(--ok);color:#fff}
-.node.cur{background:var(--shu);color:#fff;outline:6px solid var(--shuPale)}
+.node{--sh:#C9C4B6;width:72px;height:72px;border-radius:50%;border:0;display:grid;place-items:center;font-size:var(--fs-2x);font-weight:900;box-shadow:0 6px 0 var(--sh);transition:transform .1s}
+.node:active{transform:translateY(3px);box-shadow:0 3px 0 var(--sh)}
+.node.done{--sh:var(--okText);background:var(--ok);color:#fff}
+.node.cur{--sh:var(--shuText);background:var(--shu);color:#fff;outline:6px solid var(--shuPale)}
 .node.next{background:var(--line);color:var(--soft)}
 .ntitle{font-size:var(--fs-sm);max-width:200px;text-align:center;color:var(--soft);line-height:1.35}
 .node.cur~.ntitle,.node.sel~.ntitle{color:var(--ink);font-weight:700}
@@ -438,7 +458,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .thumb{overflow:hidden;background-size:200% 100%!important}
 .thumb img,.player img.pimg,.hubimg img,.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:0}
 .thumb img.ld,.player img.pimg.ld,.hubimg img.ld,.cimg img.ld{opacity:1}
-.thumb::after,.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,18,40,.55));pointer-events:none}
+.thumb::after,.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,0.000) 45%,rgba(10,18,40,0.021) 52%,rgba(10,18,40,0.081) 59%,rgba(10,18,40,0.170) 66%,rgba(10,18,40,0.275) 72%,rgba(10,18,40,0.380) 79%,rgba(10,18,40,0.469) 86%,rgba(10,18,40,0.529) 93%,rgba(10,18,40,0.550) 100%);pointer-events:none}
 .thumb>span{z-index:2}
 .thumb .kanji{position:absolute;left:10px;bottom:8px;font-size:var(--fs-sm)!important;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#1B2640;opacity:1!important}
 .thumb .tl{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap}
@@ -447,7 +467,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .vc:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgba(27,38,64,.35)}
 .vc:hover .thumb img{transform:scale(1.07)}
 .player{background-size:cover}
-.player::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(10,18,40,.15),rgba(10,18,40,.6));z-index:1}
+.player::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(10,18,40,0.150) 0%,rgba(10,18,40,0.167) 12%,rgba(10,18,40,0.216) 25%,rgba(10,18,40,0.289) 38%,rgba(10,18,40,0.375) 50%,rgba(10,18,40,0.461) 62%,rgba(10,18,40,0.534) 75%,rgba(10,18,40,0.583) 88%,rgba(10,18,40,0.600) 100%);z-index:1}
 .player .play,.player .pbar{z-index:2}.player .kanji{z-index:2;opacity:.35!important}
 .play{transition:transform .2s}.play:hover{transform:scale(1.08)}
 .hubimg{position:relative;display:block;margin:-22px -22px 4px;height:130px;overflow:hidden;border-radius:20px 20px 0 0;background:var(--aiPale)}
@@ -472,7 +492,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 @keyframes popin{from{opacity:0;transform:scale(.6)}}
 .meter i{transition:width .9s cubic-bezier(.2,.7,.2,1)}
 .gear{transition:transform .5s}.gear:hover{transform:rotate(60deg)}
-.photocredit{font-size:var(--fs-xs);color:var(--soft);text-align:center;margin-top:18px}
+.photocredit{font-size:var(--fs-xs);color:var(--soft);text-align:center;margin-top:18px;font-weight:500}
 .photocredit a{color:inherit}
 .bizgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .bizopt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -484,8 +504,8 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .bizprev{margin-top:14px;animation:rise .4s both}
 .bizchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px 8px 8px;font:inherit;font-weight:700;cursor:pointer}
 .bizchip span{width:28px;height:28px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:var(--fs-sm)}
-.road .unit{background:linear-gradient(120deg,var(--ai),#2a3a5e)}
-.road .unit.ok{background:linear-gradient(120deg,var(--ok),#3d6230)}
+.road .unit{background:linear-gradient(120deg,var(--ai) 0%,color-mix(in oklab,var(--aiDeep) 7%,var(--ai)) 17%,color-mix(in oklab,var(--aiDeep) 25%,var(--ai)) 33%,color-mix(in oklab,var(--aiDeep) 50%,var(--ai)) 50%,color-mix(in oklab,var(--aiDeep) 75%,var(--ai)) 67%,color-mix(in oklab,var(--aiDeep) 93%,var(--ai)) 83%,var(--aiDeep) 100%)}
+.road .unit.ok{background:linear-gradient(120deg,var(--ok) 0%,color-mix(in oklab,var(--okText) 7%,var(--ok)) 17%,color-mix(in oklab,var(--okText) 25%,var(--ok)) 33%,color-mix(in oklab,var(--okText) 50%,var(--ok)) 50%,color-mix(in oklab,var(--okText) 75%,var(--ok)) 67%,color-mix(in oklab,var(--okText) 93%,var(--ok)) 83%,var(--okText) 100%)}
 .rnode{width:64px;height:64px;font-size:var(--fs-xl);cursor:pointer;font-family:inherit}
 .rnode.next{background:var(--paper);color:var(--ai);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
 .rnode.sel{outline:4px solid var(--kincha,#B9811A);outline-offset:3px}
@@ -538,16 +558,16 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .recs{margin-bottom:18px}.rec{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.rec .tag{align-self:flex-start}
 .holwarn{margin-top:8px;background:#FBEDEA;border-left:4px solid var(--shu);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}.holwarn b{color:var(--shu);font-size:var(--fs-sm)}.holwarn span{font-size:var(--fs-sm);color:var(--soft)}
 .chip.holchip{border-color:var(--shu);color:var(--shu)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9;overflow-y:auto}
+.modal{position:fixed;inset:0;background:rgba(20,28,49,.5);display:none;place-items:center;padding:16px;z-index:9;overflow-y:auto}
 .modal.on{display:grid;animation:mfade .18s ease both}
 .modal.on .mbox{animation:mrise .24s cubic-bezier(.2,.7,.2,1) both}
 @keyframes mfade{from{opacity:0}}
-@keyframes mrise{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes mrise{from{transform:translateY(16px) scale(.98)}}
 html.modal-open{overflow:hidden}
 #gmap:empty{background:linear-gradient(90deg,var(--line) 0,var(--bg) 40%,var(--line) 80%) 0 0/200% 100%;animation:shimmer 1.2s linear infinite;border-radius:14px}
 @keyframes shimmer{to{background-position:-200% 0}}
 button,a,.chip,.vc,input,select{touch-action:manipulation}
-.mbox{position:relative;background:var(--paper);border-radius:20px;padding:22px;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto}
+.mbox{position:relative;background:var(--paper);border-radius:20px;padding:22px;width:100%;max-width:560px;max-height:calc(100vh - 32px);max-height:calc(100svh - 32px);overflow-y:auto}
 .mbox label{display:block;font-size:var(--fs-sm);color:var(--soft);margin-top:14px}
 .mbox .sel{width:100%;margin-top:6px}
 .mbox .inp{margin-top:6px}
@@ -572,14 +592,14 @@ h1,h2,h3{letter-spacing:-.01em}
 .side .backall{border:0;background:none;color:var(--soft);font:inherit;font-size:var(--fs-sm);text-align:left;padding:4px 10px;cursor:pointer;border-radius:8px}
 .side .backall:hover{color:var(--ai);background:var(--aiPale)}
 .prodname{display:flex;gap:10px;align-items:center;padding:12px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
-.prodname b{display:block;font-size:var(--fs-lg)}.prodname span:not(.prodic){display:block;font-size:var(--fs-xs);color:var(--soft);line-height:1.3}
+.prodname b{display:block;font-size:var(--fs-lg)}.prodname span:not(.prodic){display:block;font-size:var(--fs-xs);color:var(--soft);line-height:1.3;font-weight:500}
 .prodname .prodic{width:40px;height:40px;border-radius:12px;font-size:var(--fs-lg);margin:0;flex:none}
 .navlist{display:grid;gap:2px}
 .navlist .nav{min-height:46px;font-size:var(--fs-sm)}
 .navlist .nav i{width:22px;text-align:center;font-style:normal}
 @media(min-width:900px){
  .app.on:not(.noside){display:grid!important;grid-template-columns:248px minmax(0,1fr)}
- .app.on:not(.noside) .side{display:flex!important;padding:16px 12px;height:100vh;position:sticky;top:0}
+ .app.on:not(.noside) .side{display:flex!important;padding:16px 12px;height:100vh;height:100svh;position:sticky;top:0}
  .dock{display:none!important}
  .main{padding-bottom:64px!important}
 }
@@ -609,7 +629,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .also{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;color:var(--soft);font-size:var(--fs-sm)}
 .also span{margin-right:4px}
 /* hero = the one next step */
-.hero{background:linear-gradient(135deg,var(--ai),#2b3d66);color:#fff;border-radius:24px;padding:24px;margin-bottom:8px;box-shadow:0 24px 48px -30px rgba(27,38,64,.8)}
+.hero{background:linear-gradient(135deg,var(--ai) 0%,color-mix(in oklab,var(--aiDeep) 7%,var(--ai)) 17%,color-mix(in oklab,var(--aiDeep) 25%,var(--ai)) 33%,color-mix(in oklab,var(--aiDeep) 50%,var(--ai)) 50%,color-mix(in oklab,var(--aiDeep) 75%,var(--ai)) 67%,color-mix(in oklab,var(--aiDeep) 93%,var(--ai)) 83%,var(--aiDeep) 100%);color:#fff;border-radius:24px;padding:24px;margin-bottom:8px;box-shadow:0 24px 48px -30px rgba(27,38,64,.8)}
 .hero .eyebrow{color:#F3B7A9}
 .hero h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 6px;color:#fff}
 .hero>p{margin:0 0 16px;color:rgba(255,255,255,.82);max-width:62ch}
@@ -625,7 +645,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .sg.done::before,.sg.cur::before{background:#fff}
 .sg i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:var(--fs-sm);background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);position:relative;z-index:1}
 .sg.done i{background:#fff;color:var(--ai)}.sg.cur i{background:var(--shu);color:#fff;box-shadow:0 0 0 4px rgba(200,67,43,.35)}
-.sg em{font-style:normal;font-size:var(--fs-xs);color:rgba(255,255,255,.7);text-align:center;line-height:1.2;max-width:96px}
+.sg em{font-style:normal;font-size:var(--fs-xs);color:rgba(255,255,255,.7);text-align:center;line-height:1.2;max-width:96px;font-weight:500}
 @media(max-width:700px){.sg em{display:none}.sg.cur em{display:block;position:absolute;top:38px;white-space:nowrap;color:#fff}.stages{padding-bottom:18px}}
 .hchk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
 .hchk li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.08);border-radius:14px;padding:12px}
@@ -682,13 +702,70 @@ h1,h2,h3{letter-spacing:-.01em}
 
 /* ===== Intro: logo + motto, then language, then login ===== */
 .gate.intro{display:block;padding:0;min-height:0}
-.ihero{height:150vh;position:relative}
-#ilang{margin-top:-55vh;position:relative;z-index:1;background:linear-gradient(180deg,rgba(244,242,236,0) 0,var(--bg) 22%)}
+.ihero{height:150vh;height:150svh;position:relative}
+#ilang{margin-top:-55vh;margin-top:-55svh;position:relative;z-index:1;background:linear-gradient(180deg,rgba(244,242,236,0.000) 0%,rgba(244,242,236,0.038) 3%,rgba(244,242,236,0.146) 6%,rgba(244,242,236,0.309) 8%,rgba(244,242,236,0.500) 11%,rgba(244,242,236,0.691) 14%,rgba(244,242,236,0.854) 16%,rgba(244,242,236,0.962) 19%,rgba(244,242,236,1.000) 22%)}
 #ilang,#ilogin,#iprod{background-color:transparent}
-.iprods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;width:100%;max-width:780px;margin-top:28px}
+#iprod{max-width:100%;box-sizing:border-box}
+.iprods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;width:100%;max-width:780px;margin-top:28px}
 .iprod{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:24px;padding:26px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
 .iprod:hover{transform:translateY(-3px);border-color:var(--ai);box-shadow:0 18px 36px -22px rgba(27,38,64,.45)}
 .iprod[aria-pressed=true]{border-color:var(--ai);background:var(--aiPale)}
+.iints{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;width:100%;max-width:780px;margin-top:24px}
+.iint{display:flex;flex-direction:column;gap:4px;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:16px 18px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
+.iint b{font-size:var(--fs-md);font-weight:700;line-height:1.3}.iint span{font-size:var(--fs-sm);color:var(--soft)}
+.iint:hover{border-color:var(--ai)}.iint[aria-pressed=true]{border-color:var(--ai);background:var(--aiPale);box-shadow:inset 0 0 0 1px var(--ai)}
+#iprodwrap{width:100%;max-width:780px;margin-top:32px}.iprodh{font-size:var(--fs-lg);font-weight:700;margin:0;text-align:center}
+.iprod.rec{border-color:var(--ai);box-shadow:0 0 0 1px var(--ai)}.irec{font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--aiInk);background:var(--ai);padding:4px 10px;border-radius:999px}
+.tchlink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin-bottom:16px}.tchlink .grow{display:flex;flex-direction:column}.tchlink .grow span{font-size:var(--fs-sm);color:var(--soft)}
+/* Voice and business simulation */
+/* Voice mode: full screen in svh, eased background, the orb canvas fades as one group */
+.voice{position:fixed;inset:0;z-index:20;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;gap:10px;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));color:var(--aiInk);
+ background:radial-gradient(circle at 50% 40%,#2B3F75 0%,#28396A 10%,#243362 20%,#212E57 32%,#1E294D 46%,#1B2443 62%,#172038 80%,#141C31 100%);opacity:0;transition:opacity .25s ease}
+.voice.on{opacity:1}.voice[hidden]{display:none}
+.vtop{width:100%;max-width:520px;display:flex;align-items:center;gap:12px}.vwho{flex:1;display:flex;flex-direction:column}.vwho b{font-size:var(--fs-lg)}.vwho span{font-size:var(--fs-sm);opacity:.85}
+.voice .simclock{background:rgba(232,235,244,.14);color:var(--aiInk)}.voice .simclock.late{background:var(--shu);color:#fff}
+.vorb{flex:none;margin-block:auto;border:0;background:none;padding:0;border-radius:50%;width:min(78vw,340px,44svh);aspect-ratio:1;cursor:pointer}
+.vorb canvas{width:100%;height:100%;display:block}
+.vstate{margin:0;font-weight:700;font-size:var(--fs-md);text-align:center}
+.vcap{margin:0;max-width:520px;min-height:3.2em;text-align:center;font-size:var(--fs-md);line-height:1.5;opacity:.92;text-wrap:pretty}.vcap i.act{opacity:.75}.vyou{opacity:.9}
+.vbtns{display:flex;gap:12px;flex-wrap:nowrap;justify-content:center;align-items:flex-end}
+.vbtn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px;min-height:72px;padding:10px 12px;border:0;border-radius:18px;background:rgba(232,235,244,.12);color:var(--aiInk);font-weight:700;font-size:var(--fs-sm);white-space:nowrap}
+.vbtn b{font-size:22px;line-height:1}.vbtn.talk{background:var(--aiInk);color:var(--ai);min-width:96px;box-shadow:0 10px 24px -12px rgba(10,16,32,.9)}.vbtn.talk[aria-pressed=true]{background:var(--shu);color:#fff;box-shadow:0 10px 24px -10px rgba(140,40,22,.85)}
+.vbtn.end b{color:var(--shu)}
+.vnote{margin:0;font-size:var(--fs-xs);font-weight:500;opacity:.8;text-align:center}
+.voice :focus-visible{outline:3px solid var(--aiInk);outline-offset:3px}
+.simbtns{display:flex;gap:8px;flex-wrap:nowrap}
+.vgo .vdot{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E8ECF7,#8EA3E0 45%,#3D5AA8);box-shadow:0 0 0 3px rgba(142,163,224,.35)}
+@media(max-width:560px){.simbar .simbtns{width:100%}.simbar .simbtns .btn{flex:1}}
+.li.rq{width:100%;background:none;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:10px 2px;display:flex;align-items:center;gap:12px}.li.rq:first-child{border-top:0}.li.rq .grow{display:flex;flex-direction:column;text-align:left}.li.rq .grow span{font-size:var(--fs-sm);color:var(--soft)}
+.btn.mic{min-width:48px;padding:0 12px;font-size:18px}.btn.mic.on{background:var(--shu);color:#fff;animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 6px rgba(200,67,43,.22)}}
+.micbar{display:flex;align-items:center;gap:10px;margin:0 10px 8px;padding:8px 12px;border-radius:12px;background:#fbeae6;color:var(--shuText,#8a2a19);font-size:var(--fs-sm)}.micbar[hidden]{display:none}
+.micbar .dot{width:10px;height:10px;border-radius:50%;background:var(--shu);flex:none;animation:micp 1.2s ease-in-out infinite}
+.michint{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.michint .btn{min-height:32px;padding:0 6px;text-decoration:underline}
+.whylist{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:12px}.whylist li{display:flex;gap:12px;align-items:flex-start}.whylist li>span{flex:none;width:34px;height:34px;border-radius:10px;background:var(--aiPale);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:13px}.whylist li div{display:flex;flex-direction:column}.whylist li div span{font-size:var(--fs-sm);color:var(--soft)}
+.simenv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
+.senv{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:1.5px solid var(--line)}.senv .grow{display:flex;flex-direction:column;gap:2px}.senv .grow>span:last-child{font-size:var(--fs-sm);color:var(--soft)}
+.senv[aria-pressed=true]{border-color:var(--ai);box-shadow:0 0 0 2px var(--ai) inset}
+.simk{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+.simfoc{flex-wrap:wrap}.simfoc .chip{height:auto;min-height:40px;padding:6px 14px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;white-space:normal;text-align:left}.simfoc .chip small{font-size:12px;font-weight:500;opacity:.85}
+.simgo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:18px}
+.simmgrh{display:flex;flex-direction:column;gap:2px}.simmgrh span{font-size:var(--fs-sm);color:var(--soft)}.simmgr{margin-bottom:8px}.simmgr .sel{margin-top:6px}.simmgr .cats{flex-wrap:wrap}
+.simbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.simbar .grow{display:flex;flex-direction:column;min-width:160px}.simbar .grow span{font-size:var(--fs-sm);color:var(--soft)}
+.simclock{font-variant-numeric:tabular-nums;font-weight:700;background:var(--aiPale);color:var(--ai);border-radius:99px;padding:6px 12px}.simclock.late{background:#fbeae6;color:var(--shu)}
+.simgoal{font-size:var(--fs-sm);margin:0 0 10px}.simgoal span{display:block;color:var(--soft)}
+.simchat{min-height:50vh;min-height:50svh}.bub i.act{color:var(--soft)}.bub.u i.act{color:inherit;opacity:.85}
+.simopts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px}.simopts .seg2 button{padding:0 12px;min-height:36px}
+.simscore{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.simscore h2{margin:2px 0 4px;font-size:var(--fs-xl)}.simscore p{margin:0}
+.ring{--c:var(--ai);flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(closest-side,var(--paper) 78%,transparent 80%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}.ring.ok{--c:var(--ok)}.ring.mid{--c:var(--amb)}.ring.low{--c:var(--shu)}.ring b{font-size:28px;line-height:1}.ring small{font-size:12px;color:var(--soft);font-weight:500}
+.simh{font-size:var(--fs-md);margin:20px 0 8px}.simwell{margin:0;padding-left:20px;display:grid;gap:4px}
+.simmis{display:grid;gap:10px}.mis{border-left:3px solid var(--shu);padding:4px 0 4px 12px}.mis q{font-weight:700;display:block}.mis p{margin:4px 0 0;font-size:var(--fs-sm);color:var(--soft)}.mis .better{color:var(--ink)}
+.phr{display:grid;gap:8px}.phr div{display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:8px 12px}.phr span{font-size:var(--fs-sm);color:var(--soft)}
+.simtr summary{cursor:pointer;font-weight:700}.simtr .msgs{max-height:60vh;max-height:60svh;padding:12px 0 0}
+.spin{display:inline-block;width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ai);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){.compose .btn.mic{min-width:44px;padding:0 10px}}
+.evgo{font-size:var(--fs-sm);margin:8px 0 0;color:var(--soft)}.evgo b{color:var(--ink);margin-right:6px}
+.tchd{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:var(--fs-sm)}.tchd dt{color:var(--soft);font-size:var(--fs-xs);font-weight:500}.tchd dd{margin:0;font-weight:600}
 .iprod .ipk{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--ai);color:var(--aiInk);font-size:var(--fs-2x);font-weight:900;margin-bottom:4px}
 .iprod.launch .ipk{background:var(--shu);color:#fff}
 .iprod b{font-size:clamp(20px,2.6vw,24px);font-weight:800;line-height:1.2}
@@ -696,7 +773,7 @@ h1,h2,h3{letter-spacing:-.01em}
 @media(prefers-reduced-motion:reduce){.iprod{transition:none}}
 .istick.gone .iin,.istick.gone .scrollcue{visibility:hidden}
 [hidden]{display:none!important}
-.istick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fff 0%,var(--bg) 62%)}
+.istick{position:sticky;top:0;height:100vh;height:100svh;height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,var(--paper) 0%,color-mix(in oklab,var(--bg) 7%,var(--paper)) 10%,color-mix(in oklab,var(--bg) 25%,var(--paper)) 21%,color-mix(in oklab,var(--bg) 50%,var(--paper)) 31%,color-mix(in oklab,var(--bg) 75%,var(--paper)) 41%,color-mix(in oklab,var(--bg) 93%,var(--paper)) 52%,var(--bg) 62%)}
 .iin{text-align:center;padding:0 20px;will-change:transform,opacity;transform:translate3d(0,0,0)}
 .iwrap{opacity:0}
 .ihero.ready .iwrap{animation:iup 1.1s cubic-bezier(.16,1,.3,1) both}
@@ -711,7 +788,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .scrollcue i{width:24px;height:38px;border:2px solid var(--soft);border-radius:14px;position:relative}
 .scrollcue i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--shu);animation:cue 1.6s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
-.istep{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 20px;text-align:center;scroll-margin-top:0}
+.istep{min-height:100vh;min-height:100svh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 20px;text-align:center;scroll-margin-top:0}
 .istep h2{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.03em;margin:0}
 .inum{width:40px;height:40px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;font-weight:800;margin:0 auto 16px}
 .isub{color:var(--soft);margin:10px 0 28px}
@@ -782,8 +859,8 @@ h1,h2,h3{letter-spacing:-.01em}
 .rres button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px;cursor:pointer;font:inherit;color:var(--ink)}
 .rres button:hover,.rres button:focus-visible{background:var(--bg)}
 .rres .k{flex:none;min-width:54px;height:30px;padding:0 6px;border-radius:6px;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:var(--fs-xs);font-weight:900}
-.rres b{font-weight:600}.rres small{display:block;color:var(--soft);font-size:var(--fs-xs)}.rres p{margin:0;padding:12px;color:var(--soft);font-size:var(--fs-sm)}
-.streetwrap{position:relative;margin:0 calc(-1 * var(--padx,0px));border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(#EEF1F4,var(--bg) 78%)}
+.rres b{font-weight:600}.rres small{display:block;color:var(--soft);font-size:var(--fs-xs);font-weight:500}.rres p{margin:0;padding:12px;color:var(--soft);font-size:var(--fs-sm)}
+.streetwrap{position:relative;margin:0 calc(-1 * var(--padx,0px));border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(#EFEDE6 0%,color-mix(in oklab,var(--bg) 7%,#EFEDE6) 13%,color-mix(in oklab,var(--bg) 25%,#EFEDE6) 26%,color-mix(in oklab,var(--bg) 50%,#EFEDE6) 39%,color-mix(in oklab,var(--bg) 75%,#EFEDE6) 52%,color-mix(in oklab,var(--bg) 93%,#EFEDE6) 65%,var(--bg) 78%)}
 .street{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin}
 .street:focus-visible{outline:3px solid var(--shu);outline-offset:-3px}
 .scene{position:relative;display:flex;align-items:flex-end;padding:72px 24px 0;width:max-content;min-width:100%}
@@ -827,7 +904,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .xbtn:hover{background:var(--bg)}
 .mbox>.xbtn.mx{position:absolute;top:10px;right:10px;width:38px;height:38px;font-size:var(--fs-lg);z-index:2}
 .mbox:has(>.mx)>h2:first-of-type,.mbox:has(>.mx)>h3:first-of-type{padding-right:44px}
-.dview{display:grid;gap:12px}.dview img,.dview iframe{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.dview iframe{height:min(70vh,640px)}.dview img{max-height:70vh;object-fit:contain}
+.dview{display:grid;gap:12px}.dview img,.dview iframe{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.dview iframe{height:min(70vh,640px);height:min(70svh,640px)}.dview img{max-height:70vh;max-height:70svh;object-fit:contain}
 .obar .crumb{font-size:var(--fs-sm);color:var(--soft)}
 .ohead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding-top:10px}
 .ohead .sign{position:relative;left:auto;top:auto;transform:none;width:168px;height:58px}
@@ -847,7 +924,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .osec{margin:0 0 8px;font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:800}
 .ostep{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .ostep:first-of-type{border-top:0;padding-top:4px}
-.ostep.now{background:linear-gradient(90deg,var(--shuPale),transparent 70%);margin:0 -18px;padding-left:18px;padding-right:18px;border-radius:10px}
+.ostep.now{background:linear-gradient(90deg,var(--shuPale) 0%,color-mix(in oklab,transparent 7%,var(--shuPale)) 12%,color-mix(in oklab,transparent 25%,var(--shuPale)) 23%,color-mix(in oklab,transparent 50%,var(--shuPale)) 35%,color-mix(in oklab,transparent 75%,var(--shuPale)) 47%,color-mix(in oklab,transparent 93%,var(--shuPale)) 58%,transparent 70%);margin:0 -18px;padding-left:18px;padding-right:18px;border-radius:10px}
 .ostep b{display:block;font-size:var(--fs-sm)}
 .ostep p{margin:4px 0 0;font-size:var(--fs-sm);color:var(--soft)}
 .otag{display:inline-block;font-size:var(--fs-xs);font-weight:800;color:var(--shu);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
@@ -859,19 +936,19 @@ h1,h2,h3{letter-spacing:-.01em}
 .obring input{width:18px;height:18px;margin-top:2px;accent-color:var(--ok);flex:none}
 .oloc{display:flex;gap:12px;align-items:flex-start}
 .oloc .pin{flex:none;width:44px;height:44px;border-radius:12px;background:var(--shuPale);display:grid;place-items:center;position:static}
-.oloc b{display:block;font-size:var(--fs-sm)}.oloc span{display:block;font-size:var(--fs-sm)}.oloc small{display:block;color:var(--soft);font-size:var(--fs-xs);margin-top:2px}
+.oloc b{display:block;font-size:var(--fs-sm)}.oloc span{display:block;font-size:var(--fs-sm)}.oloc small{display:block;color:var(--soft);font-size:var(--fs-xs);margin-top:2px;font-weight:500}
 .omap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .omap .btn{justify-content:center;text-decoration:none}
 .okv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:var(--fs-sm);margin:0}
 .okv dt{color:var(--soft)}.okv dd{margin:0;font-weight:600}
 .opro{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit;color:var(--ink)}
 .opro .pk{flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-weight:900;font-family:"Zen Kaku Gothic New"}
-.opro b{display:block;font-size:var(--fs-sm)}.opro small{color:var(--soft);font-size:var(--fs-xs)}.opro>span:last-child{margin-left:auto;font-size:var(--fs-xl);color:var(--soft)}
+.opro b{display:block;font-size:var(--fs-sm)}.opro small{color:var(--soft);font-size:var(--fs-xs);font-weight:500}.opro>span:last-child{margin-left:auto;font-size:var(--fs-xl);color:var(--soft)}
 .onav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;margin-bottom:96px}
 .onav button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:60px;padding:10px 14px;border:1px solid var(--line);background:var(--paper);border-radius:14px;cursor:pointer;font:inherit;color:var(--ink)}
 .onav button:last-child{align-items:flex-end;text-align:right}
-.onav small{font-size:var(--fs-xs);color:var(--soft)}.onav b{font-size:var(--fs-sm)}
-.odock{position:fixed;left:0;right:0;bottom:var(--dockh,0px);z-index:5;box-shadow:0 -4px 16px rgba(0,0,0,.05);display:flex;gap:10px;align-items:center;background:var(--paper);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom))}
+.onav small{font-size:var(--fs-xs);color:var(--soft);font-weight:500}.onav b{font-size:var(--fs-sm)}
+.odock{position:fixed;left:0;right:0;bottom:var(--dockh,0px);z-index:5;box-shadow:0 -4px 16px rgba(27,38,64,.07);display:flex;gap:10px;align-items:center;background:var(--paper);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom))}
 .odock .txt{flex:1;font-size:var(--fs-sm);color:var(--soft);line-height:1.3}.odock .txt b{display:block;color:var(--ink);font-size:var(--fs-sm)}
 #toast .undo{border:0;background:none;color:light-dark(#F3B7A9,#C8432B);font-weight:800;cursor:pointer;min-height:32px;padding:0 6px;font:inherit}
 @media(prefers-reduced-motion:reduce){.sign .in,.bld .art svg{transition:none}.bld.flash .art svg{animation:none}}
@@ -880,7 +957,7 @@ h1,h2,h3{letter-spacing:-.01em}
 #tour{position:fixed;inset:0;z-index:60}
 .tour-dim{position:fixed;inset:0;background:rgba(16,20,29,.55);animation:tfade .25s}
 .tour-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--shu),0 0 0 9999px rgba(16,20,29,.55);transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.tour-card{position:fixed;background:var(--paper);color:var(--ink);border-radius:18px;padding:18px 18px 14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);animation:tin .3s cubic-bezier(.2,.8,.2,1)}
+.tour-card{position:fixed;background:var(--paper);color:var(--ink);border-radius:18px;padding:18px 18px 14px;box-shadow:0 24px 60px -20px rgba(20,28,49,.55);animation:tin .3s cubic-bezier(.2,.8,.2,1)}
 .tour-card.center{left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));animation:tfade .3s}
 .tour-n{font-size:var(--fs-xs);font-weight:800;color:var(--shu);letter-spacing:.04em}
 .tour-card h2{margin:4px 0 6px;font-size:var(--fs-xl);line-height:1.25}
@@ -898,7 +975,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .tabbar.sliding .nav.hot{transform:translateY(-3px) scale(1.06);color:var(--ai)}
 .tabbar.sliding .tabpill{background:light-dark(#DCE1EE,#2b3550)}
 .tabbar .nav span{white-space:nowrap}
-.dock .tabbar{overflow:visible}.dock .tabbar .nav{flex:1 1 0;min-width:0!important;width:auto;padding-left:2px;padding-right:2px}.dock .tabbar .nav span{font-size:var(--fs-xs);overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dock .tabbar{overflow:visible}.dock .tabbar .nav{flex:1 1 0;min-width:0!important;width:auto;padding-left:2px;padding-right:2px}.dock .tabbar .nav span{font-size:var(--fs-xs);overflow:hidden;text-overflow:ellipsis;max-width:100%;font-weight:500}
 @media(prefers-reduced-motion:reduce){.tabbar .tabpill,.tabbar .nav{transition:none}}
 .evsw{margin:-4px 0 16px}
 /* ---------- team ---------- */
@@ -918,7 +995,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .tmh .grow .tag{align-self:flex-start}
 .twhy{margin:0;font-size:var(--fs-sm);color:#8a2c1b;background:var(--shuPale);border-radius:10px;padding:8px 10px}
 .tmp .tmpl{display:flex;justify-content:space-between;font-size:var(--fs-sm);margin-bottom:6px}.tmp .tmpl span{color:var(--soft)}
-.tml{display:block;font-size:var(--fs-xs);color:var(--soft);margin-top:6px}
+.tml{display:block;font-size:var(--fs-xs);color:var(--soft);margin-top:6px;font-weight:500}
 .tmf{display:flex;gap:8px;align-items:center}.tmf .sel{flex:1;min-height:42px;font-size:var(--fs-sm)}.tmf .btn{flex:none}
 .tmn{margin:0;text-align:left}
 /* ---------- learning plan hub ---------- */
@@ -927,19 +1004,19 @@ h1,h2,h3{letter-spacing:-.01em}
 .hublines line{stroke:var(--line);stroke-width:.5;vector-effect:non-scaling-stroke;stroke-width:2}
 .hubc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;aspect-ratio:1;border-radius:50%;background:var(--ai);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 0 0 8px var(--bg),0 0 0 9px var(--line),0 18px 40px -18px rgba(27,38,64,.6)}
 .hubc .hubl{font-size:clamp(22px,5vw,34px);font-weight:900;letter-spacing:.02em;line-height:1}
-.hubc b{font-size:clamp(11px,1.9vw,14px);margin-top:6px;line-height:1.2}
-.hubc small{font-size:clamp(9.5px,1.5vw,12px);opacity:.75;margin-top:2px}
+.hubc b{font-size:clamp(12px,1.9vw,14px);font-weight:500;margin-top:6px;line-height:1.2}
+.hubc small{font-size:12px;font-weight:500;opacity:.75;margin-top:2px}
 .hubn{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:clamp(76px,22%,120px);color:var(--ink)}
 .hubring{position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(27,38,64,.5);display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .hubring svg{position:absolute;inset:6%;width:88%;height:88%;transform:rotate(-90deg)}
 .hubring .trk{fill:none;stroke:var(--line);stroke-width:7}.hubring .val{fill:none;stroke:var(--ok);stroke-width:7;stroke-linecap:round}
 .hubi{font-size:clamp(14px,2.8vw,19px);font-weight:900}
 .hubt{position:absolute;top:100%;margin-top:6px;width:150%;text-align:center;line-height:1.2;pointer-events:none}
-.hubt b{display:block;font-size:clamp(12.5px,2.2vw,15px)}.hubt small{display:block;font-size:clamp(10.5px,1.7vw,12px);color:var(--soft)}
+.hubt b{display:block;font-size:clamp(13px,2.2vw,15px)}.hubt small{display:block;font-size:12px;font-weight:500;color:var(--soft)}
 @media(hover:hover){.hubn:hover .hubring{transform:scale(1.06);box-shadow:0 0 0 2px var(--ai),0 14px 30px -14px rgba(27,38,64,.55)}}
 .hubn:active .hubring{transform:scale(.96)}
 .hubn:focus-visible{outline:none}.hubn:focus-visible .hubring{box-shadow:0 0 0 3px var(--shu)}
-.hubleg{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--soft);margin-top:40px}
+.hubleg{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--soft);margin-top:40px;font-weight:500}
 .hubleg .ring0{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--ok);vertical-align:-2px;margin-right:6px}
 .dlead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.dlead .sel{min-height:42px}
 .dfaces{display:flex;align-items:center;gap:0;margin-left:auto}.dfaces .face2{margin-left:-8px}.dfaces .note{margin-left:10px}
@@ -958,6 +1035,30 @@ h1,h2,h3{letter-spacing:-.01em}
 .cvform{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
 .cvf2{display:grid;grid-template-columns:110px 1fr;gap:10px}
 .cvframe{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.cvframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---- Polish checklist ---- */
+/* 5. Button labels stay on one line */
+.btn,.chip,.seg2 button,.vbtn{white-space:nowrap}
+.row,.badges,.heroacts,.hbtns{flex-wrap:wrap}
+/* 7. Slashed zeros in code */
+code,kbd,samp,pre.code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1;font-size:.92em}
+/* 11. Focus ring stays visible on dark backgrounds too */
+.hero :focus-visible,.dark :focus-visible{outline-color:#fff}
+/* 17. Hang the opening quote mark into the margin */
+html{hanging-punctuation:first allow-end}
+.mis q{text-indent:-.42em}
+@supports (hanging-punctuation:first){.mis q{text-indent:0}}
+.mis q{display:block}
+/* 1. Fewer alignment lines: inline text buttons line up with the text around them */
+.michint .btn{padding-inline:0;min-height:32px}
+
+/* focus chips in the simulation wrap their two-line labels */
+.simmgr .cats,.cats.simfoc{flex-wrap:wrap;overflow-x:visible}
+.simfoc .chip{white-space:normal;max-width:100%;height:auto;min-height:40px;padding-block:8px;text-align:left;line-height:1.3}
+/* the zigzag lesson path narrows on small phones */
+@media(max-width:440px){.node-wrap{--zz:.45}.ntitle{max-width:calc(100vw - 48px)}}
+@media(max-width:360px){.node-wrap{--zz:.25}.hubt{width:min(130%,96px)}}
+.hubt{width:min(150%,130px)}
 </style>
 
 <div class="app" id="app">
@@ -981,6 +1082,16 @@ const LANGS = [['en','English'],['es','Español'],['ja','日本語'],['hi','ह�
 const T = {
  tag:['Japanese business etiquette for your team, and a guided path to launch and hire in Japan.','Etiqueta empresarial japonesa para tu equipo y una ruta guiada para lanzar y contratar en Japón.','チームのための日本のビジネスマナーと、日本での起業・採用をガイドするロードマップ。','आपकी टीम के लिए जापानी बिज़नेस शिष्टाचार, और जापान में कंपनी शुरू करने व भर्ती करने का गाइडेड रास्ता।'],
  signinAs:['Sign in as','Entrar como','ログイン：','इस रूप में साइन इन करें:'],
+ teachers:['Teachers','Profesores','講師','शिक्षक'],
+ intentQ:['What brings you to Japan?','¿Qué te trae a Japón?','日本での目的は？','आप जापान क्यों आ रहे हैं?'],
+ intentSub:['Answer one question and we’ll recommend where to start.','Responde una pregunta y te recomendamos por dónde empezar.','1つ答えると、最適なスタートをおすすめします。','एक सवाल का जवाब दें, हम बताएंगे कहाँ से शुरू करें।'],
+ inWork:['I do business with Japanese companies','Hago negocios con empresas japonesas','日本企業と仕事をしている','मैं जापानी कंपनियों के साथ व्यापार करता/करती हूँ'],
+ inWorkD:['Meetings, clients or a team in Japan','Reuniones, clientes o un equipo en Japón','会議・顧客・日本のチーム','जापान में मीटिंग, क्लाइंट या टीम'],
+ inStart:['I’m starting or moving a company to Japan','Estoy creando o trasladando una empresa a Japón','日本で会社を設立・移転する','मैं जापान में कंपनी शुरू या शिफ़्ट कर रहा/रही हूँ'],
+ inStartD:['Registration, visa, offices and experts','Registro, visa, oficinas y expertos','登記・ビザ・役所・専門家','पंजीकरण, वीज़ा, दफ़्तर और विशेषज्ञ'],
+ inBoth:['Both','Ambas','両方','दोनों'],
+ inBothD:['I’m opening a company and will work with Japanese clients','Abro una empresa y trabajaré con clientes japoneses','会社を作り、日本の顧客とも働く','कंपनी खोल रहा/रही हूँ और जापानी क्लाइंट्स के साथ काम करूँगा/करूँगी'],
+ recFor:['Recommended for you','Recomendado para ti','あなたにおすすめ','आपके लिए सुझाया गया'],
  prodQ:['What would you like to do?','¿Qué quieres hacer?','何を始めますか？','आप क्या करना चाहते हैं?'],
  prodSub:['Choose one. Each has its own account and plan.','Elige una. Cada una tiene su propia cuenta y plan.','どちらか1つを選んでください。それぞれ専用のアカウントとプランがあります。','एक चुनें। हर एक का अपना खाता और प्लान है।'],
  pEtT:['Business etiquette for my team','Etiqueta empresarial para mi equipo','チームのビジネスマナー研修','मेरी टीम के लिए बिज़नेस शिष्टाचार'],
@@ -1016,7 +1127,7 @@ const T = {
  calOk:['Connected. We added these to your calendar:','Conectado. Añadimos esto a tu calendario:','連携しました。カレンダーに追加した予定：','जुड़ गया। हमने ये आपके कैलेंडर में जोड़ा:'],
  calBtn:['Connect calendar','Conectar calendario','カレンダーを連携','कैलेंडर जोड़ें'],
  enter:['Go to WaWay','Entrar a WaWay','WaWayを始める','WaWay शुरू करें'],
- dash:['Dashboard','Panel','ダッシュボード','डैशबोर्ड'],home:['Home','Inicio','ホーム','होम'],team:['Team','Equipo','チーム','टीम'],library:['Library','Biblioteca','ライブラリ','लाइब्रेरी'],talent:['Talent','Talento','人材','टैलेंट'],launch:['Launch','Lanzamiento','起業','लॉन्च'],progress:['Progress','Progreso','進捗','प्रगति'],out:['Sign out','Salir','ログアウト','साइन आउट'],brand:['Brand','Marca','ブランド','ब्रांड'],roadmap:['Roadmap','Hoja de ruta','ロードマップ','रोडमैप'],experts:['Experts','Expertos','専門家','विशेषज्ञ'],concierge:['Concierge','Asistente','コンシェルジュ','कंसीयर्ज'],cases:['Cases','Trámites','案件','मामले'],etiquette:['Etiquette', 'Etiqueta', 'ビジネスマナー', 'शिष्टाचार'],overview:['Overview', 'Resumen', '概要', 'अवलोकन'],candidates:['Candidates', 'Candidatos', '候補者', 'उम्मीदवार'],intros:['Introductions', 'Presentaciones', '紹介依頼', 'परिचय'],allAreas:['All areas', 'Todas las áreas', 'ホーム', 'सभी क्षेत्र'],open:['Open', 'Abrir', '開く', 'खोलें'],permT:['Before you start', 'Antes de empezar', 'はじめる前に', 'शुरू करने से पहले'],permD:['WaWay works best with these. You can change them any time in your phone’s settings.', 'WaWay funciona mejor con estos permisos. Puedes cambiarlos cuando quieras en los ajustes del teléfono.', '以下を許可すると、WaWayをより便利に使えます。設定からいつでも変更できます。', 'इनके साथ WaWay सबसे अच्छा काम करता है। आप इन्हें कभी भी फ़ोन की सेटिंग में बदल सकते हैं।'],permLoc:['Location', 'Ubicación', '位置情報', 'लोकेशन'],permLocD:['Show the right documents when you arrive at an office, and find experts nearby.', 'Mostrar los documentos correctos al llegar a una oficina y encontrar expertos cerca.', '窓口に着いたときに必要な書類を表示し、近くの専門家を探します。', 'किसी दफ़्तर पहुँचने पर सही दस्तावेज़ दिखाना और पास के विशेषज्ञ ढूँढना।'],permMic:['Microphone', 'Micrófono', 'マイク', 'माइक्रोफ़ोन'],permMicD:['Practise keigo out loud and talk to the concierge.', 'Practicar keigo en voz alta y hablar con el asistente.', '敬語を声に出して練習し、コンシェルジュと話せます。', 'केइगो बोलकर अभ्यास करें और कंसीयर्ज से बात करें।'],permNotif:['Notifications', 'Notificaciones', '通知', 'सूचनाएँ'],permNotifD:['Reminders for lessons, deadlines and 1-on-1 meetings.', 'Recordatorios de lecciones, plazos y reuniones 1 a 1.', 'レッスン、期限、1on1の通知を受け取ります。', 'लेसन, डेडलाइन और 1-on-1 मीटिंग के रिमाइंडर।'],allow:['Allow', 'Permitir', '許可する', 'अनुमति दें'],notNow:['Not now', 'Ahora no', '今はしない', 'अभी नहीं'],allowed:['Allowed', 'Permitido', '許可済み', 'अनुमति है'],off:['Off', 'Desactivado', 'オフ', 'बंद'],change:['Change', 'Cambiar', '変更', 'बदलें'],continue:['Continue', 'Continuar', '続ける', 'आगे बढ़ें'],permPriv:['Location is only used near your appointments and is never shared with your manager.', 'La ubicación solo se usa cerca de tus citas y nunca se comparte con tu gerente.', '位置情報は予約先の近くでのみ使用され、マネージャーには共有されません。', 'लोकेशन सिर्फ़ आपकी अपॉइंटमेंट के पास इस्तेमाल होती है और मैनेजर से कभी शेयर नहीं होती।'],login:['Log in', 'Iniciar sesión', 'ログイン', 'लॉग इन'],signup:['Sign up', 'Registrarse', '新規登録', 'साइन अप'],createWs:['Create a company workspace', 'Crear espacio de empresa', '会社のワークスペースを作成', 'कंपनी वर्कस्पेस बनाएँ'],network:['Network', 'Red de contactos', 'ネットワーク', 'नेटवर्क'],events:['Events', 'Eventos', 'イベント', 'इवेंट'],places:['Places', 'Lugares', 'スポット', 'जगहें'],trips:['Immersion trips', 'Viajes de inmersión', '視察・研修', 'इमर्शन ट्रिप'],plan:['Learning plan', 'Plan de aprendizaje', '学習プラン', 'लर्निंग प्लान'],myteam:['My team', 'Mi equipo', '自分のチーム', 'मेरी टीम'],required:['Required', 'Obligatorio', '必須', 'ज़रूरी'],optional:['Optional', 'Opcional', '任意', 'वैकल्पिक'],lead:['Department lead', 'Líder de departamento', '部署リーダー', 'विभाग प्रमुख'],leadD:['See your department’s progress and your own lessons', 'Ve el progreso de tu departamento y tus lecciones', '自分の部署の進捗と自分のレッスンを確認', 'अपने विभाग की प्रगति और अपने लेसन देखें'],reqForYou:['Required for you', 'Obligatorio para ti', 'あなたの必須レッスン', 'आपके लिए ज़रूरी'],settings:['Settings','Ajustes','設定','सेटिंग्स'],docs:['Documents','Documentos','書類','दस्तावेज़'],
+ dash:['Dashboard','Panel','ダッシュボード','डैशबोर्ड'],home:['Home','Inicio','ホーム','होम'],team:['Team','Equipo','チーム','टीम'],library:['Library','Biblioteca','ライブラリ','लाइब्रेरी'],talent:['Talent','Talento','人材','टैलेंट'],launch:['Launch','Lanzamiento','起業','लॉन्च'],progress:['Progress','Progreso','進捗','प्रगति'],out:['Sign out','Salir','ログアウト','साइन आउट'],brand:['Brand','Marca','ブランド','ब्रांड'],roadmap:['Roadmap','Hoja de ruta','ロードマップ','रोडमैप'],experts:['Experts','Expertos','専門家','विशेषज्ञ'],concierge:['Concierge','Asistente','コンシェルジュ','कंसीयर्ज'],cases:['Cases','Trámites','案件','मामले'],etiquette:['Etiquette', 'Etiqueta', 'ビジネスマナー', 'शिष्टाचार'],overview:['Overview', 'Resumen', '概要', 'अवलोकन'],candidates:['Candidates', 'Candidatos', '候補者', 'उम्मीदवार'],intros:['Introductions', 'Presentaciones', '紹介依頼', 'परिचय'],allAreas:['All areas', 'Todas las áreas', 'ホーム', 'सभी क्षेत्र'],open:['Open', 'Abrir', '開く', 'खोलें'],permT:['Before you start', 'Antes de empezar', 'はじめる前に', 'शुरू करने से पहले'],permD:['WaWay works best with these. You can change them any time in your phone’s settings.', 'WaWay funciona mejor con estos permisos. Puedes cambiarlos cuando quieras en los ajustes del teléfono.', '以下を許可すると、WaWayをより便利に使えます。設定からいつでも変更できます。', 'इनके साथ WaWay सबसे अच्छा काम करता है। आप इन्हें कभी भी फ़ोन की सेटिंग में बदल सकते हैं।'],permLoc:['Location', 'Ubicación', '位置情報', 'लोकेशन'],permLocD:['Show the right documents when you arrive at an office, and find experts nearby.', 'Mostrar los documentos correctos al llegar a una oficina y encontrar expertos cerca.', '窓口に着いたときに必要な書類を表示し、近くの専門家を探します。', 'किसी दफ़्तर पहुँचने पर सही दस्तावेज़ दिखाना और पास के विशेषज्ञ ढूँढना।'],permMic:['Microphone', 'Micrófono', 'マイク', 'माइक्रोफ़ोन'],permMicD:['To talk to the concierge and answer out loud in the business simulation. It is only on while you tap the mic button, and WaWay never records or keeps your voice.', 'Para hablar con el asistente y responder en voz alta en la simulación de negocios. Solo se activa mientras tocas el botón del micrófono, y WaWay nunca graba ni guarda tu voz.', 'コンシェルジュと話したり、ビジネスシミュレーションで声で答えたりするために使います。マイクボタンを押している間だけオンになり、WaWayが音声を録音・保存することはありません。', 'कंसीयर्ज से बात करने और बिज़नेस सिमुलेशन में बोलकर जवाब देने के लिए। यह सिर्फ़ तब चालू होता है जब आप माइक बटन दबाते हैं, और WaWay आपकी आवाज़ कभी रिकॉर्ड या सेव नहीं करता।'],permNotif:['Notifications', 'Notificaciones', '通知', 'सूचनाएँ'],permNotifD:['Reminders for lessons, deadlines and 1-on-1 meetings.', 'Recordatorios de lecciones, plazos y reuniones 1 a 1.', 'レッスン、期限、1on1の通知を受け取ります。', 'लेसन, डेडलाइन और 1-on-1 मीटिंग के रिमाइंडर।'],allow:['Allow', 'Permitir', '許可する', 'अनुमति दें'],notNow:['Not now', 'Ahora no', '今はしない', 'अभी नहीं'],allowed:['Allowed', 'Permitido', '許可済み', 'अनुमति है'],off:['Off', 'Desactivado', 'オフ', 'बंद'],change:['Change', 'Cambiar', '変更', 'बदलें'],continue:['Continue', 'Continuar', '続ける', 'आगे बढ़ें'],permPriv:['Location is only used near your appointments and is never shared with your manager.', 'La ubicación solo se usa cerca de tus citas y nunca se comparte con tu gerente.', '位置情報は予約先の近くでのみ使用され、マネージャーには共有されません。', 'लोकेशन सिर्फ़ आपकी अपॉइंटमेंट के पास इस्तेमाल होती है और मैनेजर से कभी शेयर नहीं होती।'],login:['Log in', 'Iniciar sesión', 'ログイン', 'लॉग इन'],signup:['Sign up', 'Registrarse', '新規登録', 'साइन अप'],createWs:['Create a company workspace', 'Crear espacio de empresa', '会社のワークスペースを作成', 'कंपनी वर्कस्पेस बनाएँ'],network:['Network', 'Red de contactos', 'ネットワーク', 'नेटवर्क'],events:['Events', 'Eventos', 'イベント', 'इवेंट'],places:['Places', 'Lugares', 'スポット', 'जगहें'],trips:['Immersion trips', 'Viajes de inmersión', '視察・研修', 'इमर्शन ट्रिप'],plan:['Learning plan', 'Plan de aprendizaje', '学習プラン', 'लर्निंग प्लान'],myteam:['My team', 'Mi equipo', '自分のチーム', 'मेरी टीम'],required:['Required', 'Obligatorio', '必須', 'ज़रूरी'],optional:['Optional', 'Opcional', '任意', 'वैकल्पिक'],lead:['Department lead', 'Líder de departamento', '部署リーダー', 'विभाग प्रमुख'],leadD:['See your department’s progress and your own lessons', 'Ve el progreso de tu departamento y tus lecciones', '自分の部署の進捗と自分のレッスンを確認', 'अपने विभाग की प्रगति और अपने लेसन देखें'],reqForYou:['Required for you', 'Obligatorio para ti', 'あなたの必須レッスン', 'आपके लिए ज़रूरी'],settings:['Settings','Ajustes','設定','सेटिंग्स'],sim:['Simulation','Simulación','シミュレーション','सिमुलेशन'],docs:['Documents','Documentos','書類','दस्तावेज़'],
  welcome:['Welcome back','Hola de nuevo','おかえりなさい','फिर से स्वागत है'],
  week:['Your week','Tu semana','今週の予定','आपका हफ़्ता'],
  forDept:['For your department','Para tu departamento','あなたの部署向け','आपके विभाग के लिए'],
@@ -1266,7 +1377,7 @@ function applyBiz(k){
 let auth='login', suStep=0, su=null, invites=[];
 const INDUSTRIES=['Software and IT','Import and trading','Food and restaurants','Consulting','Education','Retail and e-commerce','Manufacturing','Other'];
 const AREAS=['Shibuya','Shinjuku','Minato','Chiyoda','Chuo','Other Tokyo','Osaka','Fukuoka','Other'];
-const GOALS=[['launch','⛩','Launch my company and visa','Roadmap, experts, documents, concierge'],['etiquette','礼','Train my team in business etiquette','Lessons by department, progress, retention alerts'],['talent','✦','Hire bilingual staff','Candidates and introductions'],['network','◷','Meet people and attend events','Seminars, tech events, places, team immersion trips']];
+const GOALS=[['launch','⛩','Launch my company and visa','Roadmap, experts, documents, concierge'],['etiquette','礼','Train my team in business etiquette','Lessons by department, progress, retention alerts'],['network','◷','Meet people and attend events','Seminars, tech events, places, team immersion trips']];
 /* Sign-up is different for each product: Launch asks the type of business; Etiquette asks departments and invites */
 const suFlow = () => product==='launch' ? ['acct','biz','co'] : ['acct','co','dept','inv'];
 const SU_NAMES = {acct:'Your account',biz:'Your business',co:'Your company',dept:'Departments',inv:'Invite your team'};
@@ -1296,13 +1407,23 @@ function suFinish(){
  if(product==='launch'){ applyBiz(su.biz||'other'); const ph=r=>+r.p[0]; launch.forEach((_,i)=>launch[i]= su.stage==='Registered, preparing visa' ? (ph(ROAD[i])<=3?1:0) : su.stage==='Operating in Japan' ? (ph(ROAD[i])<=7?1:0) : 0); }
  invites.filter(v=>v.n.trim()&&v.e.trim()).forEach(v=>TEAM.push({n:v.n.trim(),r:dname(v.d)+(v.r==='Department lead'?' lead':''),e:v.e.trim(),d:v.d,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}));
 }
+/* Business-Japanese teachers. Free for the client: teachers pay WaWay a commission. Sample people for the prototype. */
+const TEACHERS = [
+ {n:'Aya Mori',i:'AM',focus:'Keigo for meetings and emails',lv:'Beginner to JLPT N2',sp:['English'],fmt:'Online and in person',area:'Marunouchi',price:5000},
+ {n:'Kenta Ogawa',i:'KO',focus:'Presentations and negotiation in Japanese',lv:'JLPT N3 and up',sp:['English'],fmt:'In person',area:'Shibuya',price:6000},
+ {n:'María Hayashi',i:'MH',focus:'Japanese from zero for new arrivals',lv:'Complete beginners',sp:['Spanish','English'],fmt:'Online',area:'Online',price:3800},
+ {n:'Riku Tanaka',i:'RT',focus:'Japanese for engineers and IT teams',lv:'Beginner to JLPT N3',sp:['English','Hindi'],fmt:'Online',area:'Online',price:4200},
+ {n:'Sakura Ito',i:'SI',focus:'Phone calls and customer service',lv:'JLPT N4 and up',sp:['English'],fmt:'Online and in person',area:'Shinjuku',price:4800}
+];
+let tchF='all';
 const NETEVENTS = [
- {n:'Japan IT Week (Spring)',when:'Usually April',where:'Tokyo Big Sight',type:'Trade show',depts:['eng','sales','mkt'],lang:'Mostly Japanese, some English',why:'Meet Japanese IT buyers, distributors and partners.',real:1},
- {n:'SusHi Tech Tokyo',when:'Usually spring',where:'Tokyo Big Sight',type:'Startup conference',depts:['sales','mkt','eng','hr'],lang:'English and Japanese',why:'Tokyo’s big startup and investor event, very foreigner-friendly.',real:1},
- {n:'Interop Tokyo',when:'Usually June',where:'Makuhari Messe, Chiba',type:'Technology expo',depts:['eng','ops'],lang:'Mostly Japanese',why:'Networking and infrastructure technology; strong for engineers.',real:1},
- {n:'IVS',when:'Usually summer',where:'Kyoto',type:'Startup conference',depts:['sales','mkt','fin'],lang:'Japanese and English',why:'Founders, investors and corporate partners from across Japan.',real:1},
- {n:'CEATEC',when:'Usually October',where:'Makuhari Messe, Chiba',type:'Technology exhibition',depts:['eng','mkt','sales'],lang:'Japanese, English guides',why:'Japan’s large digital and electronics show; see where Japanese corporates are investing.',real:1},
- {n:'WaWay Founders Breakfast',when:'Every 2nd Thursday · 8:00',where:'Shibuya',type:'Community meetup',depts:['sales','mkt','eng','ops','fin','hr','cs'],lang:'English',why:'Small breakfast for foreign founders. Practise meishi and self-introductions in a friendly room.',real:0}
+ {n:'Business manners workshop',when:'Monthly · weekday afternoon',where:'Marunouchi, Tokyo',type:'Etiquette workshop',depts:['sales','mkt','eng','ops','fin','hr','cs'],lang:'English and Japanese',why:'Practise meishi, bowing and meeting-room seating with a Japanese trainer, then role-play a first client visit.',go:'JR to Tokyo Station, then a 5-minute walk.',goT:'Easy · under 30 min from central Tokyo',lessons:['Exchanging meishi','Bowing','Seating order'],real:0},
+ {n:'Keigo for meetings and emails',when:'Every other Tuesday · 18:30',where:'Shibuya, Tokyo',type:'Language & etiquette class',depts:['sales','cs','hr','mkt'],lang:'English, with Japanese practice',why:'Polite Japanese for calls, meetings and emails, with real phrases your team will use the next day.',go:'JR Yamanote Line to Shibuya Station.',goT:'Easy · under 30 min from central Tokyo',lessons:['Keigo basics','Business email'],real:0},
+ {n:'Nomikai etiquette evening',when:'Monthly · Thursday 19:00',where:'Shinbashi, Tokyo',type:'Social etiquette',depts:['sales','mkt','eng','ops','fin','hr','cs'],lang:'English and Japanese',why:'Seating, pouring for others, kanpai and leaving politely: practised over a real izakaya dinner.',go:'JR or Ginza Line to Shinbashi Station.',goT:'Easy · under 30 min from central Tokyo',lessons:['Drinking etiquette'],real:0},
+ {n:'Zen and reading the air',when:'Seasonal · one day',where:'Kamakura',type:'Immersion day',depts:['sales','mkt','hr','fin'],lang:'English guide',why:'A temple morning on silence, attention and kuuki wo yomu, then a debrief on how it shows up in Japanese meetings.',go:'JR Yokosuka Line from Tokyo Station to Kamakura, about 1 hour. Travel together on one train.',goT:'Day trip · about 1 hour each way',lessons:['Reading the air'],real:0},
+ {n:'Omotenashi stay',when:'Seasonal · overnight',where:'Hakone',type:'Immersion trip',depts:['sales','cs','hr','mkt'],lang:'English guide',why:'A night at a traditional ryokan to experience Japanese hospitality from the guest side, with a session on serving clients this way.',go:'Odakyu Romancecar from Shinjuku to Hakone-Yumoto, about 1.5 hours. Reserve seats together for the group.',goT:'Overnight · about 1.5 hours each way',lessons:['Hospitality','Gift giving'],real:0},
+ {n:'Tea ceremony and business culture',when:'Seasonal · 1–2 days',where:'Kyoto',type:'Immersion trip',depts:['sales','mkt','hr','fin','ops'],lang:'English guide',why:'A tea ceremony shows harmony, order and respect for the guest, the same values behind Japanese business meetings.',go:'Tokaido Shinkansen (Nozomi) from Tokyo or Shinagawa to Kyoto, about 2 hours 15 minutes. Book group seats in one car.',goT:'1–2 days · about 2 h 15 min each way',lessons:['Harmony and consensus','Gift giving'],real:0},
+ {n:'WaWay Founders Breakfast',when:'Every 2nd Thursday · 8:00',where:'Shibuya, Tokyo',type:'Practice meetup',depts:['sales','mkt','eng','ops','fin','hr','cs'],lang:'English',why:'A small breakfast for foreign founders and teams to practise meishi and self-introductions in a friendly room.',go:'JR Yamanote Line to Shibuya Station.',goT:'Easy · under 30 min from central Tokyo',lessons:['Self-introduction','Exchanging meishi'],real:0}
 ];
 const PLACES = [
  {n:'CIC Tokyo',area:'Toranomon',type:'Innovation campus',why:'Startups, corporate innovation teams and regular evening events.'},
@@ -1315,7 +1436,9 @@ function tripModal(i){
  const ev=NETEVENTS[i];
  openModal(`<span class="tag t-ai">${esc(ev.type)}</span><h2 style="font-size:var(--fs-xl);font-weight:900;margin-top:8px">Plan a team immersion: ${esc(ev.n)}</h2><p class="note" style="margin-top:4px">${esc(ev.when)} · ${esc(ev.where)}</p>
  <label>Who is going?</label><div class="opts" style="margin-top:6px">${TEAM.map((m,k)=>`<button class="opt multi" data-trip="${k}" aria-pressed="${ev.depts.includes(m.d)}">${esc(m.n)} · ${dname(m.d)}</button>`).join('')}</div>
- <div class="sum"><b>Prep path assigned to everyone going</b><dl><dt>Before</dt><dd>Exchanging meishi · Self-introduction · Reading the air</dd><dt>On the day</dt><dd>Bring 100+ business cards; one person notes every contact</dd><dt>After</dt><dd>Thank-you emails within 48 hours (the concierge drafts them)</dd></dl></div>
+ <label>How do you want to go?</label><div class="seg2" role="group" aria-label="Group type" style="margin-top:6px"><button data-tgrp="private" aria-pressed="true">Private group · just your team</button><button data-tgrp="open" aria-pressed="false">Join an open group · lower cost</button></div>
+ ${ev.go?`<div class="sum"><b>Best way to get there</b><p style="margin:6px 0 0">${esc(ev.go)}</p><p class="note" style="text-align:left;margin:6px 0 0">${esc(ev.goT||'')}</p></div>`:''}
+ <div class="sum"><b>Prep path assigned to everyone going</b><dl><dt>Before</dt><dd>${esc((ev.lessons||['Exchanging meishi','Self-introduction']).join(' · '))}</dd><dt>On the day</dt><dd>Bring 100+ business cards; one person notes every contact</dd><dt>After</dt><dd>Thank-you emails within 48 hours (the concierge drafts them)</dd></dl></div>
  <div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="tripok" data-i="${i}">Create trip</button></div>`);
 }
 
@@ -1475,7 +1598,7 @@ function markUnit(u){
 const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><span class="lno">Lesson ${lessonNo(v[0])}</span><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
-let langPicked=false, rolePicked=false, product=null, memNew=false;
+let langPicked=false, rolePicked=false, product=null, memNew=false, intent=null;
 let introH=0, introTick=false;
 function introMeasure(){ const h=$('#ihero'); introH=h?h.offsetHeight-innerHeight:0; }
 function introPaint(){
@@ -1501,7 +1624,10 @@ function paintLogin(){
  $('#ilangs').innerHTML = LANGS.map(([k,n])=>`<button class="ilang" data-ilang="${k}" aria-pressed="${langPicked&&k===lang}" lang="${k}"><b>${HI[k]||n}</b><span>${n}</span></button>`).join('');
  const ln=LANGS.find(l=>l[0]===lang); $('#langnow').textContent = ln?ln[1]:''; $('#chlang').textContent = ({en:'Change language',es:'Cambiar idioma',ja:'言語を変更',hi:'भाषा बदलें'})[lang]||'Change language';
  $('#iprod').hidden = !langPicked;
- $('#iprods').innerHTML = [['etiquette','礼','pEtT','pEtD'],['launch','⛩','pLaT','pLaD']].map(([k,ic,tt,dd])=>`<button class="iprod ${k}" data-iprod="${k}" aria-pressed="${product===k}"><span class="ipk" aria-hidden="true">${ic}</span><b>${t(tt)}</b><span class="ipd">${t(dd)}</span></button>`).join('');
+ $('#iints').innerHTML = [['work','inWork','inWorkD'],['start','inStart','inStartD'],['both','inBoth','inBothD']].map(([k,tt,dd])=>`<button class="iint" data-iint="${k}" aria-pressed="${intent===k}"><b>${t(tt)}</b><span>${t(dd)}</span></button>`).join('');
+ $('#iprodwrap').hidden = !intent;
+ const recP = intent==='work'?['etiquette']:intent==='start'?['launch']:intent==='both'?['launch','etiquette']:[];
+ $('#iprods').innerHTML = [['etiquette','礼','pEtT','pEtD'],['launch','⛩','pLaT','pLaD']].sort((x,y)=>recP.indexOf(y[0])-recP.indexOf(x[0])||0).sort((x,y)=>(recP.includes(y[0])?1:0)-(recP.includes(x[0])?1:0)).map(([k,ic,tt,dd])=>`<button class="iprod ${k}${recP.includes(k)?' rec':''}" data-iprod="${k}" aria-pressed="${product===k}">${recP.includes(k)?`<span class="irec">${t('recFor')}</span>`:''}<span class="ipk" aria-hidden="true">${ic}</span><b>${t(tt)}</b><span class="ipd">${t(dd)}</span></button>`).join('');
  $('#ilogin').hidden = !(langPicked && product);
  $('#mlang').innerHTML = LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -1557,15 +1683,14 @@ function paintOb(){
 }
 
 /* ---------- app ---------- */
-const NAV = { manager:[['home','⌂','dash'],['team','◎','team'],['library','▤','library'],['talent','✦','talent'],['roadmap','⛩','roadmap'],['experts','⌖','experts'],['concierge','✉','concierge'],['cases','▣','cases'],['docs','▦','docs'],['brand','◇','brand']], worker:[['home','⌂','home'],['library','▤','library'],['progress','★','progress']], lead:[['home','⌂','home'],['myteam','◎','myteam'],['library','▤','library'],['progress','★','progress']] };
+const NAV = { manager:[['home','⌂','dash'],['team','◎','team'],['library','▤','library'],['roadmap','⛩','roadmap'],['experts','⌖','experts'],['concierge','✉','concierge'],['cases','▣','cases'],['docs','▦','docs'],['brand','◇','brand']], worker:[['home','⌂','home'],['library','▤','library'],['sim','◈','sim'],['progress','★','progress']], lead:[['home','⌂','home'],['myteam','◎','myteam'],['library','▤','library'],['sim','◈','sim'],['progress','★','progress']] };
 /* Etiquette and Launch are separate products: each has its own sign-up, navigation and plan */
 const HUBS = {
- etiquette:{k:'etiquette',ic:'礼',d:'Train your team in Japanese business etiquette',pages:[['home','⌂','overview'],['team','◎','team'],['plan','☑','plan'],['library','▤','library'],['events','◷','events'],['trips','✈','trips']]},
- launch:{k:'launch',ic:'⛩',d:'Set up your company, visa and licences',pages:[['launchhome','⌂','overview'],['roadmap','☰','roadmap'],['experts','⌖','experts'],['docs','▦','docs'],['cases','▣','cases'],['concierge','✉','concierge'],['talent','✦','candidates'],['intros','✉','intros']]},
- talent:{k:'talent',ic:'✦',d:'Find and hire bilingual people',pages:[['talent','✦','candidates'],['intros','✉','intros']]},
+ etiquette:{k:'etiquette',ic:'礼',d:'Train your team in Japanese business etiquette',pages:[['home','⌂','overview'],['team','◎','team'],['plan','☑','plan'],['library','▤','library'],['sim','◈','sim'],['events','◷','events'],['trips','✈','trips'],['teachers','✎','teachers']]},
+ launch:{k:'launch',ic:'⛩',d:'Set up your company, visa and licences',pages:[['launchhome','⌂','overview'],['roadmap','☰','roadmap'],['experts','⌖','experts'],['docs','▦','docs'],['cases','▣','cases'],['concierge','✉','concierge']]},
  network:{k:'network',ic:'◷',d:'Seminars, tech events and team immersion trips',pages:[['events','◷','events'],['places','⌂','places'],['trips','✈','trips']]}
 };
-const PAGEHUB = {office:'launch',home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',events:'etiquette',places:'etiquette',trips:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch',talent:'launch',intros:'launch'};
+const PAGEHUB = {office:'launch',home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',events:'etiquette',teachers:'etiquette',sim:'etiquette',places:'etiquette',trips:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch'};
 const evSwitch = cur => `<div class="seg2 evsw" role="group" aria-label="Events and immersion trips"><button data-page="events" aria-pressed="${cur==='events'}">${t('events')}</button><button data-page="trips" aria-pressed="${cur==='trips'}">${t('trips')}${TRIPS.length?` · ${TRIPS.length}`:''}</button></div>`;
 const homePage = () => role!=='manager' ? 'home' : product==='launch' ? 'launchhome' : 'home';
 const INTROS = [];
@@ -1811,7 +1936,7 @@ const views = {
   return `<div class="head"><div><h1>${t('progress')}</h1><p>Your learning path · ${dname(d)}</p></div></div>
   <div class="pstats"><div><b>${done}</b><span>lessons done</span></div><div><b>${mins}</b><span>minutes learned</span></div><div><b>${all.length?Math.round(done/all.length*100):0}%</b><span>to Business Ready</span></div></div>
   <div class="trail">${units.map(([un,title,ids],ui)=>`<div class="unit"><span>${un}</span><b>${esc(title)}</b><em>${ids.filter(id=>watched.has(id)).length}/${ids.length}</em></div>
-   ${ids.map(id=>{const v=vby(id), st=watched.has(id)?'done':id===cur?'cur':'next', lk=inOrder&&st==='next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="transform:translateX(${x}px)">${st==='cur'?`<span class="bubble">Start</span>`:''}<button class="node ${st}" data-vid="${id}" aria-label="${esc(v[2])} (${st==='done'?'done':st==='cur'?'next up':lk?'locked until earlier lessons are done':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':st==='cur'?'★':lk?'🔒':cat(v[1])[2]}</span></button><span class="ntitle"><em class="nno">${lessonNo(id)}</em>${esc(v[2])}</span></div>`;}).join('')}
+   ${ids.map(id=>{const v=vby(id), st=watched.has(id)?'done':id===cur?'cur':'next', lk=inOrder&&st==='next', x=off[(k++)%off.length]; return `<div class="node-wrap" style="transform:translateX(calc(${x}px * var(--zz,1)))">${st==='cur'?`<span class="bubble">Start</span>`:''}<button class="node ${st}" data-vid="${id}" aria-label="${esc(v[2])} (${st==='done'?'done':st==='cur'?'next up':lk?'locked until earlier lessons are done':'upcoming'})"><span aria-hidden="true">${st==='done'?'✓':st==='cur'?'★':lk?'🔒':cat(v[1])[2]}</span></button><span class="ntitle"><em class="nno">${lessonNo(id)}</em>${esc(v[2])}</span></div>`;}).join('')}
    ${(()=>{const left=ids.filter(id=>!watched.has(id)).length, ok=watched.has(ucKey([un,title,ids])); return `<div class="node-wrap"><button class="ucheck ${ok?'done':left?'lock':'open'}" data-act="ucheck" data-u="${ui}" aria-label="${esc(un)} check: ${ok?'passed':left?'opens after '+left+' more lesson'+(left>1?'s':''):'ready'}"><span aria-hidden="true">${ok?'✓':left?'🔒':'問'}</span></button><span class="ntitle">${ok?'Unit check passed':left?`Unit check · opens after ${left} more lesson${left>1?'s':''}`:'Unit check · ready'}</span></div>`;})()}`).join('')}
    <div class="node-wrap"><span class="hanko big" aria-hidden="true">Business<br>Ready</span><span class="ntitle">${done===all.length&&all.length?'Badge earned!':'Finish the path to earn your badge'}</span></div>
   </div>`;
@@ -1828,6 +1953,7 @@ const views = {
    ${next?`<button class="cont" data-vid="${next[0]}"><span class="cimg2">${img(lessonImg(next))}</span><span class="cb"><span class="eyebrow">${isReq?`Required · lesson ${rq.indexOf(next)+1} of ${rq.length}`:'Up next'} · ${next[3]} min</span><b>${esc(next[2])}</b><span class="note" style="margin:0">${esc(cat(next[1])[1])}</span><span class="btn big">▶ Continue</span></span></button>`:''}
    <div class="card" style="margin-top:16px"><div class="rqh"><h3 style="margin:0">Your required lessons</h3><span class="tag ${rqd===rq.length?'t-ok':'t-amb'}">${rqd}/${rq.length} done</span></div><div class="meter" style="margin:8px 0 6px"><i style="width:${rq.length?rqd/rq.length*100:0}%;background:${rqd===rq.length?'var(--ok)':'var(--ai)'}"></i></div>
    <ol class="rqlist">${rq.map((v,i)=>{const d=watched.has(v[0]), nx=v===next; return `<li><button class="rqi ${d?'done':''} ${nx?'nx':''}" data-vid="${v[0]}"><span class="n" aria-hidden="true">${d?'✓':i+1}</span><span class="grow"><b>${esc(v[2])}</b><span>${v[3]} min · ${esc(cat(v[1])[1])}</span></span><span class="go">${d?'Review':nx?'Start':'Open'}</span></button></li>`;}).join('')}</ol></div>
+   <button class="card tchlink" data-page="sim" style="margin-top:16px"><span class="pic" aria-hidden="true">◈</span><span class="grow"><b>Practise a real meeting · ${SIMMIN} min</b><span>${esc(SIMENV[me.d]?SIMENV[me.d][0]:'A client meeting')} with an AI partner${SIMBEST[me.d]!=null?` · your best: ${SIMBEST[me.d]}/100`:''}, then feedback on your mistakes.</span></span><span aria-hidden="true">›</span></button>
    ${dv.length?`<h3 class="sech">More for ${dname(me.d)}</h3><div class="vgrid">${dv.map(card).join('')}</div>`:''}
    <button class="btn sec" data-page="library" style="margin-top:20px">Browse all lessons</button>`;
   }
@@ -1870,7 +1996,7 @@ const views = {
    return `<article class="tmc ${m.s}">
     <div class="tmh">${face(m,56)}<div class="grow"><b>${esc(m.n)}</b><span>${esc(m.r)}</span>${lead?`<span class="tag t-ai" style="margin-top:4px">${dname(m.d)} lead</span>`:''}</div><span class="tag ${st[m.s][1]}">${st[m.s][0]}</span></div>
     ${m.why?`<p class="twhy">${esc(m.why)}</p>`:''}
-    <div class="tmp"><div class="tmpl"><span>Required lessons</span><b>${dn}/${r}</b></div><div class="meter"><i style="width:${r?dn/r*100:0}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':dn===r&&r?'var(--ok)':'var(--ai)'}"></i></div><span class="tml">${m.s==='invited'?'Has not joined yet':`${m.p}% of all lessons · active ${esc(m.last)}`}</span>${m.q!=null?`<span class="tml">Lesson checks: <b style="color:${m.q>=QPASS?'var(--okText)':'var(--shuText)'}">${m.q}% average</b>${m.qn?` over ${m.qn}`:''}</span>`:''}</div>
+    <div class="tmp"><div class="tmpl"><span>Required lessons</span><b>${dn}/${r}</b></div><div class="meter"><i style="width:${r?dn/r*100:0}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':dn===r&&r?'var(--ok)':'var(--ai)'}"></i></div><span class="tml">${m.s==='invited'?'Has not joined yet':`${m.p}% of all lessons · active ${esc(m.last)}`}</span>${m.q!=null?`<span class="tml">Lesson checks: <b style="color:${m.q>=QPASS?'var(--okText)':'var(--shuText)'}">${m.q}% average</b>${m.qn?` over ${m.qn}`:''}</span>`:''}${m.sim!=null?`<span class="tml">Business simulation: <b style="color:${m.sim>=QPASS?'var(--okText)':'var(--shuText)'}">best ${m.sim}/100</b></span>`:''}</div>
     <div class="tmf"><label class="sr" for="dp${i}">${t('dept')} for ${esc(m.n)}</label><select class="sel" id="dp${i}" data-dept="${i}">${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===m.d?'selected':''}>${d[1]}</option>`).join('')}</select><button class="btn ${m.s==='risk'?'shu':m.s==='behind'?'':'sec'} sm" data-act="contact" data-i="${i}">${m.s==='invited'?'Remind':t('contact')}</button></div>
     ${(m.hist||[]).length||m.emailUpd?`<p class="note tmn">${m.emailUpd?`Email updated ${esc(m.emailUpd)}`:''}${(m.hist||[]).map(h=>`${esc(h.date)}: ${dname(h.from)} → ${dname(h.to)}`).join(' · ')}</p>`:''}
    </article>`;}).join('')||`<div class="card empty" style="padding:28px">Nobody here yet.</div>`}</div>
@@ -1885,7 +2011,7 @@ const views = {
   const filtering = catF!=='all'||(!mine&&depF!=='all')||!!q;
   const ord = lessonOrder(), num = id => { const i=ord.indexOf(id); return i<0?999:i; };
   const list = pool.filter(v=>(catF==='all'||v[1]===catF)&&(mine||depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&matchQ(lessonText(v), q)).sort((a,b)=>num(a[0])-num(b[0]));
-  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>
+  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>${role==='manager'?`<button class="card tchlink" data-page="teachers"><span class="pic" aria-hidden="true">✎</span><span class="grow"><b>Language teachers</b><span>Business Japanese teachers for your team · free to use</span></span><span aria-hidden="true">›</span></button>`:''}<button class="card tchlink" data-page="sim"><span class="pic" aria-hidden="true">◈</span><span class="grow"><b>Business simulation · 10 min</b><span>${role==='manager'?'A meeting with an AI partner for each department. Choose what your team should practise.':'Practise a real meeting with an AI partner, then see what to change.'}</span></span><span aria-hidden="true">›</span></button>
   ${mine?`<div class="seg2 libtabs" role="tablist"><button role="tab" data-libtab="mine" aria-pressed="${libTab==='mine'}">For you · ${forMe.length}</button><button role="tab" data-libtab="all" aria-pressed="${libTab==='all'}">All lessons · ${base.length}</button></div>`:''}
   <div class="filters"><input class="search" id="q" type="search" placeholder="Search lessons: bowing, business cards, email…" value="${esc(q)}" aria-label="Search lessons">${mine?'':`<select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>`}</div>
   <div class="cats" role="group" aria-label="Topics"><button class="chip" data-cat="all" aria-pressed="${catF==='all'}">All topics</button>${CATS.filter(c=>pool.some(v=>v[1]===c[0])).map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${catF===c[0]}">${c[1]}</button>`).join('')}</div>
@@ -1924,7 +2050,7 @@ const views = {
    ['etiquette',`${prog}% team progress`,risk?`${risk} person needs a follow-up`:'Everyone on track',risk?'t-shu':'t-ok','Open Etiquette'],
    ['launch',`Step ${Math.min(done+1,ROAD.length)} of ${ROAD.length}`,n>=0?'Next: '+ROAD[n].t:'Every step done','t-ai','Open Launch']
   ].filter(c=>CO.goals.includes(c[0]));
-  const X=['talent','network'].filter(k=>CO.goals.includes(k));
+  const X=['network'].filter(k=>CO.goals.includes(k));
   return `<div class="choose"><p class="eyebrow">Good morning, ${esc(CO.first)}</p><h1>What do you want to work on?</h1><p class="sub">${esc(CO.name)} · two products, each with its own plan. Tap the WaWay logo any time to come back here.</p>
   ${howCard('hub')}
   <div class="prodgrid">${P.map(([k,st,nx,tg,cta])=>`<button class="prod" data-hub="${k}"><span class="pimgw">${img(PH(HUBIMG[k]))}<span class="pk" aria-hidden="true">${HUBS[k].ic}</span></span><span class="pb"><span class="plan">${k==='launch'?'Launch '+tierName(PLAN.launch):SEATS+' seats · yearly'}</span><h2>${t(k)}</h2><span class="pd">${HUBS[k].d}</span><span class="pst"><b>${esc(st)}</b><span class="tag ${tg}">${esc(nx)}</span></span><span class="btn pcta">${cta} →</span></span></button>`).join('')}</div>
@@ -2084,8 +2210,46 @@ const views = {
   return `<div class="head"><div><h1>${t('concierge')}</h1><p>Ask anything about launching in Japan. Nothing is sent or booked until you confirm.</p></div></div>
   <div class="chat"><div class="msgs" id="msgs">${chat.map(chatHTML).join('')}</div>
   <div class="sugg">${sug.map(s=>`<button class="chip" data-act="askc" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-  <form class="compose" id="cform"><input id="cin" maxlength="2000" autocomplete="off" placeholder="Ask in any language…" aria-label="Message the concierge"><button class="btn" ${chatBusy?'disabled':''}>Send</button></form></div>
+  ${micBar()}
+  <form class="compose" id="cform"><input id="cin" maxlength="2000" autocomplete="off" placeholder="${SR?'Ask or speak in any language…':'Ask in any language…'}" aria-label="Message the concierge">${micBtn('c')}${spkBtn()}<button class="btn" type="submit" ${chatBusy?'disabled':''}>Send</button></form></div>
+  ${micHint('c')}
   <p class="note">AI answers can be wrong. Check important details with the professional.</p>`;
+ },
+ sim(){
+  const head = `<div class="head"><div><h1>${t('sim')}</h1><p>A ${SIMMIN}-minute meeting with an AI partner. Make your mistakes here, not with a real client.</p></div></div>`;
+  if(sim&&!sim.ended){ const e=SIMENV[sim.dept];
+   return `<div class="simbar"><span class="simk" aria-hidden="true">${e[4]}</span><div class="grow"><b>${esc(e[0])}</b><span>with ${esc(e[1])}, ${esc(e[2])}</span></div><span class="simclock ${simClock()<=120?'late':''}" id="simclock" role="timer">${mmss(simClock())} left${simClock()<=120?' · time to close':''}</span><div class="simbtns">${SR?`<button class="btn sm vgo" data-act="vopen"><span class="vdot" aria-hidden="true"></span>Voice mode</button>`:''}<button class="btn sec sm" data-act="simend">End meeting</button></div></div>
+   <p class="simgoal"><b>Your goal:</b> ${esc(e[3])} <span>Practising: ${sim.focus.map(k=>esc((SIMFOC.find(f=>f[0]===k)||['',k])[1])).join(' · ')||'general etiquette'}</span></p>
+   <div class="chat simchat"><div class="msgs" id="smsgs">${sim.msgs.map(simBub).join('')}</div>
+   <div class="sugg" aria-label="Actions">${[['Bow','*bows*'],['Offer my card','*offers my business card with both hands*'],['Take their card','*receives the card with both hands and reads it*'],['Wait in silence','*waits in silence*']].map(([l,a])=>`<button class="chip" data-act="simact" data-a="${esc(a)}">${l}</button>`).join('')}</div>
+   ${micBar()}
+   <form class="compose" id="sform"><input id="sin" maxlength="1000" autocomplete="off" placeholder="Say or type your answer…" aria-label="Your answer">${micBtn('sim')}${spkBtn()}<button class="btn" type="submit" ${sim.busy?'disabled':''}>Send</button></form></div>
+   <div class="simopts">${SR?`<div class="seg2" role="group" aria-label="Language you speak"><button data-act="simja" data-v="0" aria-pressed="${!simJa}">I speak English</button><button data-act="simja" data-v="1" aria-pressed="${simJa}">日本語で話す</button></div>`:''}<p class="note" style="margin:0">Write actions between asterisks, like *bow*.</p></div>
+   ${micHint('sim')}`;
+  }
+  if(sim&&sim.ended){
+   if(sim.fbBusy) return head+`<div class="card empty" style="padding:40px;text-align:center"><span class="spin" aria-hidden="true"></span><p><b>Your coach is reviewing the meeting…</b></p><p class="note">This takes about 10 seconds.</p></div>`;
+   if(sim.fbErr) return head+`<div class="card" style="padding:24px"><b>The feedback did not arrive.</b><p class="note">${esc(sim.fbErr)}</p><div class="badges" style="margin-top:12px"><button class="btn" data-act="simfbretry">Try again</button><button class="btn txt" data-act="simnew">Start a new meeting</button></div></div>`;
+   return head+simFbHTML(sim.fb,sim)+`<div class="badges" style="margin-top:16px"><button class="btn" data-act="simagain">Practise these again</button><button class="btn sec" data-act="simnew">New meeting</button></div>
+   <details class="card simtr" style="margin-top:16px"><summary>Read the whole conversation</summary><div class="msgs">${sim.msgs.filter(m=>!m.think).map(simBub).join('')}</div></details>`;
+  }
+  const ds=simDepts(), dept=simSet.dept&&SIMENV[simSet.dept]?simSet.dept:ds[0], why=simSuggest(dept);
+  const fk=(simSet.focus&&simSet.focus.dept===dept)?simSet.focus.keys:Object.keys(why).slice(0,6);
+  const fd=simFocDept&&SIMENV[simFocDept]?simFocDept:ds[0], mf=(PROFILE.simfocus||{})[fd]||[];
+  const whyT={mgr:'set by your manager',check:'from your lesson checks',last:'from your last meeting'};
+  return head+`
+  ${role==='manager'?`<section class="card simmgr"><div class="simmgrh"><b>Focus areas for each department</b><span>If your team keeps making the same mistakes, pick them here. The AI partner will test them on these first.</span></div>
+   <label class="fl" for="simfd">Department</label><select class="sel" id="simfd" data-simfd>${ds.map(d=>`<option value="${d}" ${d===fd?'selected':''}>${dname(d)}</option>`).join('')}</select>
+   <div class="cats" style="margin-top:10px">${SIMFOC.map(([k,l])=>`<button class="chip" data-act="simmf" data-k="${k}" aria-pressed="${mf.includes(k)}">${l}</button>`).join('')}</div></section>`:''}
+  <h3 class="sech">1 · Choose the meeting</h3>
+  <div class="simenv">${ds.map(d=>{const e=SIMENV[d]; return `<button class="card senv" data-act="simdept" data-d="${d}" aria-pressed="${d===dept}"><span class="simk" aria-hidden="true">${e[4]}</span><span class="grow"><span class="eyebrow">${dname(d)}</span><b>${esc(e[0])}</b><span>with ${esc(e[1])}, ${esc(e[2])}</span></span></button>`;}).join('')}</div>
+  <h3 class="sech">2 · What should the AI test you on?</h3>
+  <p class="note" style="margin:-4px 0 10px">Pick up to 6. ${Object.keys(why).length?'We picked the ones you need most.':'Pick what you find hardest.'}</p>
+  <div class="cats simfoc">${SIMFOC.map(([k,l])=>`<button class="chip" data-act="simfoc" data-k="${k}" data-d="${dept}" aria-pressed="${fk.includes(k)}">${l}${why[k]?`<small>${whyT[why[k]]}</small>`:''}</button>`).join('')}</div>
+  <label class="fl" for="simnote">Anything you keep getting wrong? <span style="font-weight:400;color:var(--soft)">(optional)</span></label>
+  <textarea class="inp" id="simnote" rows="2" maxlength="200" placeholder="For example: I talk too fast and forget to pause">${esc(simSet.note)}</textarea>
+  <div class="simgo"><button class="btn big" data-act="simstart">Start the ${SIMMIN}-minute meeting</button><p class="note" style="margin:0">Type or speak your answers. At the end you get a score, what to change, and lessons for your mistakes.</p></div>
+  ${SIMS.length?`<h3 class="sech">Your past meetings</h3><div class="card"><div class="list">${SIMS.map((s,i)=>`<button class="li rq" data-act="simold" data-i="${i}"><span class="pic" aria-hidden="true">${SIMENV[s.d][4]}</span><span class="grow"><b>${esc(SIMENV[s.d][0])}</b><span>${new Date(s.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></span><span class="tag ${s.score>=QPASS?'t-ok':'t-amb'}">${s.score}/100</span></button>`).join('')}</div></div>`:''}`;
  },
  cases(){
   return `<div class="head"><div><h1>${t('cases')}</h1><p>Every professional, document, fee and deadline in one place.</p></div><button class="btn" data-page="experts">Start a new case</button></div>
@@ -2107,10 +2271,19 @@ const views = {
  },
 
  events(){
-  return `<div class="head"><div><h1>Events &amp; immersion</h1><p>Seminars, tech events and meetups in Japan, picked for your departments. Take your team for a business immersion.</p></div></div>${evSwitch('events')}
+  return `<div class="head"><div><h1>Events &amp; immersion</h1><p>Etiquette workshops and immersion trips where your team practises what it learns.</p></div></div>${evSwitch('events')}
   ${geoMap([...new Map(NETEVENTS.map((e,i)=>[EVLOC(e.where),{id:EVLOC(e.where),n:e.where+' · '+NETEVENTS.filter(x=>EVLOC(x.where)===EVLOC(e.where)).map(x=>x.n).join(', '),t:'ev'}])).values()].filter(x=>x.id),id=>{const i=NETEVENTS.findIndex(e=>EVLOC(e.where)===id); const el=document.getElementById('ec-'+i); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1400);} })}
-  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc" id="ec-${i}"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:var(--fs-xl);font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p><div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan team immersion</button><button class="btn sec sm" data-act="askc" data-q="${esc('How should my team prepare to network at '+e.n+' in Japan? Give a short checklist.')}">How to prepare</button></div>${e.real?'':'<p class="note">Sample event for the prototype.</p>'}</div>`;}).join('')}</div>
-  <p class="note">Recurring events; dates, venues and languages change every year. Check each official website before you plan.</p>`;
+  <div class="grid g2">${NETEVENTS.map((e,i)=>{const fit=e.depts.filter(d=>CO.depts.includes(d));return `<div class="card evc" id="ec-${i}"><span class="cimg">${img(PH(EVIMG[i%EVIMG.length]))}</span><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tag t-ai">${esc(e.type)}</span>${fit.length?`<span class="tag t-ok">For ${fit.map(dname).join(', ')}</span>`:''}</div><h3 style="margin:10px 0 2px;font-size:var(--fs-xl);font-weight:900">${esc(e.n)}</h3><p class="note" style="margin:0">${esc(e.when)} · ${esc(e.where)} · ${esc(e.lang)}</p><p style="margin:8px 0 0">${esc(e.why)}</p>${e.goT?`<p class="evgo"><b>Getting there</b> ${esc(e.goT)}</p>`:''}<div class="badges" style="margin-top:12px"><button class="btn sm" data-act="tripnew" data-i="${i}">Plan for my team</button></div></div>`;}).join('')}</div>
+  <p class="note">Sample events for the prototype. Dates, prices and partners are still to be confirmed.</p>`;
+ },
+ teachers(){
+  const L=TEACHERS.filter(x=>tchF==='all'||(tchF==='online'?/Online/.test(x.fmt):/person/.test(x.fmt)));
+  return `<div class="head"><div><h1>Language teachers</h1><p>Business Japanese teachers for your team. Free to use: you pay only the teacher’s lesson price.</p></div></div>
+  <div class="seg2" role="group" aria-label="Lesson format" style="margin-bottom:16px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px">${[['all','All'],['online','Online'],['person','In person']].map(([k,l])=>`<button data-tch="${k}" aria-pressed="${tchF===k}">${l}</button>`).join('')}</div>
+  <div class="grid g2">${L.map(x=>{const k=TEACHERS.indexOf(x);return `<div class="card tch"><div style="display:flex;gap:12px;align-items:center"><span class="av">${esc(x.i)}</span><div class="grow"><b style="font-size:var(--fs-lg)">${esc(x.n)}</b><span class="esub" style="display:block">${esc(x.focus)}</span></div></div>
+   <dl class="tchd"><div><dt>Level</dt><dd>${esc(x.lv)}</dd></div><div><dt>Also speaks</dt><dd>${x.sp.map(esc).join(', ')}</dd></div><div><dt>Format</dt><dd>${esc(x.fmt)}${x.area!=='Online'?' · '+esc(x.area):''}</dd></div><div><dt>Price</dt><dd>¥${x.price.toLocaleString('en')} / 50 min</dd></div></dl>
+   <button class="btn sm full" data-act="tchreq" data-i="${k}">Request a trial lesson</button></div>`;}).join('')}</div>
+  <p class="note">Sample teachers for the prototype. WaWay is paid by the teachers, never by your company.</p>`;
  },
  places(){
   return `<div class="head"><div><h1>${t('places')}</h1><p>Innovation hubs and spaces where founders meet, work and find events.</p></div></div>
@@ -2121,7 +2294,7 @@ const views = {
  },
  trips(){
   return `<div class="head"><div><h1>${t('trips')}</h1><p>Events you are attending with your team, with prep lessons and follow-ups.</p></div></div>${evSwitch('trips')}
-  ${TRIPS.length?`<div class="grid g2">${TRIPS.map(tr=>{const e=NETEVENTS[tr.ev];return `<div class="card"><b style="font-size:var(--fs-lg)">${esc(e.n)}</b><p class="note" style="margin:2px 0 10px">${esc(e.when)} · ${esc(e.where)}</p><div class="badges">${tr.who.map(k=>`<span class="tag t-ai">${esc(TEAM[k].n)}</span>`).join('')}</div><div class="tl" style="margin-top:12px"><div><time>Before</time>Prep path assigned · added to calendars</div><div><time>On the day</time>Meishi, contact notes</div><div><time>After</time>Thank-you emails within 48 h</div></div></div>`;}).join('')}</div>`:`<div class="card empty" style="padding:32px"><b style="color:var(--ink)">No trips yet</b><p>Open Events and choose “Plan team immersion”.</p><button class="btn" data-page="events">${t('events')}</button></div>`}`;
+  ${TRIPS.length?`<div class="grid g2">${TRIPS.map(tr=>{const e=NETEVENTS[tr.ev];return `<div class="card"><b style="font-size:var(--fs-lg)">${esc(e.n)}</b><p class="note" style="margin:2px 0 10px">${esc(e.when)} · ${esc(e.where)} · ${tr.grp==='open'?'Open group':'Private group'}</p>${e.go?`<p class="evgo"><b>Getting there</b> ${esc(e.go)}</p>`:''}<div class="badges">${tr.who.map(k=>`<span class="tag t-ai">${esc(TEAM[k].n)}</span>`).join('')}</div><div class="tl" style="margin-top:12px"><div><time>Before</time>Prep path assigned · added to calendars</div><div><time>On the day</time>Meishi, contact notes</div><div><time>After</time>Thank-you emails within 48 h</div></div></div>`;}).join('')}</div>`:`<div class="card empty" style="padding:32px"><b style="color:var(--ink)">No trips yet</b><p>Open Events and choose “Plan for my team”.</p><button class="btn" data-page="events">${t('events')}</button></div>`}`;
  },
  plan(){
   planSeen=true;
@@ -2186,8 +2359,8 @@ const views = {
 
 
 const GEOPTS = {pl0:{lat:35.6672,lng:139.7497},pl1:{lat:35.6585,lng:139.7024},pl2:{lat:35.6858,lng:139.7660},pl3:{lat:35.6748,lng:139.7625},
- ev_bigsight:{lat:35.6298,lng:139.7942},ev_makuhari:{lat:35.6480,lng:140.0346},ev_kyoto:{lat:35.0128,lng:135.7836},ev_shibuya:{lat:35.6580,lng:139.7016}};
-const EVLOC = w => /Big Sight/.test(w)?'ev_bigsight':/Makuhari/.test(w)?'ev_makuhari':/Kyoto/.test(w)?'ev_kyoto':/Shibuya/.test(w)?'ev_shibuya':null;
+ ev_bigsight:{lat:35.6298,lng:139.7942},ev_makuhari:{lat:35.6480,lng:140.0346},ev_kyoto:{lat:35.0128,lng:135.7836},ev_shibuya:{lat:35.6580,lng:139.7016},ev_maru:{lat:35.6812,lng:139.7671},ev_shinbashi:{lat:35.6663,lng:139.7583},ev_kamakura:{lat:35.3192,lng:139.5467},ev_hakone:{lat:35.2329,lng:139.1069}};
+const EVLOC = w => /Big Sight/.test(w)?'ev_bigsight':/Makuhari/.test(w)?'ev_makuhari':/Kyoto/.test(w)?'ev_kyoto':/Shibuya/.test(w)?'ev_shibuya':/Marunouchi/.test(w)?'ev_maru':/Shinbashi/.test(w)?'ev_shinbashi':/Kamakura/.test(w)?'ev_kamakura':/Hakone/.test(w)?'ev_hakone':null;
 function geoMap(list,pick,h=320){
  if(!(window.WA&&WA.maps)) return '';
  window._mapList=list; window._mapPick=pick;
@@ -2260,18 +2433,18 @@ async function ask(q){
  if(LIVE()||(window.WA&&WA.ai)){
   const hist2=chat.filter(m=>!m.card&&!m.think&&m.c&&m!==th).map(m=>({role:m.r==='u'?'user':'assistant',content:m.c}));
   while(hist2.length&&hist2[0].role!=='user') hist2.shift();
-  try{ const txt=await WA.concierge({profile:{name:CO.me,role:CO.role,company:CO.short}, history:hist2, tools:TOOLS, onText:x=>{ th.c=x; th.think=0; paintChat(); }}); th.c=txt||th.c; th.think=0; }
+  try{ const txt=await WA.concierge({profile:{name:CO.me,role:CO.role,company:CO.short}, history:hist2, tools:TOOLS, onText:x=>{ th.c=x; th.think=0; paintChat(); }}); th.c=txt||th.c; th.think=0; say(th.c); }
   catch(e){ chat.splice(chat.indexOf(th),1); chat.push({r:'a',c: !navigator.onLine ? 'You seem to be offline. Your question is back in the box: send it again when you are connected.' : 'The concierge is not available right now: '+((e&&(e.name==='TimeoutError'||e.name==='AbortError'))?'it took too long to answer.':(e.message||e))+' Your question is back in the box to try again.'}); chatBusy=false; paintChat(); const ci=$('#cin'); if(ci&&!ci.value){ ci.value=q; } return; }
   chatBusy=false; paintChat(); return;
  }
  const s = await Promise.race([sampleP, new Promise(r=>setTimeout(()=>r(null),3000))]);
- if(!s){ chat.splice(chat.indexOf(th),1); scripted(q); chatBusy=false; paintChat(); return; }
+ if(!s){ chat.splice(chat.indexOf(th),1); scripted(q); chatBusy=false; paintChat(); sayLast(); return; }
  const hist=chat.filter(m=>!m.card&&!m.think&&m.c).map(m=>({role:m.r==='u'?'user':'assistant',content:m.c}));
  while(hist.length&&hist[0].role!=='user') hist.shift();
  if(hist.length) hist[0]={role:'user',content:SYS.replace('Valeria G, founder of Andes Trading (in setup)',CO.me+', '+CO.role+' of '+CO.short)+'\n\n---\n\nUser: '+hist[0].content};
  try{
   const res=await s(hist,{tools:TOOLS,cache:false,onText:({text})=>{ th.c=text; th.think=0; paintChat(); }});
-  th.c=res.text||th.c; th.think=0;
+  th.c=res.text||th.c; th.think=0; say(th.c);
  }catch(err){ chat.splice(chat.indexOf(th),1); if(err&&err.code==='rate_limited') chat.push({r:'a',c:'Too many questions at once. Please wait a moment and try again.'}); else scripted(q); }
  chatBusy=false; paintChat();
 }
@@ -2279,7 +2452,269 @@ function paintChat(){
  if(page!=='concierge') return;
  const m=$('#msgs'); if(!m){ render(); return; }
  m.innerHTML=chat.map(chatHTML).join(''); m.scrollTop=m.scrollHeight;
- const b=document.querySelector('#cform .btn'); if(b) b.disabled=chatBusy;
+ const b=document.querySelector('#cform .btn[type=submit]'); if(b) b.disabled=chatBusy;
+}
+
+/* ---------- Voice: talk instead of typing (concierge and simulation) ----------
+   The microphone is only on while the mic button is red. The browser turns speech into text
+   (Chrome uses Google's speech service, Safari uses Apple's); only the text reaches WaWay. No audio is recorded or kept. */
+const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+const VOICE = {rec:null,on:null,said:false,muted:false};
+try{ VOICE.muted = localStorage.getItem('wa_mute')==='1'; }catch(e){}
+const micOK = () => { try{ return localStorage.getItem('wa_micok')==='1'; }catch(e){ return false; } };
+const SPLANG = {en:'en-US',es:'es-ES',ja:'ja-JP',hi:'hi-IN'};
+let simJa=false;
+function micWhy(where){
+ openModal(`<h2 style="font-size:var(--fs-xl)">Why WaWay asks for your microphone</h2>
+ <p class="lead" style="text-align:left;margin:6px 0 12px">${where==='sim'||where==='simvoice'?'So you can answer your simulation partner out loud, like in a real meeting.':'So you can ask the concierge out loud instead of typing.'}</p>
+ <ul class="whylist">
+  <li><span aria-hidden="true">●</span><div><b>Only while the mic button is red</b><span>It turns on when you tap it and turns off when you stop talking or tap it again.</span></div></li>
+  <li><span aria-hidden="true">Aa</span><div><b>Your voice becomes text</b><span>Your browser does the listening (Chrome uses Google’s speech service, Safari uses Apple’s). Only the text reaches WaWay.</span></div></li>
+  <li><span aria-hidden="true">🔒</span><div><b>Nothing is recorded or kept</b><span>WaWay never stores audio. You can always type instead.</span></div></li>
+ </ul>
+ <div class="row"><button class="btn sec" data-act="close">Not now</button>${where?`<button class="btn" data-act="micok" data-w="${where}">Turn on microphone</button>`:''}</div>`);
+}
+const micBtn = where => SR ? `<button type="button" class="btn mic ${VOICE.on===where?'on':''}" data-act="mic" data-w="${where}" aria-pressed="${VOICE.on===where}" aria-label="${VOICE.on===where?'Stop listening':'Speak instead of typing'}">${VOICE.on===where?'■':'🎙'}</button>` : '';
+const spkBtn = () => ('speechSynthesis' in window) ? `<button type="button" class="btn sec mic" data-act="mute" aria-pressed="${!VOICE.muted}" aria-label="${VOICE.muted?'Answers are not read aloud. Turn on':'Answers are read aloud when you speak. Turn off'}" title="${VOICE.muted?'Read answers aloud: off':'Read answers aloud: on'}">${VOICE.muted?'🔇':'🔊'}</button>` : '';
+const micBar = () => SR ? `<div class="micbar" role="status" ${VOICE.on?'':'hidden'}><span class="dot" aria-hidden="true"></span><span><b>Microphone on · listening.</b> It turns off when you stop talking. Nothing is recorded.</span></div>` : '';
+const micHint = where => SR ? `<p class="note michint">🎙 Tap the mic to ${where==='sim'?'answer':'ask'} out loud. The microphone is only on while the button is red, and nothing is recorded. <button class="btn txt sm" data-act="micwhy" data-w="${where}">Why we ask</button></p>` : '';
+function micPaint(){
+ document.querySelectorAll('[data-act="mic"]').forEach(b=>{ const on=VOICE.on===b.dataset.w; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=on?'■':'🎙'; b.setAttribute('aria-label',on?'Stop listening':'Speak instead of typing'); });
+ document.querySelectorAll('.micbar').forEach(x=>x.hidden=!VOICE.on);
+}
+function micStop(){ if(VOICE.rec){ try{ VOICE.rec.abort(); }catch(e){} VOICE.rec=null; } VOICE.on=null; MET.stop(); micPaint(); if(VM.open&&VM.state==='listen') vmSet('idle'); }
+function micStart(where){
+ if(!SR){ toast('Speaking works in Chrome, Edge and Safari. You can type instead.'); return; }
+ if(VOICE.on){ try{ VOICE.rec.stop(); }catch(e){ micStop(); } return; }
+ if(!micOK()){ micWhy(where); return; }
+ if('speechSynthesis' in window) speechSynthesis.cancel();
+ const r=new SR(), inp=$(where==='sim'?'#sin':'#cin'); let fin='';
+ r.lang = where==='sim'&&simJa ? 'ja-JP' : (SPLANG[lang]||'en-US'); r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
+ r.onresult = e=>{ let txt=''; fin=''; for(const res of e.results){ txt+=res[0].transcript; if(res.isFinal) fin+=res[0].transcript; } if(inp) inp.value=txt; if(VM.open){ VM.you=txt; vmCap(); } if(!MET.an) MET.lvl=Math.min(1,MET.lvl+0.5); };
+ r.onerror = e=>{ if(e.error==='audio-capture'&&MET.stream&&!VOICE.noMeter){ VOICE.noMeter=true; MET.stop(); VOICE.retry=where; return; } if(e.error==='not-allowed'||e.error==='service-not-allowed'){ try{ localStorage.removeItem('wa_micok'); }catch(x){} perms.mic=false; toast('The microphone is blocked. Allow it in your browser’s site settings, or type instead.'); } else if(e.error==='no-speech') toast('I didn’t hear anything. Tap the mic and try again.'); else if(e.error!=='aborted') toast('Voice stopped ('+e.error+'). You can type instead.'); };
+ r.onend = ()=>{ if(VOICE.rec!==r) return; VOICE.rec=null; VOICE.on=null; MET.stop(); micPaint(); if(VOICE.retry){ const w=VOICE.retry; VOICE.retry=null; micStart(w); return; } const txt=(inp&&inp.value||'').trim(); if(fin.trim()&&txt){ VOICE.said=true; inp.value=''; where==='sim'?simSend(txt):ask(txt); } else if(VM.open){ VM.you=''; vmCap(); vmSet('idle'); } };
+ VOICE.rec=r; VOICE.on=where; micPaint(); if(VM.open) vmSet('listen');
+ try{ r.start(); MET.start(); voiceLoop(); }catch(e){ micStop(); toast('Could not start the microphone. You can type instead.'); }
+}
+function say(text){
+ const s=String(text||'').replace(/\*\*/g,'').replace(/\*[^*]+\*/g,' ').replace(/[#>•_]/g,' ').replace(/\s+/g,' ').trim();
+ if(VM.open){ VM.you=''; VM.cap=text||''; vmCap(); }
+ if(!s){ if(VM.open) vmAfterSpeak(); return; }
+ if(VM.open&&(VOICE.muted||!('speechSynthesis' in window))){ vmSet('speak'); clearTimeout(VM.fakeT); VM.fakeT=setTimeout(vmAfterSpeak, Math.max(1500,Math.min(9000,s.split(' ').length*330))); return; }
+ if(!('speechSynthesis' in window)||(!VM.open&&(VOICE.muted||!VOICE.said))) return;
+ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(s.slice(0,1500));
+ u.lang = /[぀-ヿ]/.test(s)&&!/[a-z]{4}/i.test(s) ? 'ja-JP' : (SPLANG[lang]||'en-US');
+ if(VM.open){ VM.speakU=u; vmSet('speak'); u.onboundary=()=>{ VM.pulse=1; }; u.onend=u.onerror=()=>{ if(VM.speakU!==u) return; VM.speakU=null; vmAfterSpeak(); };
+  clearTimeout(VM.fakeT); VM.fakeT=setTimeout(()=>{ if(VM.speakU===u&&!speechSynthesis.speaking){ VM.speakU=null; vmAfterSpeak(); } }, 4000); }
+ speechSynthesis.speak(u);
+}
+const sayLast = () => { const m=[...chat].reverse().find(x=>x.r==='a'&&!x.think&&x.c); if(m) say(m.c); };
+
+/* ---------- Voice mode for the simulation: a liquid orb that moves when the partner talks,
+   and waves that follow the loudness of your voice while you talk ---------- */
+const VM = {open:false,state:'idle',e:0.08,vol:0,pulse:0,raf:0,speakU:null,fakeT:0,cap:'',you:''};
+const MET = {stream:null,ctx:null,an:null,buf:null,lvl:0,
+ async start(){ if(MET.stream||VOICE.noMeter||!navigator.mediaDevices) return; try{ const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); if(!VOICE.on){ s.getTracks().forEach(t=>t.stop()); return; } const C=window.AudioContext||window.webkitAudioContext; const ctx=new C(), an=ctx.createAnalyser(); an.fftSize=512; ctx.createMediaStreamSource(s).connect(an); Object.assign(MET,{stream:s,ctx,an,buf:new Uint8Array(an.fftSize)}); voiceLoop(); }catch(e){ MET.stop(); } },
+ stop(){ if(MET.stream) MET.stream.getTracks().forEach(t=>t.stop()); if(MET.ctx) MET.ctx.close().catch(()=>{}); Object.assign(MET,{stream:null,ctx:null,an:null,buf:null,lvl:0}); },
+ read(){ if(!MET.an) return MET.lvl*=0.9; MET.an.getByteTimeDomainData(MET.buf); let s=0; for(const v of MET.buf){ const x=(v-128)/128; s+=x*x; } const rms=Math.sqrt(s/MET.buf.length), l=Math.min(1,rms*5.5); MET.lvl += (l-MET.lvl)*(l>MET.lvl?0.5:0.12); return MET.lvl; }
+};
+function voiceLoop(){
+ if(VM.raf) return;
+ const step = now => {
+  VM.raf=0; if(!VM.open&&!VOICE.on) { MET.lvl=0; return; }
+  const v=MET.read(); VM.vol=v;
+  if(!VM.open){ document.querySelectorAll('.micbar .dot').forEach(d=>d.style.transform=`scale(${1+v*1.6})`); }
+  else vmDraw(now);
+  VM.raf=requestAnimationFrame(step);
+ };
+ VM.raf=requestAnimationFrame(step);
+}
+const reduceMo = () => !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function vmDraw(now){
+ const c=$('#vcan'); if(!c) return; const S=c.clientWidth||280, dpr=Math.min(2,window.devicePixelRatio||1);
+ if(c.width!==Math.round(S*dpr)){ c.width=c.height=Math.round(S*dpr); }
+ const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,S,S);
+ const slow=reduceMo()?0.35:1, t=now/1000*slow, cx=S/2, cy=S/2, st=VM.state;
+ const tgt = st==='speak' ? 0.55+0.22*Math.sin(t*9.3)*Math.sin(t*3.1)+VM.pulse*0.35 : st==='listen' ? 0.12+VM.vol*1.1 : st==='think' ? 0.28 : 0.1;
+ VM.e += (tgt-VM.e)*0.1; VM.pulse*=0.88;
+ const e=VM.e*(reduceMo()?0.5:1), R=S*0.31*(1+e*0.1+(st==='listen'?VM.vol*0.08:0)), spin=st==='think'?t*2.2:t*0.5;
+ const path = (ph,amp) => { g.beginPath(); for(let i=0;i<=120;i++){ const a=i/120*Math.PI*2, r=R*(1+amp*(0.085*Math.sin(3*a+t*1.4+ph+spin)+0.06*Math.sin(5*a-t*2.1+ph*2)+0.035*Math.sin(7*a+t*3.2+ph*3))+0.018*Math.sin(2*a+t*0.7+ph)); const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a); i?g.lineTo(x,y):g.moveTo(x,y); } g.closePath(); };
+ const layers=[[0,'#3D5AA8','#1B2640',0.95],[2.1,'#8EA3E0','#2B3F75',0.55],[4.2,'#E8ECF7','#6D84C7',0.4]];
+ g.globalCompositeOperation='source-over';
+ layers.forEach(([ph,c1,c2,al],k)=>{ path(ph,e*(1+k*0.35)); const gr=g.createRadialGradient(cx-R*0.35+Math.sin(t+ph)*R*0.2,cy-R*0.4+Math.cos(t*0.8+ph)*R*0.2,R*0.05,cx,cy,R*1.25); gr.addColorStop(0,c1); gr.addColorStop(0.55,c2); gr.addColorStop(1,'rgba(27,38,64,0)'); g.globalAlpha=al; g.fillStyle=gr; g.fill(); if(k===0) g.globalCompositeOperation='screen'; });
+ g.globalCompositeOperation='source-over';
+ /* a warm vermilion glint, like the hanko accent */
+ path(5.3,e*0.6); const sh=g.createRadialGradient(cx+R*0.45,cy+R*0.5,0,cx+R*0.45,cy+R*0.5,R*0.9); sh.addColorStop(0,'rgba(200,67,43,'+(0.22+e*0.25)+')'); sh.addColorStop(1,'rgba(200,67,43,0)'); g.globalAlpha=1; g.fillStyle=sh; g.fill();
+ /* gloss */
+ const gl=g.createRadialGradient(cx-R*0.38,cy-R*0.45,0,cx-R*0.38,cy-R*0.45,R*0.75); gl.addColorStop(0,'rgba(255,255,255,.38)'); gl.addColorStop(1,'rgba(255,255,255,0)'); path(0,e); g.fillStyle=gl; g.fill();
+ /* your voice: waves inside the orb that follow how loud you speak */
+ if(st==='listen'){
+  g.save(); path(0,e); g.clip(); g.lineCap='round';
+  [[1,3,1.6,0.9],[1.7,2.2,-2.3,0.55],[2.6,1.6,3.1,0.35]].forEach(([k,lw,sp,al],i)=>{ const A=R*(0.05+VM.vol*0.75)*(1-i*0.22); g.beginPath(); for(let x=-R;x<=R;x+=3){ const env=Math.cos(x/R*Math.PI/2), y=cy+Math.sin(x/R*Math.PI*k+t*sp*2+i)*A*env*env; x===-R?g.moveTo(cx+x,y):g.lineTo(cx+x,y); } g.strokeStyle=`rgba(255,255,255,${al})`; g.lineWidth=lw; g.stroke(); });
+  g.restore();
+ }
+ g.globalAlpha=1;
+}
+function vmSet(st){
+ VM.state=st; const p=$('#vstate'); if(!p) return; const e=sim&&SIMENV[sim.dept];
+ p.textContent = st==='listen'?'Listening… speak now':st==='think'?`${e?e[1]:'Your partner'} is thinking…`:st==='speak'?`${e?e[1]:'Your partner'} is speaking · tap to interrupt`:'Tap the circle to talk';
+ const t=$('#vtalk'); if(t){ t.setAttribute('aria-pressed',st==='listen'); t.querySelector('span').textContent=st==='listen'?'Stop':'Talk'; }
+ $('#vorb').setAttribute('aria-label',st==='listen'?'Stop listening':st==='speak'?'Interrupt and talk':'Talk'); $('#voice').dataset.state=st;
+}
+function vmCap(){
+ const c=$('#vcap'); if(!c) return;
+ c.innerHTML = VM.you ? `<span class="vyou">You: ${esc(VM.you)}</span>` : (VM.cap?fmtSim(VM.cap):'');
+}
+function vmBuild(){
+ if($('#voice')) return;
+ const d=document.createElement('div'); d.id='voice'; d.className='voice'; d.hidden=true; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Voice meeting');
+ d.innerHTML=`<div class="vtop"><div class="vwho"><b id="vname"></b><span id="vrole"></span></div><span class="simclock" id="vclock" role="timer"></span></div>
+ <button class="vorb" id="vorb" data-act="vorb"><canvas id="vcan" aria-hidden="true"></canvas></button>
+ <p class="vstate" id="vstate" role="status" aria-live="polite"></p>
+ <p class="vcap" id="vcap" aria-live="polite"></p>
+ <div class="vbtns"><button class="vbtn" data-act="vtype"><b aria-hidden="true">⌨</b><span>Type</span></button><button class="vbtn talk" id="vtalk" data-act="vtalk" aria-pressed="false"><b aria-hidden="true">🎙</b><span>Talk</span></button><button class="vbtn end" data-act="vend"><b aria-hidden="true">■</b><span>End</span></button></div>
+ <p class="vnote">The microphone is only on while it says “Listening”. Nothing is recorded.</p>`;
+ document.body.appendChild(d);
+}
+function vmOpen(){
+ if(!sim||sim.ended) return;
+ if(!SR){ toast('Voice mode works in Chrome, Edge and Safari.'); return; }
+ if(!micOK()){ micWhy('simvoice'); return; }
+ vmBuild(); const e=SIMENV[sim.dept];
+ $('#vname').textContent=e[1]; $('#vrole').textContent=e[2]; $('#vclock').textContent=mmss(simClock())+' left';
+ VM.open=true; VOICE.said=true; VM.you=''; const last=[...sim.msgs].reverse().find(m=>m.r==='a'&&!m.think&&m.c); VM.cap=last?last.c:''; vmCap();
+ const v=$('#voice'); v.hidden=false; document.documentElement.classList.add('modal-open'); requestAnimationFrame(()=>v.classList.add('on'));
+ vmSet(sim.busy?'think':'idle'); voiceLoop(); $('#vorb').focus({preventScroll:true,focusVisible:false});
+ if(!sim.busy&&last&&!VM.spoke0){ VM.spoke0=1; say(last.c); } else if(!sim.busy) vmListen();
+}
+function vmClose(){
+ if(!VM.open) return; VM.open=false; clearTimeout(VM.fakeT); VM.speakU=null;
+ micStop(); if('speechSynthesis' in window) speechSynthesis.cancel(); VOICE.said=false;
+ const v=$('#voice'); if(v){ v.classList.remove('on'); setTimeout(()=>{ if(!VM.open) v.hidden=true; },250); }
+ document.documentElement.classList.remove('modal-open'); render();
+}
+function vmListen(){ if(!VM.open||!sim||sim.ended||sim.busy||VOICE.on) return; VM.you=''; vmCap(); micStart('sim'); }
+function vmAfterSpeak(){ clearTimeout(VM.fakeT); vmSet('idle'); if(VM.open&&sim&&!sim.ended&&!sim.busy) setTimeout(()=>{ if(VM.open&&VM.state==='idle'&&!VOICE.on) vmListen(); },450); }
+function vmTap(){
+ if(VM.state==='speak'){ VM.speakU=null; clearTimeout(VM.fakeT); if('speechSynthesis' in window) speechSynthesis.cancel(); vmSet('idle'); vmListen(); return; }
+ if(VM.state==='listen'){ try{ VOICE.rec.stop(); }catch(e){ micStop(); } return; }
+ if(VM.state==='idle') vmListen();
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'&&VM.open){ e.preventDefault(); vmClose(); } });
+
+/* ---------- Business simulation: a 10-minute meeting with an AI partner, set up by department ---------- */
+// [title, partner, partner role, goal, kanji]
+const SIMENV = {
+ sales:['First visit to a new client','Mr Tanaka','General Manager of Purchasing · Sakura Foods','Introduce your company and get a second meeting, without pushing for a decision.','商'],
+ mkt:['Campaign idea for a brand team','Ms Suzuki','Brand Manager · Hoshino Cosmetics','Present your campaign idea and get honest feedback on it.','宣'],
+ fin:['Payment terms and an invoice error','Mr Yamamoto','Accounting Manager (keiri-buchō) · Kawase Trading','Agree on payment terms and correct a mistake on your last invoice.','財'],
+ eng:['Telling the client about a delay','Ms Nakamura','Project Lead · Minato Systems (client)','Explain a two-week delay and agree on a new plan.','技'],
+ ops:['An earlier delivery from a supplier','Mr Ito','Sales Manager · Ito Packaging (supplier)','Ask for an earlier delivery date without hurting the relationship.','運'],
+ hr:['Feedback to a Japanese employee','Mr Kobayashi','Junior employee on your team','Talk about missed deadlines while keeping his trust.','人'],
+ cs:['A customer complaint','Ms Watanabe','Store Manager · a customer shop','Apologise properly for a late delivery and offer a solution.','客']
+};
+const SIMFOC = [['greet','Greetings and bowing'],['meishi','Business cards'],['intro','Self-introduction'],['keigo','Keigo, not too casual'],['no','Saying no indirectly'],['kuuki','Reading indirect answers'],['seat','Seating and who goes first'],['sorry','Apologising properly'],['small','Small talk before business'],['silence','Not interrupting, allowing silence'],['rank','Rank and how decisions are made'],['follow','Closing and follow-up']];
+const SIMCAT = {greet:['greet','intro'],meishi:['meishi'],meet:['seat','silence'],keigo:['keigo'],nemawashi:['rank','no'],kuuki:['kuuki','no'],deal:['follow','small'],team:['no','silence'],nomi:['small'],gift:['small'],jp:['kuuki']};
+const SIMMIN = 10;
+let SIMS=[]; try{ SIMS=JSON.parse(localStorage.getItem('wa_sims')||'[]'); }catch(e){}
+const SIMBEST={};
+let sim=null, simSet={dept:null,focus:null,note:''}, simFocDept=null, simTick=null;
+const simMe = () => (TEAM[meIdx()]&&role!=='manager') ? TEAM[meIdx()] : {n:CO.me||'you',d:(CO.depts&&CO.depts[0])||'sales'};
+const simDepts = () => { const ds=role==='manager'?[...new Set([...(CO.depts||[]),...TEAM.map(m=>m.d)])]:[simMe().d]; const all=Object.keys(SIMENV); return [...ds.filter(d=>SIMENV[d]), ...all.filter(d=>!ds.includes(d))]; };
+function simSuggest(dept){
+ const why={};
+ ((PROFILE.simfocus||{})[dept]||[]).forEach(k=>why[k]=why[k]||'mgr');
+ Object.entries(SCORES).forEach(([id,sc])=>{ const v=vby(id); if(v&&sc<QPASS) (SIMCAT[v[1]]||[]).forEach(k=>why[k]=why[k]||'check'); });
+ const last=SIMS.find(s=>s.d===dept); if(last&&last.fb) (last.fb.practise||[]).forEach(c=>(SIMCAT[c]||[]).forEach(k=>why[k]=why[k]||'last'));
+ return why;
+}
+const simClock = () => { if(!sim||!sim.t0) return SIMMIN*60; return Math.max(0, SIMMIN*60-Math.floor((Date.now()-sim.t0)/1000)); };
+const mmss = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const fmtSim = s => fmt(s).replace(/\*([^*]+)\*/g,'<i class="act">$1</i>');
+const simBub = m => `<div class="bub ${m.r} ${m.think?'think':''}">${m.think?'…':fmtSim(m.c)}</div>`;
+function simPaint(){
+ if(page!=='sim') return;
+ const m=$('#smsgs'); if(!m){ render(); return; }
+ m.innerHTML=sim.msgs.map(simBub).join(''); m.scrollTop=m.scrollHeight;
+ const b=document.querySelector('#sform .btn[type=submit]'); if(b) b.disabled=!!sim.busy;
+}
+function simTickStart(){
+ clearInterval(simTick);
+ simTick=setInterval(()=>{ if(!sim||sim.ended){ clearInterval(simTick); return; } const s=simClock(); ['#simclock','#vclock'].forEach(q=>{ const el=$(q); if(el){ el.textContent=mmss(s)+(s<=120?' left · time to close':' left'); el.classList.toggle('late',s<=120); } }); if(s<=0){ clearInterval(simTick); if(!sim.busy) simEnd(true); else sim.autoEnd=1; } },1000);
+}
+const simReq = () => ({dept:sim.dept,focus:sim.focus,note:sim.note,minute:Math.floor((SIMMIN*60-simClock())/60)});
+const simHist = () => { const out=[{role:'user',content:'[START]'}]; sim.msgs.filter(m=>!m.think&&m.c).forEach(m=>{ const role=m.r==='u'?'user':'assistant', last=out[out.length-1]; if(last.role===role) last.content+='\n'+m.c; else out.push({role,content:m.c}); }); return out; };
+const simLive = () => LIVE()||(window.WA&&WA.ai);
+function simScript(){
+ const e=SIMENV[sim.dept], sur=e[1].split(' ')[1], n=sim.msgs.filter(m=>m.r==='u').length;
+ const ask={sales:'So, please tell me a little about your company.',mkt:'Please, show us your idea.',fin:'About the invoice you mentioned in your email…',eng:'How is the project going?',ops:'What can I do for you today?',hr:'You wanted to talk with me?',cs:'*sighs* The delivery was three days late. Our customers were waiting.'}[sim.dept];
+ const L=[`*stands up as you enter and bows slightly* Welcome. Thank you for coming today. I am ${sur}. Yoroshiku onegai itashimasu (pleased to work with you).`,
+  `*offers a business card with both hands* This is my card.`,
+  `*gestures to the seat furthest from the door* Please, have a seat. Did you find us easily?`, ask,
+  `I see… *pauses* That may be a little difficult for us at this time.`,
+  `I will need to discuss this with my team first.`,
+  `Thank you very much for today. *stands and bows* Please send me the details by email.`];
+ return n<L.length ? L[n] : '*nods politely* Yes, I understand. Thank you.';
+}
+function simStart(){
+ const dept=simSet.dept||simDepts()[0], why=simSuggest(dept);
+ const focus=(simSet.focus&&simSet.focus.dept===dept)?[...simSet.focus.keys]:Object.keys(why).slice(0,6);
+ sim={dept,focus,note:simSet.note.trim().slice(0,200),msgs:[],t0:0,busy:true,ended:false,fb:null}; VM.spoke0=0;
+ const th={r:'a',c:'',think:1}; sim.msgs.push(th); render(); window.scrollTo(0,0);
+ (async()=>{ try{ th.c = simLive() ? await WA.sim({profile:{name:simMe().n},sim:simReq(),messages:[{role:'user',content:'[START]'}]}) : simScript(); }
+  catch(e){ sim=null; render(); toast('The simulation could not start: '+(e.message||e)); return; }
+  th.think=0; sim.busy=false; sim.t0=Date.now(); simTickStart(); simPaint(); say(th.c); const i=$('#sin'); if(i) i.focus({preventScroll:true}); })();
+}
+async function simSend(txt){
+ txt=String(txt||'').trim().slice(0,1000); if(!sim||sim.busy||sim.ended||!txt) return;
+ sim.msgs.push({r:'u',c:txt}); sim.busy=true; const th={r:'a',c:'',think:1}; sim.msgs.push(th); simPaint(); if(VM.open){ VM.you=txt; vmCap(); vmSet('think'); }
+ try{ th.c = simLive() ? await WA.sim({profile:{name:simMe().n},sim:simReq(),messages:simHist()}) : (await new Promise(r=>setTimeout(r,500)), simScript()); th.think=0; }
+ catch(e){ sim.msgs.splice(sim.msgs.indexOf(th)-1,2); sim.busy=false; simPaint(); const i=$('#sin'); if(i&&!i.value) i.value=txt; toast((e&&e.message)||'No answer. Try again.'); if(VM.open){ VM.you=''; vmCap(); vmSet('idle'); } return; }
+ sim.busy=false; simPaint(); say(th.c);
+ if(sim.autoEnd||simHist().length>=59) simEnd(true);
+}
+function simLocalFb(){
+ const said=sim.msgs.filter(m=>m.r==='u').map(m=>m.c).join(' \n ').toLowerCase(), n=sim.msgs.filter(m=>m.r==='u').length;
+ const well=[], bad=[]; let sc=55;
+ if(/yoroshiku|hajimemashite|nice to meet|thank you for (your|having)|お願い/.test(said)){ sc+=10; well.push('You opened politely and thanked them for their time.'); } else bad.push({moment:'The start of the meeting',why:'In Japan the greeting sets the tone. Jumping straight to business can feel cold.',better:'Bow, then say “Hajimemashite. [Company] no [Name] to mōshimasu. Yoroshiku onegai itashimasu.”'});
+ if(/both hands|card|meishi|chōdai|choudai/.test(said)){ sc+=10; well.push('You handled the business cards.'); } else bad.push({moment:'When they offered their card',why:'Ignoring or rushing the card exchange looks careless.',better:'Take it with both hands, say “Chōdai itashimasu”, read it, and place it on the table.'});
+ if(/\b(no|wrong|must|need an answer|today)\b/.test(said)){ sc-=10; bad.push({moment:'A very direct word such as “no”, “must” or “today”',why:'Direct pressure makes people step back and go quiet.',better:'Soften it: “Would it be possible to…?” or “Could we consider…?”'}); } else well.push('You avoided direct pressure.');
+ if(/difficult|understand|discuss|team|take your time/.test(said)){ sc+=10; well.push('You noticed indirect signals and gave them room.'); }
+ if(n<3) sc-=15;
+ return {score:Math.max(20,Math.min(92,sc)),summary:n<3?'The meeting was very short, so there is little to judge yet.':'A good first try. Here is what to keep and what to change.',well:well.slice(0,3),mistakes:bad.slice(0,4),phrases:[{ja:'頂戴いたします',romaji:'Chōdai itashimasu',en:'Thank you, I humbly receive it'},{ja:'ご検討いただけますと幸いです',romaji:'Go-kentō itadakemasu to saiwai desu',en:'I would be grateful if you could consider it'}],practise:['meishi','kuuki'],sample:1};
+}
+function simFbParse(txt){
+ const a=txt.indexOf('{'), b=txt.lastIndexOf('}'); if(a<0||b<a) throw new Error('The feedback came back in the wrong format. Try again.');
+ const j=JSON.parse(txt.slice(a,b+1)), arr=x=>Array.isArray(x)?x:[];
+ return {score:Math.max(0,Math.min(100,Math.round(+j.score||0))),summary:String(j.summary||''),well:arr(j.well).map(String).slice(0,3),
+  mistakes:arr(j.mistakes).filter(x=>x&&typeof x==='object').map(x=>({moment:String(x.moment||''),why:String(x.why||''),better:String(x.better||'')})).slice(0,4),
+  phrases:arr(j.phrases).filter(x=>x&&typeof x==='object').map(x=>({ja:String(x.ja||''),romaji:String(x.romaji||''),en:String(x.en||'')})).slice(0,3),
+  practise:arr(j.practise).map(String).filter(c=>SIMCAT[c]).slice(0,3)};
+}
+async function simEnd(auto){
+ if(!sim||sim.ended) return; if(VM.open){ VM.open=false; const v=$('#voice'); if(v){ v.classList.remove('on'); v.hidden=true; } document.documentElement.classList.remove('modal-open'); VM.speakU=null; clearTimeout(VM.fakeT); } micStop(); if('speechSynthesis' in window) speechSynthesis.cancel();
+ sim.ended=true; sim.fbBusy=true; clearInterval(simTick); render(); window.scrollTo(0,0);
+ if(auto) toast('Time is up. Preparing your feedback…');
+ const e=SIMENV[sim.dept], tr=sim.msgs.filter(m=>!m.think&&m.c).map(m=>(m.r==='u'?'Trainee: ':e[1]+': ')+m.c).join('\n').slice(-15000);
+ try{ sim.fb = simLive() ? simFbParse(await WA.sim({mode:'simfb',profile:{name:simMe().n},sim:simReq(),messages:[{role:'user',content:tr||'(The trainee did not say anything.)'}]})) : simLocalFb(); }
+ catch(err){ sim.fbErr=(err&&err.message)||'Could not get feedback.'; sim.fbBusy=false; render(); return; }
+ sim.fbBusy=false; sim.fbErr=null;
+ SIMS.unshift({d:sim.dept,at:Date.now(),score:sim.fb.score,fb:sim.fb,focus:sim.focus,tr:sim.msgs.filter(m=>!m.think)}); SIMS=SIMS.slice(0,10);
+ try{ localStorage.setItem('wa_sims',JSON.stringify(SIMS)); }catch(x){}
+ SIMBEST[sim.dept]=Math.max(SIMBEST[sim.dept]||0,sim.fb.score);
+ if(LIVE()&&!sim.fb.sample) WA.saveProgress('sim-'+sim.dept, sim.fb.score).catch(()=>{});
+ render(); window.scrollTo(0,0);
+}
+function simFbHTML(fb, s){
+ const e=SIMENV[s.d||s.dept], recs=[...new Set((fb.practise||[]).flatMap(c=>V.filter(v=>v[1]===c).map(v=>v[0])))].map(vby).filter(Boolean).sort((a,b)=>watched.has(a[0])-watched.has(b[0])).slice(0,3);
+ return `<section class="card simfb">
+  <div class="simscore"><span class="ring ${fb.score>=QPASS?'ok':fb.score>=60?'mid':'low'}" style="--p:${fb.score}"><b>${fb.score}</b><small>/100</small></span><div class="grow"><p class="eyebrow">${esc(e[0])} · with ${esc(e[1])}</p><h2>${fb.score>=QPASS?'Well handled':fb.score>=60?'Good start, a few things to fix':'Worth another try'}</h2><p>${esc(fb.summary)}</p></div></div>
+  ${fb.sample?'<p class="note" style="margin-top:0">Sample feedback: sign in to get a full review from the AI coach.</p>':''}
+  ${fb.well.length?`<h3 class="simh">What went well</h3><ul class="simwell">${fb.well.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${fb.mistakes.length?`<h3 class="simh">What to change</h3><div class="simmis">${fb.mistakes.map(x=>`<div class="mis"><q>${esc(x.moment)}</q><p>${esc(x.why)}</p><p class="better"><b>Try instead:</b> ${esc(x.better)}</p></div>`).join('')}</div>`:''}
+  ${fb.phrases.length?`<h3 class="simh">Phrases to practise</h3><div class="phr">${fb.phrases.map(p=>`<div><b lang="ja">${esc(p.ja)}</b><span>${esc(p.romaji)}</span><span>${esc(p.en)}</span></div>`).join('')}</div>`:''}
+  ${recs.length?`<h3 class="simh">Lessons for these mistakes</h3><div class="list">${recs.map(v=>`<button class="li rq" data-vid="${v[0]}"><span class="pic" aria-hidden="true">${cat(v[1])[2]}</span><span class="grow"><b>${esc(v[2])}</b><span>${v[3]} min · ${esc(cat(v[1])[1])}${watched.has(v[0])?' · done':''}</span></span><span aria-hidden="true">›</span></button>`).join('')}</div>`:''}
+ </section>`;
 }
 
 /* ---------- Live mode (Supabase + Google + Claude). Ignored in demo mode. ---------- */
@@ -2294,8 +2729,8 @@ function mapTeam(raw){
   const d=m.department||'sales', req=reqIds(d), done=pr.filter(p=>req.includes(p.lesson_id)).length, pct=req.length?Math.round(done/req.length*100):0;
   const lastT=pr.reduce((a,p)=>Math.max(a,new Date(p.completed_at).getTime()),0), days=lastT?Math.floor((Date.now()-lastT)/864e5):null;
   const s=!m.user_id?'invited':(pct>=40?'ok':(days!==null&&days>7?'risk':'behind'));
-  const sc=pr.filter(p=>p.score!=null), qavg=sc.length?Math.round(sc.reduce((a,p)=>a+p.score,0)/sc.length):null;
-  out.push({id:m.id,q:qavg,qn:sc.length,n:m.name,r:dname(d)+(m.role==='lead'?' lead':''),e:m.email,d,p:pct,last:!m.user_id?'Invite sent':(days===null?'No lessons yet':days===0?'Today':days+' days ago'),s,why:s==='risk'?`Inactive ${days} days and below 40% of required lessons`:'',lead:m.role==='lead',
+  const simr=pr.filter(p=>p.score!=null&&String(p.lesson_id).startsWith('sim-')), sc=pr.filter(p=>p.score!=null&&!String(p.lesson_id).startsWith('sim-')), qavg=sc.length?Math.round(sc.reduce((a,p)=>a+p.score,0)/sc.length):null;
+  out.push({id:m.id,q:qavg,qn:sc.length,sim:simr.length?Math.max(...simr.map(p=>p.score)):null,n:m.name,r:dname(d)+(m.role==='lead'?' lead':''),e:m.email,d,p:pct,last:!m.user_id?'Invite sent':(days===null?'No lessons yet':days===0?'Today':days+' days ago'),s,why:s==='risk'?`Inactive ${days} days and below 40% of required lessons`:'',lead:m.role==='lead',
    sum:[ob.jlpt!==undefined?LEVELS[ob.jlpt]:'Not answered yet',(ob.str||[]).map(i=>STRS[i]).join(', ')||'—',(ob.hard||[]).map(i=>HARDS[i]).join(', ')||'—']});
  });
  return out;
@@ -2318,7 +2753,7 @@ async function afterAuth(p){
  }
  const c=p.company||{};
  Object.assign(CO,{name:c.name||CO.name,short:c.name||CO.short,form:c.form||CO.form,stage:c.stage||CO.stage,industry:c.industry||CO.industry,area:c.area||CO.area,size:c.size||CO.size});
- if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true; if(c.profile&&typeof c.profile==='object') PROFILE={mission:c.profile.mission||'',values:Array.isArray(c.profile.values)?c.profile.values:[],welcome:c.profile.welcome||'',videos:Array.isArray(c.profile.videos)?c.profile.videos:[]};
+ if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true; if(c.profile&&typeof c.profile==='object') PROFILE={mission:c.profile.mission||'',values:Array.isArray(c.profile.values)?c.profile.values:[],welcome:c.profile.welcome||'',videos:Array.isArray(c.profile.videos)?c.profile.videos:[],simfocus:(c.profile.simfocus&&typeof c.profile.simfocus==='object'&&!Array.isArray(c.profile.simfocus))?c.profile.simfocus:{}};
  if(c.goals&&c.goals.length){
   const want=it.product||'';
   if(want&&p.kind==='owner'&&!c.goals.includes(want)){ CO.goals=[...c.goals,want]; WA.updateCompany({goals:CO.goals}).catch(e=>toast(e.message)); product=want; }
@@ -2329,7 +2764,7 @@ async function afterAuth(p){
  if(c.biz){ applyBiz(c.biz); }
  if(c.launch_done){ ROAD.forEach((r,i)=>launch[i]=c.launch_done[r.t]?1:0); }
  const req=await WA.loadRequired(); if(req){ Object.keys(REQ).forEach(k=>REQ[k]=new Set()); Object.entries(req).forEach(([d,ids])=>REQ[d]=new Set(ids)); }
- watched.clear(); (await WA.loadProgress()).forEach(id=>watched.add(id)); try{ Object.assign(SCORES, await WA.loadScores()); }catch(e){}
+ watched.clear(); (await WA.loadProgress()).filter(id=>!String(id).startsWith('sim-')).forEach(id=>watched.add(id)); try{ Object.assign(SCORES, await WA.loadScores()); Object.keys(SCORES).filter(k=>k.startsWith('sim-')).forEach(k=>{ SIMBEST[k.slice(4)]=SCORES[k]; delete SCORES[k]; }); }catch(e){}
  Object.keys(FILES).forEach(k=>delete FILES[k]); Object.assign(FILES, await WA.listDocs());
  if(p.kind==='owner'){
   role='manager'; CO.me=meta.full_name||meta.name||WA.user.email; CO.first=CO.me.split(' ')[0]; CO.email=WA.user.email;
@@ -2432,8 +2867,8 @@ let teamF='all', planDept=null;
 const deptPct = d => { const ms=TEAM.filter(m=>m.d===d&&m.s!=='invited'); return ms.length?Math.round(ms.reduce((a,m)=>a+m.p,0)/ms.length):0; };
 
 /* ---------- Company profile and company lessons (light version: text + YouTube/Vimeo links, no uploads) ---------- */
-let PROFILE={mission:'',values:[],welcome:'',videos:[]}, cvForm=null;
-if(!(window.WA&&WA.on)) PROFILE={mission:'Make Latin American food trade with Japan simple, fair and fast.',values:['Respect first: for clients, partners and each other','Say it early, say it kindly','Small promises, always kept'],welcome:'Welcome to Andes Trading! We are a small team, so your ideas matter from day one. — Valeria',videos:[{id:'cv1',d:'sales',t:'How we talk to Japanese buyers',url:'https://www.youtube.com/watch?v=aqz-KE-bpKQ',min:6}]};
+let PROFILE={mission:'',values:[],welcome:'',videos:[],simfocus:{}}, cvForm=null;
+if(!(window.WA&&WA.on)) PROFILE={mission:'Make Latin American food trade with Japan simple, fair and fast.',values:['Respect first: for clients, partners and each other','Say it early, say it kindly','Small promises, always kept'],welcome:'Welcome to Andes Trading! We are a small team, so your ideas matter from day one. — Valeria',videos:[{id:'cv1',d:'sales',t:'How we talk to Japanese buyers',url:'https://www.youtube.com/watch?v=aqz-KE-bpKQ',min:6}],simfocus:{sales:['meishi','kuuki'],eng:['sorry','no']}};
 function vidEmbed(url){
  try{ const u=new URL(url); let m;
   if(/(^|\.)youtube\.com$/.test(u.hostname)&&u.searchParams.get('v')) return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(u.searchParams.get('v'));
@@ -2591,14 +3026,15 @@ function animateView(){
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
  if(animateView.last===page) return; animateView.last=page;
  /* Short, capped stagger: nothing on screen waits more than a quarter of a second */
- document.querySelectorAll('#view .card, #view .vc, #view .hubcard, #view .ecard, #view .node-wrap, #view .unit, #view details.st, #view .pstats > div').forEach((el,i)=>{ el.classList.add('anim'); el.style.animationDelay=Math.min(i*25,220)+'ms'; });
+ [...document.querySelectorAll('#view .card, #view .vc, #view .hubcard, #view .ecard, #view .node-wrap, #view .unit, #view details.st, #view .pstats > div')].filter((el,_,all)=>!all.some(o=>o!==el&&o.contains(el))).forEach((el,i)=>{ el.classList.add('anim'); el.style.animationDelay=Math.min(i*25,220)+'ms'; });
  document.querySelectorAll('#view .stat b, #view .pstats b, #view .hubcard .stat b').forEach(el=>{ const m=el.textContent.match(/^(\D*)(\d+)(.*)$/); if(!m) return; const end=+m[2]; if(end<2) return; const t0=performance.now(), dur=700; const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=m[1]+Math.round(end*e)+m[3]; if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
  document.querySelectorAll('#view .meter i').forEach(el=>{ const w=el.style.width; el.style.width='0'; requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.width=w)); });
 }
 /* Browser and phone back work inside the app; returning to a list restores where you were */
 const scrollMem = {}, navStack = [];
 function startNav(){ navStack.length=0; navStack.push(page); try{ history.replaceState({p:page,i:1},''); }catch(e){} }
-function go(p){ if(p!=='plan') planDept=null;
+const GONE = {talent:'launchhome',intros:'launchhome'};
+function go(p){ if(GONE[p]) p=GONE[p]; if(p!=='plan') planDept=null; if(p!==page){ if(VM.open) vmClose(); micStop(); if('speechSynthesis' in window) speechSynthesis.cancel(); }
  if(stage!=='app'){ page=p; render(); window.scrollTo(0,0); return; }
  if(navStack.length>1 && navStack[navStack.length-2]===p){ history.back(); return; }
  scrollMem[page]=window.scrollY; page=p; navStack.push(p);
@@ -2712,16 +3148,19 @@ document.addEventListener('click', e=>{
  if(d.subiz){ su.biz=d.subiz; su.industry=bizBy(d.subiz)[2]; paintSignup(); return; }
  if(d.sudept){ const k=d.sudept; su.depts=su.depts.includes(k)?su.depts.filter(x=>x!==k):[...su.depts,k]; paintSignup(); return; }
  if(d.sugoal){ const k=d.sugoal; su.goals=su.goals.includes(k)?su.goals.filter(x=>x!==k):[...su.goals,k]; paintSignup(); return; }
+ if(d.tch){ tchF=d.tch; render(); return; }
+ if(d.tgrp){ document.querySelectorAll('#mbox [data-tgrp]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
  if(d.trip!==undefined){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'); return; }
  if(d.req){ const [dd,id,v]=d.req.split('|'); if(v==='1') REQ[dd].add(id); else REQ[dd].delete(id); if(LIVE()) WA.saveRequired(REQ).catch(e=>toast(e.message)); render(); return; }
  if(d.hub){ const h=HUBS[d.hub]; go(h.pages[0][0]); return; }
- if(d.perm&&d.v==='1'&&window.WA&&WA.askPermission){ const k=d.perm; WA.askPermission(k).then(ok=>{ perms[k]=ok; toast(t(PERMS.find(p=>p[0]===k)[2])+': '+(ok?t('allowed'):(k==='notif'&&!('Notification' in window)?'not supported here (on iPhone, add WaWay to your Home Screen first)':t('off')))); if(stage==='app') render(); else paintPerm(); }); return; }
+ if(d.perm&&d.v==='1'&&window.WA&&WA.askPermission){ const k=d.perm; WA.askPermission(k).then(ok=>{ perms[k]=ok; if(k==='mic'&&ok){ try{ localStorage.setItem('wa_micok','1'); }catch(x){} } toast(t(PERMS.find(p=>p[0]===k)[2])+': '+(ok?t('allowed'):(k==='notif'&&!('Notification' in window)?'not supported here (on iPhone, add WaWay to your Home Screen first)':t('off')))); if(stage==='app') render(); else paintPerm(); }); return; }
  if(d.perm){ perms[d.perm]= d.v===''?null:d.v==='1'; if(d.v==='1') toast(t(PERMS.find(p=>p[0]===d.perm)[2])+': '+t('allowed')+' (demo)'); paintPerm(); return; }
  if(d.exp){ expId=d.exp; bookSlot=null; go('expert'); return; }
  if(d.ptype){ expT=d.ptype; render(); return; }
  if(d.mode){ bookMode=d.mode; render(); return; }
  if(d.bslot){ bookSlot=d.bslot; render(); return; }
  if(d.ilang){ lang=d.ilang; langPicked=true; render(); const el=$('#iprod'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
+ if(d.iint){ intent=d.iint; render(); const el=$('#iprodwrap'); if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})); return; }
  if(d.iprod){ product=d.iprod; if(product==='launch'){ role='manager'; rolePicked=true; auth='signup'; } else { rolePicked=false; auth='login'; } render(); const el=$('#ilogin'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
  if(d.lang){ lang=d.lang; render(); return; }
  if(d.auth){ if(role!=='manager'&&window.WA&&WA.on){ memNew=d.auth==='signup'; paintLogin(); $('#pw0').value=''; return; } auth=d.auth; paintLogin(); return; }
@@ -2798,8 +3237,10 @@ document.addEventListener('click', e=>{
   case 'sunext': if(suStep<suFlow().length-1){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
   case 'suback': if(suStep>0){ suStep--; paintSignup(); } else { stage='login'; render(); } break;
   case 'invadd': invites.push({n:'',e:'',d:su.depts[0]||'sales',r:'Member'}); paintSignup(); break;
+  case 'tchreq': { const x=TEACHERS[+d.i]; openModal(`<h2 style="font-size:var(--fs-xl)">Trial lesson with ${esc(x.n)}</h2><p class="note" style="text-align:left;margin:4px 0 12px">${esc(x.focus)} · ¥${x.price.toLocaleString('en')} / 50 min, paid to the teacher</p><label>Who is it for?</label><div class="opts" style="margin-top:6px">${TEAM.map((m,k)=>`<button class="opt multi" data-trip="${k}" aria-pressed="false">${esc(m.n)} · ${dname(m.d)}</button>`).join('')}</div><label class="fl" for="tchnote">Anything the teacher should know?</label><textarea class="inp" id="tchnote" rows="2" maxlength="300" placeholder="For example: weekday mornings, focus on client calls"></textarea><div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="tchok" data-i="${d.i}">Send request</button></div>`); break; }
+  case 'tchok': { const who=[...document.querySelectorAll('#mbox [data-trip][aria-pressed=true]')]; if(!who.length){ toast('Choose at least one person'); break; } closeModal(); toast(`Request saved for ${TEACHERS[+d.i].n}. In this prototype the teacher is not contacted yet.`); break; }
   case 'tripnew': tripModal(+d.i); break;
-  case 'tripok': { const who=[...document.querySelectorAll('#mbox [data-trip][aria-pressed=true]')].map(x=>+x.dataset.trip); if(!who.length){ toast('Choose at least one person'); break; } TRIPS.push({ev:+d.i,who}); closeModal(); toast(`Trip created. Prep lessons assigned and added to ${who.length} calendar${who.length>1?'s':''} (demo)`); go('trips'); break; }
+  case 'tripok': { const who=[...document.querySelectorAll('#mbox [data-trip][aria-pressed=true]')].map(x=>+x.dataset.trip); if(!who.length){ toast('Choose at least one person'); break; } const gb=document.querySelector('#mbox [data-tgrp][aria-pressed=true]'); TRIPS.push({ev:+d.i,who,grp:gb?gb.dataset.tgrp:'private'}); closeModal(); toast(`Trip created. Prep lessons assigned and added to ${who.length} calendar${who.length>1?'s':''} (demo)`); go('trips'); break; }
   case 'inviteSave': { const n=$('#in_n').value.trim(), e=$('#in_e').value.trim(), dd=$('#in_d').value; if(!n||!/\S+@\S+\.\S+/.test(e)){ toast('Enter a name and a valid email'); break; } if(TEAM.some(x=>x.e.toLowerCase()===e.toLowerCase())){ toast('That email is already on your team'); break; } busy(b, WA.addMember({n,e,d:dd})).then(m=>{ TEAM.push({id:m.id,n,r:dname(dd),e,d:dd,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}); closeModal(); toast('Invite saved. Share the app link with '+e); render(); }).catch(x=>toast(x.message)); break; }
   case 'nearme': WA.locateMe().then(()=>{ toast('Sorted by distance from you'); render(); }).catch(e=>toast(e.message)); break;
   case 'clearf': catF='all'; lvlF='all'; depF='all'; q=''; render(); break;
@@ -2827,11 +3268,30 @@ document.addEventListener('click', e=>{
   case 'gotodocs': closeModal(); go('docs'); break;
   case 'docdel': if(LIVE()) WA.deleteDoc(d.id).catch(e=>toast(e.message)); delete FILES[d.id]; toast('Removed'); render(); break;
   case 'mclose': closeModal(); break;
+  case 'mic': micStart(d.w); break;
+  case 'micwhy': micWhy(VOICE.on?'':d.w); break;
+  case 'micok': { try{ localStorage.setItem('wa_micok','1'); }catch(x){} perms.mic=true; closeModal(); if(d.w==='simvoice') vmOpen(); else micStart(d.w); break; }
+  case 'vopen': vmOpen(); break;
+  case 'vorb': case 'vtalk': vmTap(); break;
+  case 'vtype': vmClose(); setTimeout(()=>{ const i=$('#sin'); if(i) i.focus(); },50); break;
+  case 'vend': if(sim&&!sim.busy) simEnd(false); else toast('Wait for the answer, then end the meeting.'); break;
+  case 'mute': VOICE.muted=!VOICE.muted; try{ localStorage.setItem('wa_mute',VOICE.muted?'1':'0'); }catch(x){} if(VOICE.muted&&'speechSynthesis' in window) speechSynthesis.cancel(); b.outerHTML=spkBtn(); toast(VOICE.muted?'Answers will not be read aloud':'Answers are read aloud when you speak'); break;
+  case 'simdept': { const nt=$('#simnote'); if(nt) simSet.note=nt.value; simSet.dept=d.d; render(); break; }
+  case 'simfoc': { const nt=$('#simnote'); if(nt) simSet.note=nt.value; const cur=(simSet.focus&&simSet.focus.dept===d.d)?simSet.focus.keys:Object.keys(simSuggest(d.d)).slice(0,6); let ks=cur.includes(d.k)?cur.filter(k=>k!==d.k):[...cur,d.k]; if(ks.length>6){ toast('Up to 6 at a time'); ks=cur; } simSet.focus={dept:d.d,keys:ks}; render(); break; }
+  case 'simmf': { const fd=simFocDept&&SIMENV[simFocDept]?simFocDept:simDepts()[0]; PROFILE.simfocus=PROFILE.simfocus||{}; const cur=PROFILE.simfocus[fd]||[]; PROFILE.simfocus[fd]=cur.includes(d.k)?cur.filter(k=>k!==d.k):[...cur,d.k]; saveProfile('Saved for '+dname(fd)); render(); break; }
+  case 'simstart': { const nt=$('#simnote'); if(nt) simSet.note=nt.value; simSet.dept=simSet.dept&&SIMENV[simSet.dept]?simSet.dept:simDepts()[0]; simStart(); break; }
+  case 'simend': if(sim&&!sim.busy) simEnd(false); else toast('Wait for the answer, then end the meeting.'); break;
+  case 'simact': { const i=$('#sin'); if(i){ i.value=(i.value?i.value.trim()+' ':'')+d.a; i.focus(); } break; }
+  case 'simja': simJa=d.v==='1'; document.querySelectorAll('[data-act="simja"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===d.v)); toast(simJa?'Speak Japanese: the mic now listens in Japanese':'The mic now listens in '+(LANGS.find(l=>l[0]===lang)||['','English'])[1]); break;
+  case 'simagain': { const fb=sim.fb, ks=[...new Set((fb.practise||[]).flatMap(c=>SIMCAT[c]||[]).concat(sim.focus))].slice(0,6); simSet={dept:sim.dept,focus:{dept:sim.dept,keys:ks},note:(fb.mistakes[0]?('Last time: '+fb.mistakes[0].moment).slice(0,200):sim.note)}; sim=null; render(); window.scrollTo(0,0); toast('Your mistakes are now the focus. Start when ready.'); break; }
+  case 'simnew': sim=null; render(); window.scrollTo(0,0); break;
+  case 'simfbretry': if(sim){ sim.ended=false; simEnd(false); } break;
+  case 'simold': { const o=SIMS[+d.i]; if(o) openModal(`<h2 style="font-size:var(--fs-xl)">${esc(SIMENV[o.d][0])}</h2>`+simFbHTML(o.fb,o)); break; }
   case 'docview': { const f=FILES[d.id], doc=DOCS.find(x=>x.id===d.id)||{n:f.name}; openModal(`<h2 style="font-size:var(--fs-xl)">${esc(doc.n)}</h2><p class="note" style="margin:4px 0 12px">${esc(f.name)} · ${esc(f.date)}</p><div class="dview" id="dview"><p class="note">Loading…</p></div>`); WA.docUrl(f.path).then(u=>{ const el=$('#dview'); if(!el) return; const ext=(f.name.split('.').pop()||'').toLowerCase(), img=['png','jpg','jpeg','gif','webp','heic','avif'].includes(ext); el.innerHTML=(img?`<img src="${u}" alt="${esc(doc.n)}">`:ext==='pdf'?`<iframe src="${u}" title="${esc(doc.n)}"></iframe>`:`<p>Preview isn’t available for this file type.</p>`)+`<div class="badges"><a class="btn sec sm" href="${u}" target="_blank" rel="noopener" download="${esc(f.name)}">Download</a><button class="btn sm" data-act="mclose">Done</button></div>`; }).catch(e=>{ closeModal(); toast(e.message); }); break; }
   case 'calhome': if(window.WA&&WA.on){ if(WA.googleToken()) loadCalendar().then(render); else WA.signInGoogle({role, auth:'login'}); break; } calc='google'; render(); toast('Google Calendar connected (demo)'); break;
  }
 });
-document.addEventListener('change', e=>{ const c=e.target.closest&&e.target.closest('[data-pack]'); if(c){ c.checked?packed.add(c.dataset.pack):packed.delete(c.dataset.pack); } });
+document.addEventListener('change', e=>{ if(e.target.matches&&e.target.matches('[data-simfd]')){ simFocDept=e.target.value; render(); return; } const c=e.target.closest&&e.target.closest('[data-pack]'); if(c){ c.checked?packed.add(c.dataset.pack):packed.delete(c.dataset.pack); } });
 document.addEventListener('input', e=>{
  if(e.target.id==='rq'){ if(e.isComposing) return; rmQ=e.target.value; render(); return; }
  const x=e.target;
@@ -2871,7 +3331,8 @@ document.addEventListener('submit', e=>{ if(e.target.id==='ucform'){ e.preventDe
   if(right>=need){ markUnit(u); closeModal(); render(); toast(`${u[0]} check passed: ${right} of ${sets.length}. Well done.`); }
   else toast(`${right} of ${sets.length} right. You need ${need}. Read the notes and try again.`);
   return; }
- if(e.target.id==='cform'){ e.preventDefault(); const i=$('#cin'); const q=i.value; i.value=''; ask(q); } });
+ if(e.target.id==='cform'){ e.preventDefault(); micStop(); VOICE.said=false; const i=$('#cin'); const q=i.value; i.value=''; ask(q); }
+ if(e.target.id==='sform'){ e.preventDefault(); micStop(); VOICE.said=false; const i=$('#sin'); const q=i.value; i.value=''; simSend(q); } });
 $('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
 addEventListener('offline', ()=>toast('You are offline. You can keep reading; changes will need a connection.'));
 addEventListener('online', ()=>toast('Back online'));
