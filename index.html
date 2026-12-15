@@ -38,7 +38,7 @@ if(window.WAWAY_CONFIG&&WAWAY_CONFIG.supabaseUrl&&WAWAY_CONFIG.supabaseAnonKey) 
    PICTURE: the working web app: logo login, onboarding interview, calendar link, dashboard, library, team.
    COLOUR and TYPE: washi white, sumi ink, ai-iro navy from the logo for primary actions, shu vermilion as the hanko accent. Zen Kaku Gothic New.
    LAYOUT: centred single column for login and onboarding; sidebar app on desktop, bottom tabs on phones. */
-:root{color-scheme:light only;--bg:light-dark(#F4F2EC,#15140F);--paper:light-dark(#FFFFFF,#1E1D19);--ink:light-dark(#1B2640,#ecebe6);--soft:light-dark(#5E5A51,#A8A49A);--line:light-dark(#E2DFD6,#34312B);--ai:light-dark(#1B2640,#a9b8ef);--aiInk:light-dark(#FFFFFF,#0e1430);--aiPale:light-dark(#E8EBF4,#1f2742);--shu:light-dark(#C8432B,#f08a6e);--shuText:light-dark(#A3341F,#f08a6e);--shuPale:light-dark(#FBEBE6,#3a201a);--ok:light-dark(#4F7A3A,#9ccc85);--okText:light-dark(#3B5C2B,#9ccc85);--okPale:light-dark(#E6EFDF,#1f3318);--amb:light-dark(#B9811A,#f1c36b);--ambText:light-dark(#7A5410,#f1c36b);--ambPale:light-dark(#F7EDD6,#3a2e12);--aiDeep:#2B3D66;--sumi:#141C31}
+:root{color-scheme:light only;--bg:light-dark(#F4F2EC,#15140F);--paper:light-dark(#FFFFFF,#1E1D19);--ink:light-dark(#1B2640,#ecebe6);--soft:light-dark(#5E5A51,#A8A49A);--line:light-dark(#E2DFD6,#34312B);--ai:light-dark(#1B2640,#a9b8ef);--aiInk:light-dark(#FFFFFF,#0e1430);--aiPale:light-dark(#E8EBF4,#1f2742);--shu:light-dark(#C8432B,#f08a6e);--shuText:light-dark(#A3341F,#f08a6e);--shuPale:light-dark(#FBEBE6,#3a201a);--ok:light-dark(#4F7A3A,#9ccc85);--okText:light-dark(#3B5C2B,#9ccc85);--okPale:light-dark(#E6EFDF,#1f3318);--amb:light-dark(#B9811A,#f1c36b);--ambText:light-dark(#7A5410,#f1c36b);--ambPale:light-dark(#F7EDD6,#3a2e12);--aiDeep:#2B3D66}
 
 *{box-sizing:border-box;min-width:0}
 :root{--fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:18px;--fs-xl:22px;--fs-2x:26px}
@@ -694,7 +694,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .libtabs{display:inline-grid;margin-bottom:14px}.libtabs button{min-height:42px;font-size:var(--fs-sm);padding:0 18px}
 .libtabs button[aria-pressed=true]:first-child,.libtabs button[aria-pressed=true]{background:var(--ai);color:var(--aiInk)}
 .resbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-weight:700}
-.cats{flex-wrap:wrap;padding-bottom:4px}
+.cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
 .cats .chip{flex:none}
 
 @media(max-width:600px){.mtop .logobtn{font-size:0;gap:0;padding:0 4px}.mtop .logobtn .minilogo{width:40px}.mtop{flex-wrap:nowrap!important}.prodswitch{padding:4px 10px 4px 4px;font-size:var(--fs-sm)}.hbtn,.mtop .gear{width:40px;height:40px}}
@@ -1015,7 +1015,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .hubt b{display:block;font-size:clamp(13px,2.2vw,15px)}.hubt small{display:block;font-size:12px;font-weight:500;color:var(--soft)}
 @media(hover:hover){.hubn:hover .hubring{transform:scale(1.06);box-shadow:0 0 0 2px var(--ai),0 14px 30px -14px rgba(27,38,64,.55)}}
 .hubn:active .hubring{transform:scale(.96)}
-.hubn:focus-visible{outline:3px solid var(--shu);outline-offset:3px}
+.hubn:focus-visible{outline:none}.hubn:focus-visible .hubring{box-shadow:0 0 0 3px var(--shu)}
 .hubleg{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--soft);margin-top:40px;font-weight:500}
 .hubleg .ring0{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--ok);vertical-align:-2px;margin-right:6px}
 .dlead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.dlead .sel{min-height:42px}
@@ -1042,29 +1042,19 @@ h1,h2,h3{letter-spacing:-.01em}
 .row,.badges,.heroacts,.hbtns{flex-wrap:wrap}
 /* 7. Slashed zeros in code */
 code,kbd,samp,pre.code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1;font-size:.92em}
-/* 9. Highlights stick out a little past the letters */
-mark{background:var(--ambPale);color:inherit;border-radius:.25em;padding:.05em .22em;margin:0 -.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-::selection{background:var(--aiPale);color:var(--ink)}
 /* 11. Focus ring stays visible on dark backgrounds too */
 .hero :focus-visible,.dark :focus-visible{outline-color:#fff}
-/* 12. Nothing scrolls sideways: rows wrap instead */
-.cats,.sugg,.stages,.quick{flex-wrap:wrap!important;overflow-x:visible!important}
-.sugg{padding-bottom:10px}
 /* 17. Hang the opening quote mark into the margin */
 html{hanging-punctuation:first allow-end}
-.hang,.mis q{text-indent:-.42em}
-@supports (hanging-punctuation:first){.hang,.mis q{text-indent:0}}
+.mis q{text-indent:-.42em}
+@supports (hanging-punctuation:first){.mis q{text-indent:0}}
 .mis q{display:block}
 /* 1. Fewer alignment lines: inline text buttons line up with the text around them */
-.michint .btn,.note .btn.txt{padding-inline:0;min-height:32px}
+.michint .btn{padding-inline:0;min-height:32px}
 
-/* 12. The street of offices wraps into rows instead of scrolling sideways */
-.street{overflow:visible!important;scroll-snap-type:none}
-.scene{width:auto!important;flex-wrap:wrap;justify-content:center;row-gap:18px;padding:28px 12px 0}
-.skyline{display:none}
-.bld{width:min(196px,50%)}
-/* long suggestions wrap inside their chip instead of pushing the page wider */
-.sugg .chip,.cats .chip,.simfoc .chip{white-space:normal;max-width:100%;height:auto;min-height:40px;padding-block:8px;text-align:left;line-height:1.3}
+/* focus chips in the simulation wrap their two-line labels */
+.simmgr .cats,.cats.simfoc{flex-wrap:wrap;overflow-x:visible}
+.simfoc .chip{white-space:normal;max-width:100%;height:auto;min-height:40px;padding-block:8px;text-align:left;line-height:1.3}
 /* the zigzag lesson path narrows on small phones */
 @media(max-width:440px){.node-wrap{--zz:.45}.ntitle{max-width:calc(100vw - 48px)}}
 @media(max-width:360px){.node-wrap{--zz:.25}.hubt{width:min(130%,96px)}}
@@ -1605,8 +1595,7 @@ function unitCheckModal(ui){
 function markUnit(u){
  const k=ucKey(u); watched.add(k); if(LIVE()) once('done:'+k, ()=>WA.saveProgress(k)).catch(()=>{});
 }
-const hl = (str,qq) => { const t0=esc(str); qq=String(qq||'').trim(); if(qq.length<2) return t0; const r=new RegExp('('+esc(qq).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return t0.replace(r,'<mark>$1</mark>'); };
-const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><span class="lno">Lesson ${lessonNo(v[0])}</span><b>${hl(v[2],q)}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
+const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><span class="lno">Lesson ${lessonNo(v[0])}</span><b>${esc(v[2])}</b><span>${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
 let langPicked=false, rolePicked=false, product=null, memNew=false, intent=null;
@@ -2107,7 +2096,7 @@ const views = {
    ${nr?`<div class="nextc" data-off="${n.id}"><div class="nxt"><span class="meta">Next step · ${esc(plName(n.id))}</span><b>${esc(nr.t)}</b><span class="of">${esc(PROS[nr.w][0])}</span></div><div class="acts"><button class="btn shu" data-act="tick" data-i="${ni}">Mark done</button><button class="chev" data-off="${n.id}" aria-label="Open ${esc(plName(n.id))}">›</button></div></div>`:`<div class="nextc"><div class="nxt"><span class="meta" style="color:var(--ok)">All done</span><b>Every step is complete. You're ready to open. おめでとう!</b></div></div>`}
    <div class="rsearch" role="search"><label for="rq" class="sr">Search a step, office or document</label><input id="rq" class="search" type="search" autocomplete="off" placeholder="Search a step, office or document…" value="${esc(rmQ)}">${rmQ.trim()?rmResults(S):''}</div>
   </div>
-  <div class="streetwrap"><div class="street" id="street" tabindex="0" aria-label="Street of offices"><div class="scene">
+  <div class="streetwrap"><div class="street" id="street" tabindex="0" aria-label="Street of offices. Scroll sideways or use the arrow keys."><div class="scene">
    <svg class="skyline" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${[[0,70,60],[70,40,90],[170,90,50],[240,30,70],[330,80,60],[420,50,80],[520,20,46],[580,70,90],[690,40,60],[770,90,70],[860,30,50],[930,60,90],[1040,40,70],[1120,80,80]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${150-y}"/>`).join('')}</svg>
    ${S.map((p,k)=>{const st=stopState(p,n), dn=p.steps.filter(i=>launch[i]).length, d=BLD[PL[p.id][7]];
     return `<div class="bld ${st}" id="bld-${p.id}"><span class="art" style="--t:${(d[1]/200*100).toFixed(1)}%">${signBtn(p.id)}<button class="hit" data-off="${p.id}" aria-label="Open ${esc(plName(p.id))}: ${st==='done'?'done':st==='next'?'next stop':'later'}, ${dn} of ${p.steps.length} steps"></button><svg viewBox="0 0 180 200" aria-hidden="true">${d[0]()}</svg></span><span class="ground"></span>
@@ -2167,7 +2156,7 @@ const views = {
     const need=[...new Set(ROAD.filter((r,i)=>!launch[i]).map(r=>r.w))].filter(w=>!['you','wa'].includes(w));
     const rec=need.map(w=>EXPERTS.filter(e=>e.t===w&&!e.pub).sort((a,b)=>(b.ff?1:0)-(a.ff?1:0))[0]).filter(Boolean).slice(0,3);
     return rec.length?`<p class="eyebrow">Recommended for your next steps</p><div class="grid g3 recs">${rec.map(e=>`<button class="card rec" data-exp="${e.id}"><b>${esc(e.n)}</b><span class="esub">${PROS[e.t][0]} · ${esc(e.area)}</span><span class="efor">For: ${esc((ROAD.find((r,i)=>!launch[i]&&r.w===e.t)||{t:''}).t)}</span></button>`).join('')}</div>`:''; })();
-  const card=e=>{const km=window.WA&&WA.me&&WA.km(e.id)!=null?` · ${WA.km(e.id).toFixed(1)} km`:''; return `<button class="ecard ${e.id===expId?'on':''}" data-exp="${e.id}"><div class="top"><b>${hl(e.n,expQ)}</b>${e.pub?'<span class="tag t-ok">Free</span>':e.ff?'<span class="tag t-ai">Foreigner-friendly</span>':''}</div><span class="esub">${PROS[e.t][0]} · ${esc(e.area)}${km}</span><span class="elang">${e.langs.map(esc).join(' · ')}</span></button>`;};
+  const card=e=>{const km=window.WA&&WA.me&&WA.km(e.id)!=null?` · ${WA.km(e.id).toFixed(1)} km`:''; return `<button class="ecard ${e.id===expId?'on':''}" data-exp="${e.id}"><div class="top"><b>${esc(e.n)}</b>${e.pub?'<span class="tag t-ok">Free</span>':e.ff?'<span class="tag t-ai">Foreigner-friendly</span>':''}</div><span class="esub">${PROS[e.t][0]} · ${esc(e.area)}${km}</span><span class="elang">${e.langs.map(esc).join(' · ')}</span></button>`;};
   return `<div class="head"><div><h1>${t('experts')}</h1><p>Find the right professional for your next step.</p></div><button class="btn sec sm" data-page="guide">Visit guide</button></div>
   ${recBlock}
   <div class="efil"><input class="search" id="eq" type="search" placeholder="Search visa, registration, Shibuya…" value="${esc(expQ)}" aria-label="Search experts">
@@ -2998,7 +2987,6 @@ function busy(b, p){ if(b){ b.setAttribute('aria-busy','true'); b.disabled=true;
 /* Which places the map shows: the map is rebuilt only when this changes */
 const mapSig = () => (window._mapList||[]).map(x=>x.id).join(',')+'|'+(expId||'');
 function afterRenderHook(){
- document.querySelectorAll('#view p, #view li, #view .bub, #view .twhy, #view .opt span, #mbox p, #mbox li').forEach(el=>{ const f=(el.textContent||'').trimStart()[0]; if(f&&'“"‘「'.includes(f)&&!el.firstElementChild?.matches?.('.pic,img')){ const a=getComputedStyle(el).textAlign; if(a==='left'||a==='start') el.classList.add('hang'); } });
  { const dk=document.querySelector('.dock'); if(dk) document.documentElement.style.setProperty('--dockh',(getComputedStyle(dk).display==='none'?0:dk.getBoundingClientRect().height)+'px'); }
  const stv=document.getElementById('street');
  if(stv&&!stv._init){ stv._init=1; const S=streetStops(), tgt=(offId&&document.getElementById('bld-'+offId))||(stopNext(S)&&document.getElementById('bld-'+stopNext(S).id)); if(tgt){ stv.scrollLeft=tgt.offsetLeft-stv.clientWidth/2+tgt.clientWidth/2; if(offId){ tgt.classList.add('flash'); setTimeout(()=>tgt.classList.remove('flash'),1200); } } }
@@ -3062,7 +3050,7 @@ window.addEventListener('popstate', e=>{
 
 /* ---------- modals ---------- */
 let modalOpener=null;
-const openModal = html => { setTimeout(()=>document.querySelectorAll('#mbox p, #mbox li').forEach(el=>{ const f=(el.textContent||'').trimStart()[0]; if(f&&'“"‘「'.includes(f)&&['left','start'].includes(getComputedStyle(el).textAlign)) el.classList.add('hang'); }),0); const m=$('#mbox'), md=$('#modal'); if(!md.classList.contains('on')) modalOpener=document.activeElement; m.innerHTML = html + '<button class="xbtn mx" data-act="mclose" aria-label="Close">×</button>'; m.setAttribute('tabindex','-1'); md.classList.add('on'); document.documentElement.classList.add('modal-open'); m.scrollTop=0; const f=m.querySelector('input,select,textarea'); (f||m).focus({preventScroll:true}); };
+const openModal = html => { const m=$('#mbox'), md=$('#modal'); if(!md.classList.contains('on')) modalOpener=document.activeElement; m.innerHTML = html + '<button class="xbtn mx" data-act="mclose" aria-label="Close">×</button>'; m.setAttribute('tabindex','-1'); md.classList.add('on'); document.documentElement.classList.add('modal-open'); m.scrollTop=0; const f=m.querySelector('input,select,textarea'); (f||m).focus({preventScroll:true}); };
 const closeModal = () => { const md=$('#modal'); if(!md.classList.contains('on')) return; md.classList.remove('on'); document.documentElement.classList.remove('modal-open'); if(modalOpener&&modalOpener.isConnected) modalOpener.focus({preventScroll:true}); modalOpener=null; };
 function contactModal(i){
  const m=TEAM[i], first=m.n.split(' ')[0];
