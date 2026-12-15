@@ -699,6 +699,34 @@ h1,h2,h3{letter-spacing:-.01em}
 #iprodwrap{width:100%;max-width:780px;margin-top:32px}.iprodh{font-size:var(--fs-lg);font-weight:700;margin:0;text-align:center}
 .iprod.rec{border-color:var(--ai);box-shadow:0 0 0 1px var(--ai)}.irec{font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--aiInk);background:var(--ai);padding:4px 10px;border-radius:999px}
 .tchlink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin-bottom:16px}.tchlink .grow{display:flex;flex-direction:column}.tchlink .grow span{font-size:var(--fs-sm);color:var(--soft)}
+/* Voice and business simulation */
+.li.rq{width:100%;background:none;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:10px 2px;display:flex;align-items:center;gap:12px}.li.rq:first-child{border-top:0}.li.rq .grow{display:flex;flex-direction:column;text-align:left}.li.rq .grow span{font-size:var(--fs-sm);color:var(--soft)}
+.btn.mic{min-width:48px;padding:0 12px;font-size:18px}.btn.mic.on{background:var(--shu);color:#fff;animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 6px rgba(200,67,43,.18)}}
+.micbar{display:flex;align-items:center;gap:10px;margin:0 10px 8px;padding:8px 12px;border-radius:12px;background:#fbeae6;color:var(--shuText,#8a2a19);font-size:var(--fs-sm)}.micbar[hidden]{display:none}
+.micbar .dot{width:10px;height:10px;border-radius:50%;background:var(--shu);flex:none;animation:micp 1.2s ease-in-out infinite}
+.michint{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.michint .btn{min-height:32px;padding:0 6px;text-decoration:underline}
+.whylist{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:12px}.whylist li{display:flex;gap:12px;align-items:flex-start}.whylist li>span{flex:none;width:34px;height:34px;border-radius:10px;background:var(--aiPale);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:13px}.whylist li div{display:flex;flex-direction:column}.whylist li div span{font-size:var(--fs-sm);color:var(--soft)}
+.simenv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
+.senv{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:1.5px solid var(--line)}.senv .grow{display:flex;flex-direction:column;gap:2px}.senv .grow>span:last-child{font-size:var(--fs-sm);color:var(--soft)}
+.senv[aria-pressed=true]{border-color:var(--ai);box-shadow:0 0 0 2px var(--ai) inset}
+.simk{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}
+.simfoc{flex-wrap:wrap}.simfoc .chip{height:auto;min-height:40px;padding:6px 14px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;white-space:normal;text-align:left}.simfoc .chip small{font-size:11px;font-weight:500;opacity:.8}
+.simgo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:18px}
+.simmgrh{display:flex;flex-direction:column;gap:2px}.simmgrh span{font-size:var(--fs-sm);color:var(--soft)}.simmgr{margin-bottom:8px}.simmgr .sel{margin-top:6px}.simmgr .cats{flex-wrap:wrap}
+.simbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.simbar .grow{display:flex;flex-direction:column;min-width:160px}.simbar .grow span{font-size:var(--fs-sm);color:var(--soft)}
+.simclock{font-variant-numeric:tabular-nums;font-weight:700;background:var(--aiPale);color:var(--ai);border-radius:99px;padding:6px 12px}.simclock.late{background:#fbeae6;color:var(--shu)}
+.simgoal{font-size:var(--fs-sm);margin:0 0 10px}.simgoal span{display:block;color:var(--soft)}
+.simchat{min-height:50vh}.bub i.act{color:var(--soft)}.bub.u i.act{color:inherit;opacity:.85}
+.simopts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px}.simopts .seg2 button{padding:0 12px;min-height:36px}
+.simscore{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.simscore h2{margin:2px 0 4px;font-size:var(--fs-xl)}.simscore p{margin:0}
+.ring{--c:var(--ai);flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(closest-side,var(--paper) 78%,transparent 80%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}.ring.ok{--c:var(--ok)}.ring.mid{--c:var(--amb)}.ring.low{--c:var(--shu)}.ring b{font-size:28px;line-height:1}.ring small{font-size:12px;color:var(--soft)}
+.simh{font-size:var(--fs-md);margin:20px 0 8px}.simwell{margin:0;padding-left:20px;display:grid;gap:4px}
+.simmis{display:grid;gap:10px}.mis{border-left:3px solid var(--shu);padding:4px 0 4px 12px}.mis q{font-weight:700;display:block}.mis p{margin:4px 0 0;font-size:var(--fs-sm);color:var(--soft)}.mis .better{color:var(--ink)}
+.phr{display:grid;gap:8px}.phr div{display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:8px 12px}.phr span{font-size:var(--fs-sm);color:var(--soft)}
+.simtr summary{cursor:pointer;font-weight:700}.simtr .msgs{max-height:60vh;padding:12px 0 0}
+.spin{display:inline-block;width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ai);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){.simbar .btn{width:100%}.compose .btn.mic{min-width:44px;padding:0 10px}}
 .evgo{font-size:var(--fs-sm);margin:8px 0 0;color:var(--soft)}.evgo b{color:var(--ink);margin-right:6px}
 .tchd{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:var(--fs-sm)}.tchd dt{color:var(--soft);font-size:var(--fs-xs)}.tchd dd{margin:0;font-weight:600}
 .iprod .ipk{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--ai);color:var(--aiInk);font-size:var(--fs-2x);font-weight:900;margin-bottom:4px}
@@ -1038,7 +1066,7 @@ const T = {
  calOk:['Connected. We added these to your calendar:','Conectado. Añadimos esto a tu calendario:','連携しました。カレンダーに追加した予定：','जुड़ गया। हमने ये आपके कैलेंडर में जोड़ा:'],
  calBtn:['Connect calendar','Conectar calendario','カレンダーを連携','कैलेंडर जोड़ें'],
  enter:['Go to WaWay','Entrar a WaWay','WaWayを始める','WaWay शुरू करें'],
- dash:['Dashboard','Panel','ダッシュボード','डैशबोर्ड'],home:['Home','Inicio','ホーム','होम'],team:['Team','Equipo','チーム','टीम'],library:['Library','Biblioteca','ライブラリ','लाइब्रेरी'],talent:['Talent','Talento','人材','टैलेंट'],launch:['Launch','Lanzamiento','起業','लॉन्च'],progress:['Progress','Progreso','進捗','प्रगति'],out:['Sign out','Salir','ログアウト','साइन आउट'],brand:['Brand','Marca','ブランド','ब्रांड'],roadmap:['Roadmap','Hoja de ruta','ロードマップ','रोडमैप'],experts:['Experts','Expertos','専門家','विशेषज्ञ'],concierge:['Concierge','Asistente','コンシェルジュ','कंसीयर्ज'],cases:['Cases','Trámites','案件','मामले'],etiquette:['Etiquette', 'Etiqueta', 'ビジネスマナー', 'शिष्टाचार'],overview:['Overview', 'Resumen', '概要', 'अवलोकन'],candidates:['Candidates', 'Candidatos', '候補者', 'उम्मीदवार'],intros:['Introductions', 'Presentaciones', '紹介依頼', 'परिचय'],allAreas:['All areas', 'Todas las áreas', 'ホーム', 'सभी क्षेत्र'],open:['Open', 'Abrir', '開く', 'खोलें'],permT:['Before you start', 'Antes de empezar', 'はじめる前に', 'शुरू करने से पहले'],permD:['WaWay works best with these. You can change them any time in your phone’s settings.', 'WaWay funciona mejor con estos permisos. Puedes cambiarlos cuando quieras en los ajustes del teléfono.', '以下を許可すると、WaWayをより便利に使えます。設定からいつでも変更できます。', 'इनके साथ WaWay सबसे अच्छा काम करता है। आप इन्हें कभी भी फ़ोन की सेटिंग में बदल सकते हैं।'],permLoc:['Location', 'Ubicación', '位置情報', 'लोकेशन'],permLocD:['Show the right documents when you arrive at an office, and find experts nearby.', 'Mostrar los documentos correctos al llegar a una oficina y encontrar expertos cerca.', '窓口に着いたときに必要な書類を表示し、近くの専門家を探します。', 'किसी दफ़्तर पहुँचने पर सही दस्तावेज़ दिखाना और पास के विशेषज्ञ ढूँढना।'],permMic:['Microphone', 'Micrófono', 'マイク', 'माइक्रोफ़ोन'],permMicD:['Practise keigo out loud and talk to the concierge.', 'Practicar keigo en voz alta y hablar con el asistente.', '敬語を声に出して練習し、コンシェルジュと話せます。', 'केइगो बोलकर अभ्यास करें और कंसीयर्ज से बात करें।'],permNotif:['Notifications', 'Notificaciones', '通知', 'सूचनाएँ'],permNotifD:['Reminders for lessons, deadlines and 1-on-1 meetings.', 'Recordatorios de lecciones, plazos y reuniones 1 a 1.', 'レッスン、期限、1on1の通知を受け取ります。', 'लेसन, डेडलाइन और 1-on-1 मीटिंग के रिमाइंडर।'],allow:['Allow', 'Permitir', '許可する', 'अनुमति दें'],notNow:['Not now', 'Ahora no', '今はしない', 'अभी नहीं'],allowed:['Allowed', 'Permitido', '許可済み', 'अनुमति है'],off:['Off', 'Desactivado', 'オフ', 'बंद'],change:['Change', 'Cambiar', '変更', 'बदलें'],continue:['Continue', 'Continuar', '続ける', 'आगे बढ़ें'],permPriv:['Location is only used near your appointments and is never shared with your manager.', 'La ubicación solo se usa cerca de tus citas y nunca se comparte con tu gerente.', '位置情報は予約先の近くでのみ使用され、マネージャーには共有されません。', 'लोकेशन सिर्फ़ आपकी अपॉइंटमेंट के पास इस्तेमाल होती है और मैनेजर से कभी शेयर नहीं होती।'],login:['Log in', 'Iniciar sesión', 'ログイン', 'लॉग इन'],signup:['Sign up', 'Registrarse', '新規登録', 'साइन अप'],createWs:['Create a company workspace', 'Crear espacio de empresa', '会社のワークスペースを作成', 'कंपनी वर्कस्पेस बनाएँ'],network:['Network', 'Red de contactos', 'ネットワーク', 'नेटवर्क'],events:['Events', 'Eventos', 'イベント', 'इवेंट'],places:['Places', 'Lugares', 'スポット', 'जगहें'],trips:['Immersion trips', 'Viajes de inmersión', '視察・研修', 'इमर्शन ट्रिप'],plan:['Learning plan', 'Plan de aprendizaje', '学習プラン', 'लर्निंग प्लान'],myteam:['My team', 'Mi equipo', '自分のチーム', 'मेरी टीम'],required:['Required', 'Obligatorio', '必須', 'ज़रूरी'],optional:['Optional', 'Opcional', '任意', 'वैकल्पिक'],lead:['Department lead', 'Líder de departamento', '部署リーダー', 'विभाग प्रमुख'],leadD:['See your department’s progress and your own lessons', 'Ve el progreso de tu departamento y tus lecciones', '自分の部署の進捗と自分のレッスンを確認', 'अपने विभाग की प्रगति और अपने लेसन देखें'],reqForYou:['Required for you', 'Obligatorio para ti', 'あなたの必須レッスン', 'आपके लिए ज़रूरी'],settings:['Settings','Ajustes','設定','सेटिंग्स'],docs:['Documents','Documentos','書類','दस्तावेज़'],
+ dash:['Dashboard','Panel','ダッシュボード','डैशबोर्ड'],home:['Home','Inicio','ホーム','होम'],team:['Team','Equipo','チーム','टीम'],library:['Library','Biblioteca','ライブラリ','लाइब्रेरी'],talent:['Talent','Talento','人材','टैलेंट'],launch:['Launch','Lanzamiento','起業','लॉन्च'],progress:['Progress','Progreso','進捗','प्रगति'],out:['Sign out','Salir','ログアウト','साइन आउट'],brand:['Brand','Marca','ブランド','ब्रांड'],roadmap:['Roadmap','Hoja de ruta','ロードマップ','रोडमैप'],experts:['Experts','Expertos','専門家','विशेषज्ञ'],concierge:['Concierge','Asistente','コンシェルジュ','कंसीयर्ज'],cases:['Cases','Trámites','案件','मामले'],etiquette:['Etiquette', 'Etiqueta', 'ビジネスマナー', 'शिष्टाचार'],overview:['Overview', 'Resumen', '概要', 'अवलोकन'],candidates:['Candidates', 'Candidatos', '候補者', 'उम्मीदवार'],intros:['Introductions', 'Presentaciones', '紹介依頼', 'परिचय'],allAreas:['All areas', 'Todas las áreas', 'ホーム', 'सभी क्षेत्र'],open:['Open', 'Abrir', '開く', 'खोलें'],permT:['Before you start', 'Antes de empezar', 'はじめる前に', 'शुरू करने से पहले'],permD:['WaWay works best with these. You can change them any time in your phone’s settings.', 'WaWay funciona mejor con estos permisos. Puedes cambiarlos cuando quieras en los ajustes del teléfono.', '以下を許可すると、WaWayをより便利に使えます。設定からいつでも変更できます。', 'इनके साथ WaWay सबसे अच्छा काम करता है। आप इन्हें कभी भी फ़ोन की सेटिंग में बदल सकते हैं।'],permLoc:['Location', 'Ubicación', '位置情報', 'लोकेशन'],permLocD:['Show the right documents when you arrive at an office, and find experts nearby.', 'Mostrar los documentos correctos al llegar a una oficina y encontrar expertos cerca.', '窓口に着いたときに必要な書類を表示し、近くの専門家を探します。', 'किसी दफ़्तर पहुँचने पर सही दस्तावेज़ दिखाना और पास के विशेषज्ञ ढूँढना।'],permMic:['Microphone', 'Micrófono', 'マイク', 'माइक्रोफ़ोन'],permMicD:['To talk to the concierge and answer out loud in the business simulation. It is only on while you tap the mic button, and WaWay never records or keeps your voice.', 'Para hablar con el asistente y responder en voz alta en la simulación de negocios. Solo se activa mientras tocas el botón del micrófono, y WaWay nunca graba ni guarda tu voz.', 'コンシェルジュと話したり、ビジネスシミュレーションで声で答えたりするために使います。マイクボタンを押している間だけオンになり、WaWayが音声を録音・保存することはありません。', 'कंसीयर्ज से बात करने और बिज़नेस सिमुलेशन में बोलकर जवाब देने के लिए। यह सिर्फ़ तब चालू होता है जब आप माइक बटन दबाते हैं, और WaWay आपकी आवाज़ कभी रिकॉर्ड या सेव नहीं करता।'],permNotif:['Notifications', 'Notificaciones', '通知', 'सूचनाएँ'],permNotifD:['Reminders for lessons, deadlines and 1-on-1 meetings.', 'Recordatorios de lecciones, plazos y reuniones 1 a 1.', 'レッスン、期限、1on1の通知を受け取ります。', 'लेसन, डेडलाइन और 1-on-1 मीटिंग के रिमाइंडर।'],allow:['Allow', 'Permitir', '許可する', 'अनुमति दें'],notNow:['Not now', 'Ahora no', '今はしない', 'अभी नहीं'],allowed:['Allowed', 'Permitido', '許可済み', 'अनुमति है'],off:['Off', 'Desactivado', 'オフ', 'बंद'],change:['Change', 'Cambiar', '変更', 'बदलें'],continue:['Continue', 'Continuar', '続ける', 'आगे बढ़ें'],permPriv:['Location is only used near your appointments and is never shared with your manager.', 'La ubicación solo se usa cerca de tus citas y nunca se comparte con tu gerente.', '位置情報は予約先の近くでのみ使用され、マネージャーには共有されません。', 'लोकेशन सिर्फ़ आपकी अपॉइंटमेंट के पास इस्तेमाल होती है और मैनेजर से कभी शेयर नहीं होती।'],login:['Log in', 'Iniciar sesión', 'ログイン', 'लॉग इन'],signup:['Sign up', 'Registrarse', '新規登録', 'साइन अप'],createWs:['Create a company workspace', 'Crear espacio de empresa', '会社のワークスペースを作成', 'कंपनी वर्कस्पेस बनाएँ'],network:['Network', 'Red de contactos', 'ネットワーク', 'नेटवर्क'],events:['Events', 'Eventos', 'イベント', 'इवेंट'],places:['Places', 'Lugares', 'スポット', 'जगहें'],trips:['Immersion trips', 'Viajes de inmersión', '視察・研修', 'इमर्शन ट्रिप'],plan:['Learning plan', 'Plan de aprendizaje', '学習プラン', 'लर्निंग प्लान'],myteam:['My team', 'Mi equipo', '自分のチーム', 'मेरी टीम'],required:['Required', 'Obligatorio', '必須', 'ज़रूरी'],optional:['Optional', 'Opcional', '任意', 'वैकल्पिक'],lead:['Department lead', 'Líder de departamento', '部署リーダー', 'विभाग प्रमुख'],leadD:['See your department’s progress and your own lessons', 'Ve el progreso de tu departamento y tus lecciones', '自分の部署の進捗と自分のレッスンを確認', 'अपने विभाग की प्रगति और अपने लेसन देखें'],reqForYou:['Required for you', 'Obligatorio para ti', 'あなたの必須レッスン', 'आपके लिए ज़रूरी'],settings:['Settings','Ajustes','設定','सेटिंग्स'],sim:['Simulation','Simulación','シミュレーション','सिमुलेशन'],docs:['Documents','Documentos','書類','दस्तावेज़'],
  welcome:['Welcome back','Hola de nuevo','おかえりなさい','फिर से स्वागत है'],
  week:['Your week','Tu semana','今週の予定','आपका हफ़्ता'],
  forDept:['For your department','Para tu departamento','あなたの部署向け','आपके विभाग के लिए'],
@@ -1594,14 +1622,14 @@ function paintOb(){
 }
 
 /* ---------- app ---------- */
-const NAV = { manager:[['home','⌂','dash'],['team','◎','team'],['library','▤','library'],['roadmap','⛩','roadmap'],['experts','⌖','experts'],['concierge','✉','concierge'],['cases','▣','cases'],['docs','▦','docs'],['brand','◇','brand']], worker:[['home','⌂','home'],['library','▤','library'],['progress','★','progress']], lead:[['home','⌂','home'],['myteam','◎','myteam'],['library','▤','library'],['progress','★','progress']] };
+const NAV = { manager:[['home','⌂','dash'],['team','◎','team'],['library','▤','library'],['roadmap','⛩','roadmap'],['experts','⌖','experts'],['concierge','✉','concierge'],['cases','▣','cases'],['docs','▦','docs'],['brand','◇','brand']], worker:[['home','⌂','home'],['library','▤','library'],['sim','◈','sim'],['progress','★','progress']], lead:[['home','⌂','home'],['myteam','◎','myteam'],['library','▤','library'],['sim','◈','sim'],['progress','★','progress']] };
 /* Etiquette and Launch are separate products: each has its own sign-up, navigation and plan */
 const HUBS = {
- etiquette:{k:'etiquette',ic:'礼',d:'Train your team in Japanese business etiquette',pages:[['home','⌂','overview'],['team','◎','team'],['plan','☑','plan'],['library','▤','library'],['events','◷','events'],['trips','✈','trips'],['teachers','✎','teachers']]},
+ etiquette:{k:'etiquette',ic:'礼',d:'Train your team in Japanese business etiquette',pages:[['home','⌂','overview'],['team','◎','team'],['plan','☑','plan'],['library','▤','library'],['sim','◈','sim'],['events','◷','events'],['trips','✈','trips'],['teachers','✎','teachers']]},
  launch:{k:'launch',ic:'⛩',d:'Set up your company, visa and licences',pages:[['launchhome','⌂','overview'],['roadmap','☰','roadmap'],['experts','⌖','experts'],['docs','▦','docs'],['cases','▣','cases'],['concierge','✉','concierge']]},
  network:{k:'network',ic:'◷',d:'Seminars, tech events and team immersion trips',pages:[['events','◷','events'],['places','⌂','places'],['trips','✈','trips']]}
 };
-const PAGEHUB = {office:'launch',home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',events:'etiquette',teachers:'etiquette',places:'etiquette',trips:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch'};
+const PAGEHUB = {office:'launch',home:'etiquette',team:'etiquette',library:'etiquette',plan:'etiquette',video:'etiquette',events:'etiquette',teachers:'etiquette',sim:'etiquette',places:'etiquette',trips:'etiquette',launchhome:'launch',roadmap:'launch',experts:'launch',expert:'launch',guide:'launch',docs:'launch',cases:'launch',concierge:'launch'};
 const evSwitch = cur => `<div class="seg2 evsw" role="group" aria-label="Events and immersion trips"><button data-page="events" aria-pressed="${cur==='events'}">${t('events')}</button><button data-page="trips" aria-pressed="${cur==='trips'}">${t('trips')}${TRIPS.length?` · ${TRIPS.length}`:''}</button></div>`;
 const homePage = () => role!=='manager' ? 'home' : product==='launch' ? 'launchhome' : 'home';
 const INTROS = [];
@@ -1864,6 +1892,7 @@ const views = {
    ${next?`<button class="cont" data-vid="${next[0]}"><span class="cimg2">${img(lessonImg(next))}</span><span class="cb"><span class="eyebrow">${isReq?`Required · lesson ${rq.indexOf(next)+1} of ${rq.length}`:'Up next'} · ${next[3]} min</span><b>${esc(next[2])}</b><span class="note" style="margin:0">${esc(cat(next[1])[1])}</span><span class="btn big">▶ Continue</span></span></button>`:''}
    <div class="card" style="margin-top:16px"><div class="rqh"><h3 style="margin:0">Your required lessons</h3><span class="tag ${rqd===rq.length?'t-ok':'t-amb'}">${rqd}/${rq.length} done</span></div><div class="meter" style="margin:8px 0 6px"><i style="width:${rq.length?rqd/rq.length*100:0}%;background:${rqd===rq.length?'var(--ok)':'var(--ai)'}"></i></div>
    <ol class="rqlist">${rq.map((v,i)=>{const d=watched.has(v[0]), nx=v===next; return `<li><button class="rqi ${d?'done':''} ${nx?'nx':''}" data-vid="${v[0]}"><span class="n" aria-hidden="true">${d?'✓':i+1}</span><span class="grow"><b>${esc(v[2])}</b><span>${v[3]} min · ${esc(cat(v[1])[1])}</span></span><span class="go">${d?'Review':nx?'Start':'Open'}</span></button></li>`;}).join('')}</ol></div>
+   <button class="card tchlink" data-page="sim" style="margin-top:16px"><span class="pic" aria-hidden="true">◈</span><span class="grow"><b>Practise a real meeting · ${SIMMIN} min</b><span>${esc(SIMENV[me.d]?SIMENV[me.d][0]:'A client meeting')} with an AI partner${SIMBEST[me.d]!=null?` · your best: ${SIMBEST[me.d]}/100`:''}, then feedback on your mistakes.</span></span><span aria-hidden="true">›</span></button>
    ${dv.length?`<h3 class="sech">More for ${dname(me.d)}</h3><div class="vgrid">${dv.map(card).join('')}</div>`:''}
    <button class="btn sec" data-page="library" style="margin-top:20px">Browse all lessons</button>`;
   }
@@ -1906,7 +1935,7 @@ const views = {
    return `<article class="tmc ${m.s}">
     <div class="tmh">${face(m,56)}<div class="grow"><b>${esc(m.n)}</b><span>${esc(m.r)}</span>${lead?`<span class="tag t-ai" style="margin-top:4px">${dname(m.d)} lead</span>`:''}</div><span class="tag ${st[m.s][1]}">${st[m.s][0]}</span></div>
     ${m.why?`<p class="twhy">${esc(m.why)}</p>`:''}
-    <div class="tmp"><div class="tmpl"><span>Required lessons</span><b>${dn}/${r}</b></div><div class="meter"><i style="width:${r?dn/r*100:0}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':dn===r&&r?'var(--ok)':'var(--ai)'}"></i></div><span class="tml">${m.s==='invited'?'Has not joined yet':`${m.p}% of all lessons · active ${esc(m.last)}`}</span>${m.q!=null?`<span class="tml">Lesson checks: <b style="color:${m.q>=QPASS?'var(--okText)':'var(--shuText)'}">${m.q}% average</b>${m.qn?` over ${m.qn}`:''}</span>`:''}</div>
+    <div class="tmp"><div class="tmpl"><span>Required lessons</span><b>${dn}/${r}</b></div><div class="meter"><i style="width:${r?dn/r*100:0}%;background:${m.s==='risk'?'var(--shu)':m.s==='behind'?'var(--amb)':dn===r&&r?'var(--ok)':'var(--ai)'}"></i></div><span class="tml">${m.s==='invited'?'Has not joined yet':`${m.p}% of all lessons · active ${esc(m.last)}`}</span>${m.q!=null?`<span class="tml">Lesson checks: <b style="color:${m.q>=QPASS?'var(--okText)':'var(--shuText)'}">${m.q}% average</b>${m.qn?` over ${m.qn}`:''}</span>`:''}${m.sim!=null?`<span class="tml">Business simulation: <b style="color:${m.sim>=QPASS?'var(--okText)':'var(--shuText)'}">best ${m.sim}/100</b></span>`:''}</div>
     <div class="tmf"><label class="sr" for="dp${i}">${t('dept')} for ${esc(m.n)}</label><select class="sel" id="dp${i}" data-dept="${i}">${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===m.d?'selected':''}>${d[1]}</option>`).join('')}</select><button class="btn ${m.s==='risk'?'shu':m.s==='behind'?'':'sec'} sm" data-act="contact" data-i="${i}">${m.s==='invited'?'Remind':t('contact')}</button></div>
     ${(m.hist||[]).length||m.emailUpd?`<p class="note tmn">${m.emailUpd?`Email updated ${esc(m.emailUpd)}`:''}${(m.hist||[]).map(h=>`${esc(h.date)}: ${dname(h.from)} → ${dname(h.to)}`).join(' · ')}</p>`:''}
    </article>`;}).join('')||`<div class="card empty" style="padding:28px">Nobody here yet.</div>`}</div>
@@ -1921,7 +1950,7 @@ const views = {
   const filtering = catF!=='all'||(!mine&&depF!=='all')||!!q;
   const ord = lessonOrder(), num = id => { const i=ord.indexOf(id); return i<0?999:i; };
   const list = pool.filter(v=>(catF==='all'||v[1]===catF)&&(mine||depF==='all'||(DEPTV[depF]||[]).includes(v[0]))&&matchQ(lessonText(v), q)).sort((a,b)=>num(a[0])-num(b[0]));
-  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>${role==='manager'?`<button class="card tchlink" data-page="teachers"><span class="pic" aria-hidden="true">✎</span><span class="grow"><b>Language teachers</b><span>Business Japanese teachers for your team · free to use</span></span><span aria-hidden="true">›</span></button>`:''}
+  return `<div class="head"><div><h1>Lessons</h1><p>Short lessons, 2–5 minutes each${mine?'':', organised by real situations'}.</p></div>${role==='manager'?`<button class="btn" data-act="assignOpen">${t('assign')}</button>`:''}</div>${role==='manager'?`<button class="card tchlink" data-page="teachers"><span class="pic" aria-hidden="true">✎</span><span class="grow"><b>Language teachers</b><span>Business Japanese teachers for your team · free to use</span></span><span aria-hidden="true">›</span></button>`:''}<button class="card tchlink" data-page="sim"><span class="pic" aria-hidden="true">◈</span><span class="grow"><b>Business simulation · 10 min</b><span>${role==='manager'?'A meeting with an AI partner for each department. Choose what your team should practise.':'Practise a real meeting with an AI partner, then see what to change.'}</span></span><span aria-hidden="true">›</span></button>
   ${mine?`<div class="seg2 libtabs" role="tablist"><button role="tab" data-libtab="mine" aria-pressed="${libTab==='mine'}">For you · ${forMe.length}</button><button role="tab" data-libtab="all" aria-pressed="${libTab==='all'}">All lessons · ${base.length}</button></div>`:''}
   <div class="filters"><input class="search" id="q" type="search" placeholder="Search lessons: bowing, business cards, email…" value="${esc(q)}" aria-label="Search lessons">${mine?'':`<select class="sel" id="dep" aria-label="${t('dept')}"><option value="all">All departments</option>${DEPTS.map(d=>`<option value="${d[0]}" ${d[0]===depF?'selected':''}>${d[1]}</option>`).join('')}</select>`}</div>
   <div class="cats" role="group" aria-label="Topics"><button class="chip" data-cat="all" aria-pressed="${catF==='all'}">All topics</button>${CATS.filter(c=>pool.some(v=>v[1]===c[0])).map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="${catF===c[0]}">${c[1]}</button>`).join('')}</div>
@@ -2120,8 +2149,46 @@ const views = {
   return `<div class="head"><div><h1>${t('concierge')}</h1><p>Ask anything about launching in Japan. Nothing is sent or booked until you confirm.</p></div></div>
   <div class="chat"><div class="msgs" id="msgs">${chat.map(chatHTML).join('')}</div>
   <div class="sugg">${sug.map(s=>`<button class="chip" data-act="askc" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-  <form class="compose" id="cform"><input id="cin" maxlength="2000" autocomplete="off" placeholder="Ask in any language…" aria-label="Message the concierge"><button class="btn" ${chatBusy?'disabled':''}>Send</button></form></div>
+  ${micBar()}
+  <form class="compose" id="cform"><input id="cin" maxlength="2000" autocomplete="off" placeholder="${SR?'Ask or speak in any language…':'Ask in any language…'}" aria-label="Message the concierge">${micBtn('c')}${spkBtn()}<button class="btn" type="submit" ${chatBusy?'disabled':''}>Send</button></form></div>
+  ${micHint('c')}
   <p class="note">AI answers can be wrong. Check important details with the professional.</p>`;
+ },
+ sim(){
+  const head = `<div class="head"><div><h1>${t('sim')}</h1><p>A ${SIMMIN}-minute meeting with an AI partner. Make your mistakes here, not with a real client.</p></div></div>`;
+  if(sim&&!sim.ended){ const e=SIMENV[sim.dept];
+   return `<div class="simbar"><span class="simk" aria-hidden="true">${e[4]}</span><div class="grow"><b>${esc(e[0])}</b><span>with ${esc(e[1])}, ${esc(e[2])}</span></div><span class="simclock" id="simclock" role="timer">${mmss(simClock())} left</span><button class="btn sm" data-act="simend">End and get feedback</button></div>
+   <p class="simgoal"><b>Your goal:</b> ${esc(e[3])} <span>Practising: ${sim.focus.map(k=>esc((SIMFOC.find(f=>f[0]===k)||['',k])[1])).join(' · ')||'general etiquette'}</span></p>
+   <div class="chat simchat"><div class="msgs" id="smsgs">${sim.msgs.map(simBub).join('')}</div>
+   <div class="sugg" aria-label="Actions">${['*bows*','*offers my business card with both hands*','*receives the card with both hands and reads it*','*waits in silence*'].map(a=>`<button class="chip" data-act="simact" data-a="${esc(a)}">${esc(a.replace(/\*/g,''))}</button>`).join('')}</div>
+   ${micBar()}
+   <form class="compose" id="sform"><input id="sin" maxlength="1000" autocomplete="off" placeholder="Say or type your answer…" aria-label="Your answer">${micBtn('sim')}${spkBtn()}<button class="btn" type="submit" ${sim.busy?'disabled':''}>Send</button></form></div>
+   <div class="simopts">${SR?`<div class="seg2" role="group" aria-label="Language you speak"><button data-act="simja" data-v="0" aria-pressed="${!simJa}">I speak English</button><button data-act="simja" data-v="1" aria-pressed="${simJa}">日本語で話す</button></div>`:''}<p class="note" style="margin:0">Write actions between asterisks, like *bow*.</p></div>
+   ${micHint('sim')}`;
+  }
+  if(sim&&sim.ended){
+   if(sim.fbBusy) return head+`<div class="card empty" style="padding:40px;text-align:center"><span class="spin" aria-hidden="true"></span><p><b>Your coach is reviewing the meeting…</b></p><p class="note">This takes about 10 seconds.</p></div>`;
+   if(sim.fbErr) return head+`<div class="card" style="padding:24px"><b>The feedback did not arrive.</b><p class="note">${esc(sim.fbErr)}</p><div class="badges" style="margin-top:12px"><button class="btn" data-act="simfbretry">Try again</button><button class="btn txt" data-act="simnew">Start a new meeting</button></div></div>`;
+   return head+simFbHTML(sim.fb,sim)+`<div class="badges" style="margin-top:16px"><button class="btn" data-act="simagain">Practise again on these mistakes</button><button class="btn sec" data-act="simnew">Choose another meeting</button></div>
+   <details class="card simtr" style="margin-top:16px"><summary>Read the whole conversation</summary><div class="msgs">${sim.msgs.filter(m=>!m.think).map(simBub).join('')}</div></details>`;
+  }
+  const ds=simDepts(), dept=simSet.dept&&SIMENV[simSet.dept]?simSet.dept:ds[0], why=simSuggest(dept);
+  const fk=(simSet.focus&&simSet.focus.dept===dept)?simSet.focus.keys:Object.keys(why).slice(0,6);
+  const fd=simFocDept&&SIMENV[simFocDept]?simFocDept:ds[0], mf=(PROFILE.simfocus||{})[fd]||[];
+  const whyT={mgr:'set by your manager',check:'from your lesson checks',last:'from your last meeting'};
+  return head+`
+  ${role==='manager'?`<section class="card simmgr"><div class="simmgrh"><b>Focus areas for each department</b><span>If your team keeps making the same mistakes, pick them here. The AI partner will test them on these first.</span></div>
+   <label class="fl" for="simfd">Department</label><select class="sel" id="simfd" data-simfd>${ds.map(d=>`<option value="${d}" ${d===fd?'selected':''}>${dname(d)}</option>`).join('')}</select>
+   <div class="cats" style="margin-top:10px">${SIMFOC.map(([k,l])=>`<button class="chip" data-act="simmf" data-k="${k}" aria-pressed="${mf.includes(k)}">${l}</button>`).join('')}</div></section>`:''}
+  <h3 class="sech">1 · Choose the meeting</h3>
+  <div class="simenv">${ds.map(d=>{const e=SIMENV[d]; return `<button class="card senv" data-act="simdept" data-d="${d}" aria-pressed="${d===dept}"><span class="simk" aria-hidden="true">${e[4]}</span><span class="grow"><span class="eyebrow">${dname(d)}</span><b>${esc(e[0])}</b><span>with ${esc(e[1])}, ${esc(e[2])}</span></span></button>`;}).join('')}</div>
+  <h3 class="sech">2 · What should the AI test you on?</h3>
+  <p class="note" style="margin:-4px 0 10px">Pick up to 6. ${Object.keys(why).length?'We picked the ones you need most.':'Pick what you find hardest.'}</p>
+  <div class="cats simfoc">${SIMFOC.map(([k,l])=>`<button class="chip" data-act="simfoc" data-k="${k}" data-d="${dept}" aria-pressed="${fk.includes(k)}">${l}${why[k]?`<small>${whyT[why[k]]}</small>`:''}</button>`).join('')}</div>
+  <label class="fl" for="simnote">Anything you keep getting wrong? <span style="font-weight:400;color:var(--soft)">(optional)</span></label>
+  <textarea class="inp" id="simnote" rows="2" maxlength="200" placeholder="For example: I talk too fast and forget to pause">${esc(simSet.note)}</textarea>
+  <div class="simgo"><button class="btn big" data-act="simstart">Start the ${SIMMIN}-minute meeting</button><p class="note" style="margin:0">Type or speak your answers. At the end you get a score, what to change, and lessons for your mistakes.</p></div>
+  ${SIMS.length?`<h3 class="sech">Your past meetings</h3><div class="card"><div class="list">${SIMS.map((s,i)=>`<button class="li rq" data-act="simold" data-i="${i}"><span class="pic" aria-hidden="true">${SIMENV[s.d][4]}</span><span class="grow"><b>${esc(SIMENV[s.d][0])}</b><span>${new Date(s.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></span><span class="tag ${s.score>=QPASS?'t-ok':'t-amb'}">${s.score}/100</span></button>`).join('')}</div></div>`:''}`;
  },
  cases(){
   return `<div class="head"><div><h1>${t('cases')}</h1><p>Every professional, document, fee and deadline in one place.</p></div><button class="btn" data-page="experts">Start a new case</button></div>
@@ -2305,18 +2372,18 @@ async function ask(q){
  if(LIVE()||(window.WA&&WA.ai)){
   const hist2=chat.filter(m=>!m.card&&!m.think&&m.c&&m!==th).map(m=>({role:m.r==='u'?'user':'assistant',content:m.c}));
   while(hist2.length&&hist2[0].role!=='user') hist2.shift();
-  try{ const txt=await WA.concierge({profile:{name:CO.me,role:CO.role,company:CO.short}, history:hist2, tools:TOOLS, onText:x=>{ th.c=x; th.think=0; paintChat(); }}); th.c=txt||th.c; th.think=0; }
+  try{ const txt=await WA.concierge({profile:{name:CO.me,role:CO.role,company:CO.short}, history:hist2, tools:TOOLS, onText:x=>{ th.c=x; th.think=0; paintChat(); }}); th.c=txt||th.c; th.think=0; say(th.c); }
   catch(e){ chat.splice(chat.indexOf(th),1); chat.push({r:'a',c: !navigator.onLine ? 'You seem to be offline. Your question is back in the box: send it again when you are connected.' : 'The concierge is not available right now: '+((e&&(e.name==='TimeoutError'||e.name==='AbortError'))?'it took too long to answer.':(e.message||e))+' Your question is back in the box to try again.'}); chatBusy=false; paintChat(); const ci=$('#cin'); if(ci&&!ci.value){ ci.value=q; } return; }
   chatBusy=false; paintChat(); return;
  }
  const s = await Promise.race([sampleP, new Promise(r=>setTimeout(()=>r(null),3000))]);
- if(!s){ chat.splice(chat.indexOf(th),1); scripted(q); chatBusy=false; paintChat(); return; }
+ if(!s){ chat.splice(chat.indexOf(th),1); scripted(q); chatBusy=false; paintChat(); sayLast(); return; }
  const hist=chat.filter(m=>!m.card&&!m.think&&m.c).map(m=>({role:m.r==='u'?'user':'assistant',content:m.c}));
  while(hist.length&&hist[0].role!=='user') hist.shift();
  if(hist.length) hist[0]={role:'user',content:SYS.replace('Valeria G, founder of Andes Trading (in setup)',CO.me+', '+CO.role+' of '+CO.short)+'\n\n---\n\nUser: '+hist[0].content};
  try{
   const res=await s(hist,{tools:TOOLS,cache:false,onText:({text})=>{ th.c=text; th.think=0; paintChat(); }});
-  th.c=res.text||th.c; th.think=0;
+  th.c=res.text||th.c; th.think=0; say(th.c);
  }catch(err){ chat.splice(chat.indexOf(th),1); if(err&&err.code==='rate_limited') chat.push({r:'a',c:'Too many questions at once. Please wait a moment and try again.'}); else scripted(q); }
  chatBusy=false; paintChat();
 }
@@ -2324,7 +2391,171 @@ function paintChat(){
  if(page!=='concierge') return;
  const m=$('#msgs'); if(!m){ render(); return; }
  m.innerHTML=chat.map(chatHTML).join(''); m.scrollTop=m.scrollHeight;
- const b=document.querySelector('#cform .btn'); if(b) b.disabled=chatBusy;
+ const b=document.querySelector('#cform .btn[type=submit]'); if(b) b.disabled=chatBusy;
+}
+
+/* ---------- Voice: talk instead of typing (concierge and simulation) ----------
+   The microphone is only on while the mic button is red. The browser turns speech into text
+   (Chrome uses Google's speech service, Safari uses Apple's); only the text reaches WaWay. No audio is recorded or kept. */
+const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+const VOICE = {rec:null,on:null,said:false,muted:false};
+try{ VOICE.muted = localStorage.getItem('wa_mute')==='1'; }catch(e){}
+const micOK = () => { try{ return localStorage.getItem('wa_micok')==='1'; }catch(e){ return false; } };
+const SPLANG = {en:'en-US',es:'es-ES',ja:'ja-JP',hi:'hi-IN'};
+let simJa=false;
+function micWhy(where){
+ openModal(`<h2 style="font-size:var(--fs-xl)">Why WaWay asks for your microphone</h2>
+ <p class="lead" style="text-align:left;margin:6px 0 12px">${where==='sim'?'So you can answer your simulation partner out loud, like in a real meeting.':'So you can ask the concierge out loud instead of typing.'}</p>
+ <ul class="whylist">
+  <li><span aria-hidden="true">●</span><div><b>Only while the mic button is red</b><span>It turns on when you tap it and turns off when you stop talking or tap it again.</span></div></li>
+  <li><span aria-hidden="true">Aa</span><div><b>Your voice becomes text</b><span>Your browser does the listening (Chrome uses Google’s speech service, Safari uses Apple’s). Only the text reaches WaWay.</span></div></li>
+  <li><span aria-hidden="true">🔒</span><div><b>Nothing is recorded or kept</b><span>WaWay never stores audio. You can always type instead.</span></div></li>
+ </ul>
+ <div class="row"><button class="btn sec" data-act="close">Not now</button>${where?`<button class="btn" data-act="micok" data-w="${where}">Turn on microphone</button>`:''}</div>`);
+}
+const micBtn = where => SR ? `<button type="button" class="btn mic ${VOICE.on===where?'on':''}" data-act="mic" data-w="${where}" aria-pressed="${VOICE.on===where}" aria-label="${VOICE.on===where?'Stop listening':'Speak instead of typing'}">${VOICE.on===where?'■':'🎙'}</button>` : '';
+const spkBtn = () => ('speechSynthesis' in window) ? `<button type="button" class="btn sec mic" data-act="mute" aria-pressed="${!VOICE.muted}" aria-label="${VOICE.muted?'Answers are not read aloud. Turn on':'Answers are read aloud when you speak. Turn off'}" title="${VOICE.muted?'Read answers aloud: off':'Read answers aloud: on'}">${VOICE.muted?'🔇':'🔊'}</button>` : '';
+const micBar = () => SR ? `<div class="micbar" role="status" ${VOICE.on?'':'hidden'}><span class="dot" aria-hidden="true"></span><span><b>Microphone on · listening.</b> It turns off when you stop talking. Nothing is recorded.</span></div>` : '';
+const micHint = where => SR ? `<p class="note michint">🎙 Tap the mic to ${where==='sim'?'answer':'ask'} out loud. The microphone is only on while the button is red, and nothing is recorded. <button class="btn txt sm" data-act="micwhy" data-w="${where}">Why we ask</button></p>` : '';
+function micPaint(){
+ document.querySelectorAll('[data-act="mic"]').forEach(b=>{ const on=VOICE.on===b.dataset.w; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.textContent=on?'■':'🎙'; b.setAttribute('aria-label',on?'Stop listening':'Speak instead of typing'); });
+ document.querySelectorAll('.micbar').forEach(x=>x.hidden=!VOICE.on);
+}
+function micStop(){ if(VOICE.rec){ try{ VOICE.rec.abort(); }catch(e){} VOICE.rec=null; } VOICE.on=null; micPaint(); }
+function micStart(where){
+ if(!SR){ toast('Speaking works in Chrome, Edge and Safari. You can type instead.'); return; }
+ if(VOICE.on){ try{ VOICE.rec.stop(); }catch(e){ micStop(); } return; }
+ if(!micOK()){ micWhy(where); return; }
+ if('speechSynthesis' in window) speechSynthesis.cancel();
+ const r=new SR(), inp=$(where==='sim'?'#sin':'#cin'); let fin='';
+ r.lang = where==='sim'&&simJa ? 'ja-JP' : (SPLANG[lang]||'en-US'); r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
+ r.onresult = e=>{ let txt=''; fin=''; for(const res of e.results){ txt+=res[0].transcript; if(res.isFinal) fin+=res[0].transcript; } if(inp) inp.value=txt; };
+ r.onerror = e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ try{ localStorage.removeItem('wa_micok'); }catch(x){} perms.mic=false; toast('The microphone is blocked. Allow it in your browser’s site settings, or type instead.'); } else if(e.error==='no-speech') toast('I didn’t hear anything. Tap the mic and try again.'); else if(e.error!=='aborted') toast('Voice stopped ('+e.error+'). You can type instead.'); };
+ r.onend = ()=>{ if(VOICE.rec!==r) return; VOICE.rec=null; VOICE.on=null; micPaint(); const txt=(inp&&inp.value||'').trim(); if(fin.trim()&&txt){ VOICE.said=true; inp.value=''; where==='sim'?simSend(txt):ask(txt); } };
+ VOICE.rec=r; VOICE.on=where; micPaint();
+ try{ r.start(); }catch(e){ micStop(); toast('Could not start the microphone. You can type instead.'); }
+}
+function say(text){
+ if(!('speechSynthesis' in window)||VOICE.muted||!VOICE.said) return;
+ const s=String(text||'').replace(/\*\*/g,'').replace(/\*[^*]+\*/g,' ').replace(/[#>•_]/g,' ').replace(/\s+/g,' ').trim(); if(!s) return;
+ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(s.slice(0,1500));
+ u.lang = /[぀-ヿ]/.test(s)&&!/[a-z]{4}/i.test(s) ? 'ja-JP' : (SPLANG[lang]||'en-US'); speechSynthesis.speak(u);
+}
+const sayLast = () => { const m=[...chat].reverse().find(x=>x.r==='a'&&!x.think&&x.c); if(m) say(m.c); };
+
+/* ---------- Business simulation: a 10-minute meeting with an AI partner, set up by department ---------- */
+// [title, partner, partner role, goal, kanji]
+const SIMENV = {
+ sales:['First visit to a new client','Mr Tanaka','General Manager of Purchasing · Sakura Foods','Introduce your company and get a second meeting, without pushing for a decision.','商'],
+ mkt:['Campaign idea for a brand team','Ms Suzuki','Brand Manager · Hoshino Cosmetics','Present your campaign idea and get honest feedback on it.','宣'],
+ fin:['Payment terms and an invoice error','Mr Yamamoto','Accounting Manager (keiri-buchō) · Kawase Trading','Agree on payment terms and correct a mistake on your last invoice.','財'],
+ eng:['Telling the client about a delay','Ms Nakamura','Project Lead · Minato Systems (client)','Explain a two-week delay and agree on a new plan.','技'],
+ ops:['An earlier delivery from a supplier','Mr Ito','Sales Manager · Ito Packaging (supplier)','Ask for an earlier delivery date without hurting the relationship.','運'],
+ hr:['Feedback to a Japanese employee','Mr Kobayashi','Junior employee on your team','Talk about missed deadlines while keeping his trust.','人'],
+ cs:['A customer complaint','Ms Watanabe','Store Manager · a customer shop','Apologise properly for a late delivery and offer a solution.','客']
+};
+const SIMFOC = [['greet','Greetings and bowing'],['meishi','Business cards'],['intro','Self-introduction'],['keigo','Keigo, not too casual'],['no','Saying no indirectly'],['kuuki','Reading indirect answers'],['seat','Seating and who goes first'],['sorry','Apologising properly'],['small','Small talk before business'],['silence','Not interrupting, allowing silence'],['rank','Rank and how decisions are made'],['follow','Closing and follow-up']];
+const SIMCAT = {greet:['greet','intro'],meishi:['meishi'],meet:['seat','silence'],keigo:['keigo'],nemawashi:['rank','no'],kuuki:['kuuki','no'],deal:['follow','small'],team:['no','silence'],nomi:['small'],gift:['small'],jp:['kuuki']};
+const SIMMIN = 10;
+let SIMS=[]; try{ SIMS=JSON.parse(localStorage.getItem('wa_sims')||'[]'); }catch(e){}
+const SIMBEST={};
+let sim=null, simSet={dept:null,focus:null,note:''}, simFocDept=null, simTick=null;
+const simMe = () => (TEAM[meIdx()]&&role!=='manager') ? TEAM[meIdx()] : {n:CO.me||'you',d:(CO.depts&&CO.depts[0])||'sales'};
+const simDepts = () => { const ds=role==='manager'?[...new Set([...(CO.depts||[]),...TEAM.map(m=>m.d)])]:[simMe().d]; const all=Object.keys(SIMENV); return [...ds.filter(d=>SIMENV[d]), ...all.filter(d=>!ds.includes(d))]; };
+function simSuggest(dept){
+ const why={};
+ ((PROFILE.simfocus||{})[dept]||[]).forEach(k=>why[k]=why[k]||'mgr');
+ Object.entries(SCORES).forEach(([id,sc])=>{ const v=vby(id); if(v&&sc<QPASS) (SIMCAT[v[1]]||[]).forEach(k=>why[k]=why[k]||'check'); });
+ const last=SIMS.find(s=>s.d===dept); if(last&&last.fb) (last.fb.practise||[]).forEach(c=>(SIMCAT[c]||[]).forEach(k=>why[k]=why[k]||'last'));
+ return why;
+}
+const simClock = () => { if(!sim||!sim.t0) return SIMMIN*60; return Math.max(0, SIMMIN*60-Math.floor((Date.now()-sim.t0)/1000)); };
+const mmss = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const fmtSim = s => fmt(s).replace(/\*([^*]+)\*/g,'<i class="act">$1</i>');
+const simBub = m => `<div class="bub ${m.r} ${m.think?'think':''}">${m.think?'…':fmtSim(m.c)}</div>`;
+function simPaint(){
+ if(page!=='sim') return;
+ const m=$('#smsgs'); if(!m){ render(); return; }
+ m.innerHTML=sim.msgs.map(simBub).join(''); m.scrollTop=m.scrollHeight;
+ const b=document.querySelector('#sform .btn[type=submit]'); if(b) b.disabled=!!sim.busy;
+}
+function simTickStart(){
+ clearInterval(simTick);
+ simTick=setInterval(()=>{ if(!sim||sim.ended){ clearInterval(simTick); return; } const s=simClock(), el=$('#simclock'); if(el){ el.textContent=mmss(s)+' left'; el.classList.toggle('late',s<=120); } if(s<=0){ clearInterval(simTick); if(!sim.busy) simEnd(true); else sim.autoEnd=1; } },1000);
+}
+const simReq = () => ({dept:sim.dept,focus:sim.focus,note:sim.note,minute:Math.floor((SIMMIN*60-simClock())/60)});
+const simHist = () => { const out=[{role:'user',content:'[START]'}]; sim.msgs.filter(m=>!m.think&&m.c).forEach(m=>{ const role=m.r==='u'?'user':'assistant', last=out[out.length-1]; if(last.role===role) last.content+='\n'+m.c; else out.push({role,content:m.c}); }); return out; };
+const simLive = () => LIVE()||(window.WA&&WA.ai);
+function simScript(){
+ const e=SIMENV[sim.dept], sur=e[1].split(' ')[1], n=sim.msgs.filter(m=>m.r==='u').length;
+ const ask={sales:'So, please tell me a little about your company.',mkt:'Please, show us your idea.',fin:'About the invoice you mentioned in your email…',eng:'How is the project going?',ops:'What can I do for you today?',hr:'You wanted to talk with me?',cs:'*sighs* The delivery was three days late. Our customers were waiting.'}[sim.dept];
+ const L=[`*stands up as you enter and bows slightly* Welcome. Thank you for coming today. I am ${sur}. Yoroshiku onegai itashimasu (pleased to work with you).`,
+  `*offers a business card with both hands* This is my card.`,
+  `*gestures to the seat furthest from the door* Please, have a seat. Did you find us easily?`, ask,
+  `I see… *pauses* That may be a little difficult for us at this time.`,
+  `I will need to discuss this with my team first.`,
+  `Thank you very much for today. *stands and bows* Please send me the details by email.`];
+ return n<L.length ? L[n] : '*nods politely* Yes, I understand. Thank you.';
+}
+function simStart(){
+ const dept=simSet.dept||simDepts()[0], why=simSuggest(dept);
+ const focus=(simSet.focus&&simSet.focus.dept===dept)?[...simSet.focus.keys]:Object.keys(why).slice(0,6);
+ sim={dept,focus,note:simSet.note.trim().slice(0,200),msgs:[],t0:0,busy:true,ended:false,fb:null};
+ const th={r:'a',c:'',think:1}; sim.msgs.push(th); render(); window.scrollTo(0,0);
+ (async()=>{ try{ th.c = simLive() ? await WA.sim({profile:{name:simMe().n},sim:simReq(),messages:[{role:'user',content:'[START]'}]}) : simScript(); }
+  catch(e){ sim=null; render(); toast('The simulation could not start: '+(e.message||e)); return; }
+  th.think=0; sim.busy=false; sim.t0=Date.now(); simTickStart(); simPaint(); say(th.c); const i=$('#sin'); if(i) i.focus({preventScroll:true}); })();
+}
+async function simSend(txt){
+ txt=String(txt||'').trim().slice(0,1000); if(!sim||sim.busy||sim.ended||!txt) return;
+ sim.msgs.push({r:'u',c:txt}); sim.busy=true; const th={r:'a',c:'',think:1}; sim.msgs.push(th); simPaint();
+ try{ th.c = simLive() ? await WA.sim({profile:{name:simMe().n},sim:simReq(),messages:simHist()}) : (await new Promise(r=>setTimeout(r,500)), simScript()); th.think=0; }
+ catch(e){ sim.msgs.splice(sim.msgs.indexOf(th),2); sim.busy=false; simPaint(); const i=$('#sin'); if(i&&!i.value) i.value=txt; toast((e&&e.message)||'No answer. Try again.'); return; }
+ sim.busy=false; simPaint(); say(th.c);
+ if(sim.autoEnd||simHist().length>=59) simEnd(true);
+}
+function simLocalFb(){
+ const said=sim.msgs.filter(m=>m.r==='u').map(m=>m.c).join(' \n ').toLowerCase(), n=sim.msgs.filter(m=>m.r==='u').length;
+ const well=[], bad=[]; let sc=55;
+ if(/yoroshiku|hajimemashite|nice to meet|thank you for (your|having)|お願い/.test(said)){ sc+=10; well.push('You opened politely and thanked them for their time.'); } else bad.push({moment:'The start of the meeting',why:'In Japan the greeting sets the tone. Jumping straight to business can feel cold.',better:'Bow, then say “Hajimemashite. [Company] no [Name] to mōshimasu. Yoroshiku onegai itashimasu.”'});
+ if(/both hands|card|meishi|chōdai|choudai/.test(said)){ sc+=10; well.push('You handled the business cards.'); } else bad.push({moment:'When they offered their card',why:'Ignoring or rushing the card exchange looks careless.',better:'Take it with both hands, say “Chōdai itashimasu”, read it, and place it on the table.'});
+ if(/\b(no|wrong|must|need an answer|today)\b/.test(said)){ sc-=10; bad.push({moment:'A very direct word such as “no”, “must” or “today”',why:'Direct pressure makes people step back and go quiet.',better:'Soften it: “Would it be possible to…?” or “Could we consider…?”'}); } else well.push('You avoided direct pressure.');
+ if(/difficult|understand|discuss|team|take your time/.test(said)){ sc+=10; well.push('You noticed indirect signals and gave them room.'); }
+ if(n<3) sc-=15;
+ return {score:Math.max(20,Math.min(92,sc)),summary:n<3?'The meeting was very short, so there is little to judge yet.':'A good first try. Here is what to keep and what to change.',well:well.slice(0,3),mistakes:bad.slice(0,4),phrases:[{ja:'頂戴いたします',romaji:'Chōdai itashimasu',en:'Thank you, I humbly receive it'},{ja:'ご検討いただけますと幸いです',romaji:'Go-kentō itadakemasu to saiwai desu',en:'I would be grateful if you could consider it'}],practise:['meishi','kuuki'],sample:1};
+}
+function simFbParse(txt){
+ const a=txt.indexOf('{'), b=txt.lastIndexOf('}'); if(a<0||b<a) throw new Error('The feedback came back in the wrong format. Try again.');
+ const j=JSON.parse(txt.slice(a,b+1)), arr=x=>Array.isArray(x)?x:[];
+ return {score:Math.max(0,Math.min(100,Math.round(+j.score||0))),summary:String(j.summary||''),well:arr(j.well).map(String).slice(0,3),
+  mistakes:arr(j.mistakes).filter(x=>x&&typeof x==='object').map(x=>({moment:String(x.moment||''),why:String(x.why||''),better:String(x.better||'')})).slice(0,4),
+  phrases:arr(j.phrases).filter(x=>x&&typeof x==='object').map(x=>({ja:String(x.ja||''),romaji:String(x.romaji||''),en:String(x.en||'')})).slice(0,3),
+  practise:arr(j.practise).map(String).filter(c=>SIMCAT[c]).slice(0,3)};
+}
+async function simEnd(auto){
+ if(!sim||sim.ended) return; micStop(); if('speechSynthesis' in window) speechSynthesis.cancel();
+ sim.ended=true; sim.fbBusy=true; clearInterval(simTick); render(); window.scrollTo(0,0);
+ if(auto) toast('Time is up. Preparing your feedback…');
+ const e=SIMENV[sim.dept], tr=sim.msgs.filter(m=>!m.think&&m.c).map(m=>(m.r==='u'?'Trainee: ':e[1]+': ')+m.c).join('\n').slice(-15000);
+ try{ sim.fb = simLive() ? simFbParse(await WA.sim({mode:'simfb',profile:{name:simMe().n},sim:simReq(),messages:[{role:'user',content:tr||'(The trainee did not say anything.)'}]})) : simLocalFb(); }
+ catch(err){ sim.fbErr=(err&&err.message)||'Could not get feedback.'; sim.fbBusy=false; render(); return; }
+ sim.fbBusy=false; sim.fbErr=null;
+ SIMS.unshift({d:sim.dept,at:Date.now(),score:sim.fb.score,fb:sim.fb,focus:sim.focus,tr:sim.msgs.filter(m=>!m.think)}); SIMS=SIMS.slice(0,10);
+ try{ localStorage.setItem('wa_sims',JSON.stringify(SIMS)); }catch(x){}
+ SIMBEST[sim.dept]=Math.max(SIMBEST[sim.dept]||0,sim.fb.score);
+ if(LIVE()&&!sim.fb.sample) WA.saveProgress('sim-'+sim.dept, sim.fb.score).catch(()=>{});
+ render(); window.scrollTo(0,0);
+}
+function simFbHTML(fb, s){
+ const e=SIMENV[s.d||s.dept], recs=[...new Set((fb.practise||[]).flatMap(c=>V.filter(v=>v[1]===c).map(v=>v[0])))].map(vby).filter(Boolean).sort((a,b)=>watched.has(a[0])-watched.has(b[0])).slice(0,3);
+ return `<section class="card simfb">
+  <div class="simscore"><span class="ring ${fb.score>=QPASS?'ok':fb.score>=60?'mid':'low'}" style="--p:${fb.score}"><b>${fb.score}</b><small>/100</small></span><div class="grow"><p class="eyebrow">${esc(e[0])} · with ${esc(e[1])}</p><h2>${fb.score>=QPASS?'Well handled':fb.score>=60?'Good start, a few things to fix':'Worth another try'}</h2><p>${esc(fb.summary)}</p></div></div>
+  ${fb.sample?'<p class="note" style="margin-top:0">Sample feedback: sign in to get a full review from the AI coach.</p>':''}
+  ${fb.well.length?`<h3 class="simh">What went well</h3><ul class="simwell">${fb.well.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${fb.mistakes.length?`<h3 class="simh">What to change</h3><div class="simmis">${fb.mistakes.map(x=>`<div class="mis"><q>${esc(x.moment)}</q><p>${esc(x.why)}</p><p class="better"><b>Try instead:</b> ${esc(x.better)}</p></div>`).join('')}</div>`:''}
+  ${fb.phrases.length?`<h3 class="simh">Phrases to practise</h3><div class="phr">${fb.phrases.map(p=>`<div><b lang="ja">${esc(p.ja)}</b><span>${esc(p.romaji)}</span><span>${esc(p.en)}</span></div>`).join('')}</div>`:''}
+  ${recs.length?`<h3 class="simh">Lessons for these mistakes</h3><div class="list">${recs.map(v=>`<button class="li rq" data-vid="${v[0]}"><span class="pic" aria-hidden="true">${cat(v[1])[2]}</span><span class="grow"><b>${esc(v[2])}</b><span>${v[3]} min · ${esc(cat(v[1])[1])}${watched.has(v[0])?' · done':''}</span></span><span aria-hidden="true">›</span></button>`).join('')}</div>`:''}
+ </section>`;
 }
 
 /* ---------- Live mode (Supabase + Google + Claude). Ignored in demo mode. ---------- */
@@ -2339,8 +2570,8 @@ function mapTeam(raw){
   const d=m.department||'sales', req=reqIds(d), done=pr.filter(p=>req.includes(p.lesson_id)).length, pct=req.length?Math.round(done/req.length*100):0;
   const lastT=pr.reduce((a,p)=>Math.max(a,new Date(p.completed_at).getTime()),0), days=lastT?Math.floor((Date.now()-lastT)/864e5):null;
   const s=!m.user_id?'invited':(pct>=40?'ok':(days!==null&&days>7?'risk':'behind'));
-  const sc=pr.filter(p=>p.score!=null), qavg=sc.length?Math.round(sc.reduce((a,p)=>a+p.score,0)/sc.length):null;
-  out.push({id:m.id,q:qavg,qn:sc.length,n:m.name,r:dname(d)+(m.role==='lead'?' lead':''),e:m.email,d,p:pct,last:!m.user_id?'Invite sent':(days===null?'No lessons yet':days===0?'Today':days+' days ago'),s,why:s==='risk'?`Inactive ${days} days and below 40% of required lessons`:'',lead:m.role==='lead',
+  const simr=pr.filter(p=>p.score!=null&&String(p.lesson_id).startsWith('sim-')), sc=pr.filter(p=>p.score!=null&&!String(p.lesson_id).startsWith('sim-')), qavg=sc.length?Math.round(sc.reduce((a,p)=>a+p.score,0)/sc.length):null;
+  out.push({id:m.id,q:qavg,qn:sc.length,sim:simr.length?Math.max(...simr.map(p=>p.score)):null,n:m.name,r:dname(d)+(m.role==='lead'?' lead':''),e:m.email,d,p:pct,last:!m.user_id?'Invite sent':(days===null?'No lessons yet':days===0?'Today':days+' days ago'),s,why:s==='risk'?`Inactive ${days} days and below 40% of required lessons`:'',lead:m.role==='lead',
    sum:[ob.jlpt!==undefined?LEVELS[ob.jlpt]:'Not answered yet',(ob.str||[]).map(i=>STRS[i]).join(', ')||'—',(ob.hard||[]).map(i=>HARDS[i]).join(', ')||'—']});
  });
  return out;
@@ -2363,7 +2594,7 @@ async function afterAuth(p){
  }
  const c=p.company||{};
  Object.assign(CO,{name:c.name||CO.name,short:c.name||CO.short,form:c.form||CO.form,stage:c.stage||CO.stage,industry:c.industry||CO.industry,area:c.area||CO.area,size:c.size||CO.size});
- if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true; if(c.profile&&typeof c.profile==='object') PROFILE={mission:c.profile.mission||'',values:Array.isArray(c.profile.values)?c.profile.values:[],welcome:c.profile.welcome||'',videos:Array.isArray(c.profile.videos)?c.profile.videos:[]};
+ if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true; if(c.profile&&typeof c.profile==='object') PROFILE={mission:c.profile.mission||'',values:Array.isArray(c.profile.values)?c.profile.values:[],welcome:c.profile.welcome||'',videos:Array.isArray(c.profile.videos)?c.profile.videos:[],simfocus:(c.profile.simfocus&&typeof c.profile.simfocus==='object'&&!Array.isArray(c.profile.simfocus))?c.profile.simfocus:{}};
  if(c.goals&&c.goals.length){
   const want=it.product||'';
   if(want&&p.kind==='owner'&&!c.goals.includes(want)){ CO.goals=[...c.goals,want]; WA.updateCompany({goals:CO.goals}).catch(e=>toast(e.message)); product=want; }
@@ -2374,7 +2605,7 @@ async function afterAuth(p){
  if(c.biz){ applyBiz(c.biz); }
  if(c.launch_done){ ROAD.forEach((r,i)=>launch[i]=c.launch_done[r.t]?1:0); }
  const req=await WA.loadRequired(); if(req){ Object.keys(REQ).forEach(k=>REQ[k]=new Set()); Object.entries(req).forEach(([d,ids])=>REQ[d]=new Set(ids)); }
- watched.clear(); (await WA.loadProgress()).forEach(id=>watched.add(id)); try{ Object.assign(SCORES, await WA.loadScores()); }catch(e){}
+ watched.clear(); (await WA.loadProgress()).filter(id=>!String(id).startsWith('sim-')).forEach(id=>watched.add(id)); try{ Object.assign(SCORES, await WA.loadScores()); Object.keys(SCORES).filter(k=>k.startsWith('sim-')).forEach(k=>{ SIMBEST[k.slice(4)]=SCORES[k]; delete SCORES[k]; }); }catch(e){}
  Object.keys(FILES).forEach(k=>delete FILES[k]); Object.assign(FILES, await WA.listDocs());
  if(p.kind==='owner'){
   role='manager'; CO.me=meta.full_name||meta.name||WA.user.email; CO.first=CO.me.split(' ')[0]; CO.email=WA.user.email;
@@ -2477,8 +2708,8 @@ let teamF='all', planDept=null;
 const deptPct = d => { const ms=TEAM.filter(m=>m.d===d&&m.s!=='invited'); return ms.length?Math.round(ms.reduce((a,m)=>a+m.p,0)/ms.length):0; };
 
 /* ---------- Company profile and company lessons (light version: text + YouTube/Vimeo links, no uploads) ---------- */
-let PROFILE={mission:'',values:[],welcome:'',videos:[]}, cvForm=null;
-if(!(window.WA&&WA.on)) PROFILE={mission:'Make Latin American food trade with Japan simple, fair and fast.',values:['Respect first: for clients, partners and each other','Say it early, say it kindly','Small promises, always kept'],welcome:'Welcome to Andes Trading! We are a small team, so your ideas matter from day one. — Valeria',videos:[{id:'cv1',d:'sales',t:'How we talk to Japanese buyers',url:'https://www.youtube.com/watch?v=aqz-KE-bpKQ',min:6}]};
+let PROFILE={mission:'',values:[],welcome:'',videos:[],simfocus:{}}, cvForm=null;
+if(!(window.WA&&WA.on)) PROFILE={mission:'Make Latin American food trade with Japan simple, fair and fast.',values:['Respect first: for clients, partners and each other','Say it early, say it kindly','Small promises, always kept'],welcome:'Welcome to Andes Trading! We are a small team, so your ideas matter from day one. — Valeria',videos:[{id:'cv1',d:'sales',t:'How we talk to Japanese buyers',url:'https://www.youtube.com/watch?v=aqz-KE-bpKQ',min:6}],simfocus:{sales:['meishi','kuuki'],eng:['sorry','no']}};
 function vidEmbed(url){
  try{ const u=new URL(url); let m;
   if(/(^|\.)youtube\.com$/.test(u.hostname)&&u.searchParams.get('v')) return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(u.searchParams.get('v'));
@@ -2644,7 +2875,7 @@ function animateView(){
 const scrollMem = {}, navStack = [];
 function startNav(){ navStack.length=0; navStack.push(page); try{ history.replaceState({p:page,i:1},''); }catch(e){} }
 const GONE = {talent:'launchhome',intros:'launchhome'};
-function go(p){ if(GONE[p]) p=GONE[p]; if(p!=='plan') planDept=null;
+function go(p){ if(GONE[p]) p=GONE[p]; if(p!=='plan') planDept=null; if(p!==page){ micStop(); if('speechSynthesis' in window) speechSynthesis.cancel(); }
  if(stage!=='app'){ page=p; render(); window.scrollTo(0,0); return; }
  if(navStack.length>1 && navStack[navStack.length-2]===p){ history.back(); return; }
  scrollMem[page]=window.scrollY; page=p; navStack.push(p);
@@ -2763,7 +2994,7 @@ document.addEventListener('click', e=>{
  if(d.trip!==undefined){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'); return; }
  if(d.req){ const [dd,id,v]=d.req.split('|'); if(v==='1') REQ[dd].add(id); else REQ[dd].delete(id); if(LIVE()) WA.saveRequired(REQ).catch(e=>toast(e.message)); render(); return; }
  if(d.hub){ const h=HUBS[d.hub]; go(h.pages[0][0]); return; }
- if(d.perm&&d.v==='1'&&window.WA&&WA.askPermission){ const k=d.perm; WA.askPermission(k).then(ok=>{ perms[k]=ok; toast(t(PERMS.find(p=>p[0]===k)[2])+': '+(ok?t('allowed'):(k==='notif'&&!('Notification' in window)?'not supported here (on iPhone, add WaWay to your Home Screen first)':t('off')))); if(stage==='app') render(); else paintPerm(); }); return; }
+ if(d.perm&&d.v==='1'&&window.WA&&WA.askPermission){ const k=d.perm; WA.askPermission(k).then(ok=>{ perms[k]=ok; if(k==='mic'&&ok){ try{ localStorage.setItem('wa_micok','1'); }catch(x){} } toast(t(PERMS.find(p=>p[0]===k)[2])+': '+(ok?t('allowed'):(k==='notif'&&!('Notification' in window)?'not supported here (on iPhone, add WaWay to your Home Screen first)':t('off')))); if(stage==='app') render(); else paintPerm(); }); return; }
  if(d.perm){ perms[d.perm]= d.v===''?null:d.v==='1'; if(d.v==='1') toast(t(PERMS.find(p=>p[0]===d.perm)[2])+': '+t('allowed')+' (demo)'); paintPerm(); return; }
  if(d.exp){ expId=d.exp; bookSlot=null; go('expert'); return; }
  if(d.ptype){ expT=d.ptype; render(); return; }
@@ -2878,11 +3109,26 @@ document.addEventListener('click', e=>{
   case 'gotodocs': closeModal(); go('docs'); break;
   case 'docdel': if(LIVE()) WA.deleteDoc(d.id).catch(e=>toast(e.message)); delete FILES[d.id]; toast('Removed'); render(); break;
   case 'mclose': closeModal(); break;
+  case 'mic': micStart(d.w); break;
+  case 'micwhy': micWhy(VOICE.on?'':d.w); break;
+  case 'micok': { try{ localStorage.setItem('wa_micok','1'); }catch(x){} perms.mic=true; closeModal(); micStart(d.w); break; }
+  case 'mute': VOICE.muted=!VOICE.muted; try{ localStorage.setItem('wa_mute',VOICE.muted?'1':'0'); }catch(x){} if(VOICE.muted&&'speechSynthesis' in window) speechSynthesis.cancel(); b.outerHTML=spkBtn(); toast(VOICE.muted?'Answers will not be read aloud':'Answers are read aloud when you speak'); break;
+  case 'simdept': { const nt=$('#simnote'); if(nt) simSet.note=nt.value; simSet.dept=d.d; render(); break; }
+  case 'simfoc': { const nt=$('#simnote'); if(nt) simSet.note=nt.value; const cur=(simSet.focus&&simSet.focus.dept===d.d)?simSet.focus.keys:Object.keys(simSuggest(d.d)).slice(0,6); let ks=cur.includes(d.k)?cur.filter(k=>k!==d.k):[...cur,d.k]; if(ks.length>6){ toast('Up to 6 at a time'); ks=cur; } simSet.focus={dept:d.d,keys:ks}; render(); break; }
+  case 'simmf': { const fd=simFocDept&&SIMENV[simFocDept]?simFocDept:simDepts()[0]; PROFILE.simfocus=PROFILE.simfocus||{}; const cur=PROFILE.simfocus[fd]||[]; PROFILE.simfocus[fd]=cur.includes(d.k)?cur.filter(k=>k!==d.k):[...cur,d.k]; saveProfile('Saved for '+dname(fd)); render(); break; }
+  case 'simstart': { const nt=$('#simnote'); if(nt) simSet.note=nt.value; simSet.dept=simSet.dept&&SIMENV[simSet.dept]?simSet.dept:simDepts()[0]; simStart(); break; }
+  case 'simend': if(sim&&!sim.busy) simEnd(false); else toast('Wait for the answer, then end the meeting.'); break;
+  case 'simact': { const i=$('#sin'); if(i){ i.value=(i.value?i.value.trim()+' ':'')+d.a; i.focus(); } break; }
+  case 'simja': simJa=d.v==='1'; document.querySelectorAll('[data-act="simja"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===d.v)); toast(simJa?'Speak Japanese: the mic now listens in Japanese':'The mic now listens in '+(LANGS.find(l=>l[0]===lang)||['','English'])[1]); break;
+  case 'simagain': { const fb=sim.fb, ks=[...new Set((fb.practise||[]).flatMap(c=>SIMCAT[c]||[]).concat(sim.focus))].slice(0,6); simSet={dept:sim.dept,focus:{dept:sim.dept,keys:ks},note:(fb.mistakes[0]?('Last time: '+fb.mistakes[0].moment).slice(0,200):sim.note)}; sim=null; render(); window.scrollTo(0,0); toast('Your mistakes are now the focus. Start when ready.'); break; }
+  case 'simnew': sim=null; render(); window.scrollTo(0,0); break;
+  case 'simfbretry': if(sim){ sim.ended=false; simEnd(false); } break;
+  case 'simold': { const o=SIMS[+d.i]; if(o) openModal(`<h2 style="font-size:var(--fs-xl)">${esc(SIMENV[o.d][0])}</h2>`+simFbHTML(o.fb,o)); break; }
   case 'docview': { const f=FILES[d.id], doc=DOCS.find(x=>x.id===d.id)||{n:f.name}; openModal(`<h2 style="font-size:var(--fs-xl)">${esc(doc.n)}</h2><p class="note" style="margin:4px 0 12px">${esc(f.name)} · ${esc(f.date)}</p><div class="dview" id="dview"><p class="note">Loading…</p></div>`); WA.docUrl(f.path).then(u=>{ const el=$('#dview'); if(!el) return; const ext=(f.name.split('.').pop()||'').toLowerCase(), img=['png','jpg','jpeg','gif','webp','heic','avif'].includes(ext); el.innerHTML=(img?`<img src="${u}" alt="${esc(doc.n)}">`:ext==='pdf'?`<iframe src="${u}" title="${esc(doc.n)}"></iframe>`:`<p>Preview isn’t available for this file type.</p>`)+`<div class="badges"><a class="btn sec sm" href="${u}" target="_blank" rel="noopener" download="${esc(f.name)}">Download</a><button class="btn sm" data-act="mclose">Done</button></div>`; }).catch(e=>{ closeModal(); toast(e.message); }); break; }
   case 'calhome': if(window.WA&&WA.on){ if(WA.googleToken()) loadCalendar().then(render); else WA.signInGoogle({role, auth:'login'}); break; } calc='google'; render(); toast('Google Calendar connected (demo)'); break;
  }
 });
-document.addEventListener('change', e=>{ const c=e.target.closest&&e.target.closest('[data-pack]'); if(c){ c.checked?packed.add(c.dataset.pack):packed.delete(c.dataset.pack); } });
+document.addEventListener('change', e=>{ if(e.target.matches&&e.target.matches('[data-simfd]')){ simFocDept=e.target.value; render(); return; } const c=e.target.closest&&e.target.closest('[data-pack]'); if(c){ c.checked?packed.add(c.dataset.pack):packed.delete(c.dataset.pack); } });
 document.addEventListener('input', e=>{
  if(e.target.id==='rq'){ if(e.isComposing) return; rmQ=e.target.value; render(); return; }
  const x=e.target;
@@ -2922,7 +3168,8 @@ document.addEventListener('submit', e=>{ if(e.target.id==='ucform'){ e.preventDe
   if(right>=need){ markUnit(u); closeModal(); render(); toast(`${u[0]} check passed: ${right} of ${sets.length}. Well done.`); }
   else toast(`${right} of ${sets.length} right. You need ${need}. Read the notes and try again.`);
   return; }
- if(e.target.id==='cform'){ e.preventDefault(); const i=$('#cin'); const q=i.value; i.value=''; ask(q); } });
+ if(e.target.id==='cform'){ e.preventDefault(); micStop(); VOICE.said=false; const i=$('#cin'); const q=i.value; i.value=''; ask(q); }
+ if(e.target.id==='sform'){ e.preventDefault(); micStop(); VOICE.said=false; const i=$('#sin'); const q=i.value; i.value=''; simSend(q); } });
 $('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
 addEventListener('offline', ()=>toast('You are offline. You can keep reading; changes will need a connection.'));
 addEventListener('online', ()=>toast('Back online'));

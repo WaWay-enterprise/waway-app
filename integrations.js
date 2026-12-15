@@ -311,6 +311,14 @@
     return 'Sorry, I could not finish that. Please try again.';
   };
 
+  // Business simulation: one turn of the role-play (mode "sim") or the feedback at the end (mode "simfb").
+  WA.sim = async ({ profile, sim, messages, mode = 'sim' }) => {
+    const r = await fetch('/api/concierge', { signal: AbortSignal.timeout ? AbortSignal.timeout(45000) : undefined, method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode, profile, sim, messages }) });
+    const data = await r.json().catch(() => ({ error: r.status === 429 ? 'Too many replies in a minute. Please wait a moment.' : 'The simulation is not reachable (' + r.status + ')' }));
+    if (data && data.error) throw new Error(data.error.message || data.error);
+    return (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  };
+
   /* ---------- Real device permissions ---------- */
   WA.askPermission = async kind => {
     try {
