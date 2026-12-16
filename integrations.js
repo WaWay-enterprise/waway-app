@@ -69,9 +69,11 @@
       ? must(await sb.from('companies').update(row).eq('id', prev[0].id).select().single())
       : must(await sb.from('companies').insert(row).select().single());
     WA.companyId = c.id;
-    const rows = [{ company_id: c.id, user_id: WA.user.id, name: me.name, email: me.email.toLowerCase(), role: 'manager', status: 'active' }]
-      .concat(invites.map(v => ({ company_id: c.id, name: v.n, email: v.e.toLowerCase(), department: v.d, role: v.r === 'Department lead' ? 'lead' : 'member' })));
-    must(await sb.from('members').upsert(rows, { onConflict: 'company_id,email' }));
+    const rows = [{ company_id: c.id, user_id: WA.user.id, name: me.name, email: me.email.toLowerCase(), department: null, role: 'manager', status: 'active' }]
+      .concat(invites.map(v => ({ company_id: c.id, user_id: null, name: v.n.trim(), email: v.e.trim().toLowerCase(), department: v.d, role: v.r === 'Department lead' ? 'lead' : 'member', status: 'invited' })));
+    // Manager row is refreshed; invites already saved (or already joined) are left as they are
+    must(await sb.from('members').upsert(rows.slice(0, 1), { onConflict: 'company_id,email' }));
+    if (rows.length > 1) must(await sb.from('members').upsert(rows.slice(1), { onConflict: 'company_id,email', ignoreDuplicates: true }));
     return c;
   };
   WA.updateCompany = async patch => must(await sb.from('companies').update(patch).eq('id', WA.companyId));
