@@ -62,11 +62,16 @@
 
   /* ---------- Company and team ---------- */
   WA.saveCompany = async (co, invites, me) => {
-    const c = must(await sb.from('companies').insert({ name: co.name, form: co.form, stage: co.stage, industry: co.industry, area: co.area, size: co.size, departments: co.depts, goals: co.goals, biz: co.biz || null, launch_done: co.launch_done || {} }).select().single());
+    const row = { name: co.name, form: co.form, stage: co.stage, industry: co.industry, area: co.area, size: co.size, departments: co.depts, goals: co.goals, biz: co.biz || null, launch_done: co.launch_done || {} };
+    // A retried sign-up reuses the company it already made instead of creating another one
+    const prev = must(await sb.from('companies').select('id').eq('owner', WA.user.id).order('created_at', { ascending: false }).limit(1));
+    const c = prev && prev.length
+      ? must(await sb.from('companies').update(row).eq('id', prev[0].id).select().single())
+      : must(await sb.from('companies').insert(row).select().single());
     WA.companyId = c.id;
     const rows = [{ company_id: c.id, user_id: WA.user.id, name: me.name, email: me.email.toLowerCase(), role: 'manager', status: 'active' }]
       .concat(invites.map(v => ({ company_id: c.id, name: v.n, email: v.e.toLowerCase(), department: v.d, role: v.r === 'Department lead' ? 'lead' : 'member' })));
-    must(await sb.from('members').insert(rows));
+    must(await sb.from('members').upsert(rows, { onConflict: 'company_id,email' }));
     return c;
   };
   WA.updateCompany = async patch => must(await sb.from('companies').update(patch).eq('id', WA.companyId));
