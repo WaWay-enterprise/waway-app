@@ -32,7 +32,7 @@
   };
   WA.profile = async () => {
     const uid = WA.user.id;
-    const own = must(await sb.from('companies').select('*').eq('owner', uid).maybeSingle());
+    const own = must(await sb.from('companies').select('*').eq('owner', uid).order('created_at', { ascending: false }).limit(1).maybeSingle());
     if (own) { WA.companyId = own.id; return { kind: 'owner', company: own }; }
     const mem = must(await sb.from('members').select('*, companies(*)').eq('user_id', uid).limit(1).maybeSingle());
     if (mem) { WA.companyId = mem.company_id; return { kind: mem.role === 'lead' ? 'lead' : 'member', member: mem, company: mem.companies }; }
@@ -134,13 +134,13 @@
     const safe = file.name.replace(/[^\w.\-]+/g, '_').slice(-80);
     const path = `${WA.user.id}/${type}-${Date.now()}-${safe}`;
     must(await sb.storage.from('documents').upload(path, file, { upsert: false, contentType: file.type || undefined }));
-    const old = must(await sb.from('documents').select('file_path').eq('owner', WA.user.id).eq('doc_type', type).maybeSingle());
+    const old = must(await sb.from('documents').select('file_path').eq('owner', WA.user.id).eq('doc_type', type).limit(1).maybeSingle());
     must(await sb.from('documents').upsert({ owner: WA.user.id, doc_type: type, file_path: path, file_name: file.name, uploaded_at: new Date().toISOString() }, { onConflict: 'owner,doc_type' }));
     if (old && old.file_path) await sb.storage.from('documents').remove([old.file_path]);
     return { name: file.name, date: day(new Date().toISOString()), path };
   };
   WA.deleteDoc = async type => {
-    const row = must(await sb.from('documents').select('file_path').eq('owner', WA.user.id).eq('doc_type', type).maybeSingle());
+    const row = must(await sb.from('documents').select('file_path').eq('owner', WA.user.id).eq('doc_type', type).limit(1).maybeSingle());
     if (row) await sb.storage.from('documents').remove([row.file_path]);
     must(await sb.from('documents').delete().eq('owner', WA.user.id).eq('doc_type', type));
   };
