@@ -574,8 +574,8 @@ button,a,.chip,.vc,input,select{touch-action:manipulation}
 .row{display:flex;gap:10px;margin-top:18px;justify-content:flex-end;flex-wrap:wrap}
 .slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .sum{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:var(--fs-sm);margin-top:14px}
-.sum dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 0}
-.sum dt{color:var(--soft)}.sum dd{margin:0}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:6px 0 0}
+.sum dt{color:var(--soft)}.sum dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .addr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 .addr code{font-family:inherit;font-weight:700;color:var(--ai);overflow-wrap:anywhere}
 
@@ -1480,7 +1480,9 @@ const GOALS=[['launch','⛩','Launch my company and visa','Roadmap, experts, doc
 /* Sign-up is different for each product: Launch asks the type of business; Etiquette asks departments and invites */
 const suFlow = () => product==='launch' ? ['acct','biz','co'] : ['acct','co','dept','inv'];
 const SU_NAMES = {acct:'Your account',biz:'Your business',co:'Your company',dept:'Departments',inv:'Invite your team'};
-function acctOk(){ if(!su.me.trim()) return false; if(su.pw==='(google)') return true; if(!/\S+@\S+\.\S+/.test(su.email)) return false; return !(window.WA&&WA.on) || (su.pw||'').length>=8; }
+const EMAIL_OK = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((e||'').trim());
+function acctOk(){ return !acctWhy(); }
+function acctWhy(){ if(!su.me.trim()) return 'Add your name.'; if(su.pw==='(google)') return ''; if(!EMAIL_OK(su.email)) return 'Enter a valid email, with no spaces.'; if(window.WA&&WA.on&&(su.pw||'').length<8) return 'Choose a password of at least 8 characters.'; return ''; }
 function suInit(){ const demo=!(window.WA&&WA.on);
  su={me:'Valeria Gómez',email:demo?'valeria@andes-trading.example':'',role:'Founder / CEO',name:'Andes Trading KK',form:'Not registered yet',stage:'Planning to launch',industry:INDUSTRIES[0],biz:'',area:AREAS[0],size:'11–50',depts:['sales','mkt','eng','ops'],goals:['launch','etiquette','talent','network']};
  /* sample invites only in demo mode, so no fake people are saved to a real workspace */
@@ -1489,7 +1491,7 @@ const fld=(id,label,val,ph,type='text')=>`<label class="fl" for="${id}">${label}
 const sel=(id,label,opts,val)=>`<label class="fl" for="${id}">${label}</label><select class="sel inp" id="${id}" data-su="${id}">${opts.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
 function paintSignup(){
  const F=suFlow(), n=F.length, id=F[suStep], L=product==='launch'; let body='', ok=true;
- if(id==='acct'){ body=`<h1 class="qh">${L?'Create your account':'Create your workspace'}</h1><p class="hint">${L?'Your launch roadmap is saved to this account.':'For managers and founders. Your team joins later with an invite.'}</p>${fld('me','Your full name',su.me,'Valeria Gómez')}${su.pw==='(google)'?`<p class="hint">Signed in with Google as <b>${esc(su.email)}</b>. No password needed.</p>`:fld('email','Email',su.email,'valeria@yourcompany.com','email')+fld('pw','Password','', 'At least 8 characters','password')}${L?'':sel('role','Your role',['Founder / CEO','HR or people manager','Team lead','Other'],su.role)}`; ok=acctOk(); }
+ if(id==='acct'){ body=`<h1 class="qh">${L?'Create your account':'Create your workspace'}</h1><p class="hint">${L?'Your launch roadmap is saved to this account.':'For managers and founders. Your team joins later with an invite.'}</p>${fld('me','Your full name',su.me,'Valeria Gómez')}${su.pw==='(google)'?`<p class="hint">Signed in with Google as <b>${esc(su.email)}</b>. No password needed.</p>`:fld('email','Email',su.email,'valeria@yourcompany.com','email')+fld('pw','Password',su.pw==='(google)'?'':(su.pw||''), 'At least 8 characters','password')}${L?'':sel('role','Your role',['Founder / CEO','HR or people manager','Team lead','Other'],su.role)}<p class="note" id="acctwhy" aria-live="polite">${esc(acctWhy())}</p>`; ok=acctOk(); }
  if(id==='co'&&L){ body=`<h1 class="qh">Where are you now?</h1><p class="hint">WaWay marks the steps you have already done and recommends experts near you.</p>${fld('name','Company name (if you have one)',su.name,'Andes Trading')}${sel('stage','Stage',['Planning to launch','Registered, preparing visa','Operating in Japan'],su.stage)}${sel('form','Company type in Japan',['Not registered yet','KK (kabushiki kaisha)','GK (godo kaisha)','Branch of a foreign company'],su.form)}${sel('area','Where in Japan',AREAS,su.area)}`; ok=true; }
  if(id==='co'&&!L){ body=`<h1 class="qh">Your company</h1><p class="hint">Used on invites and in your team’s lessons.</p>${fld('name','Company name',su.name,'Andes Trading')}${sel('industry','Industry',INDUSTRIES,su.industry)}${sel('area','Office location',AREAS,su.area)}${sel('size','Team size in Japan',['Just me','2–10','11–50','51+'],su.size)}`; ok=su.name.trim(); }
  if(id==='biz'){ const bb=su.biz?bizBy(su.biz):null; body=`<h1 class="qh">What business are you starting in Japan?</h1><p class="hint">Your roadmap adds the licences and permits for it. You can change it later in Settings.</p><div class="bizgrid">${BIZ.map(([k,ic,tt,dd])=>`<button class="bizopt" data-subiz="${k}" aria-pressed="${su.biz===k}"><span class="bic" aria-hidden="true">${ic}</span><b>${tt}</b><span>${dd}</span></button>`).join('')}</div>${bb?`<div class="card bizprev"><b>Added to your roadmap</b>${bb[4].map(x=>`<div class="ev"><time>${PROS[x.w][1]}</time><span>${esc(x.t)}<span class="k">${PROS[x.w][0]}</span></span></div>`).join('')}</div>`:''}`; ok=!!su.biz; }
@@ -2858,9 +2860,16 @@ async function loadCalendar(){
  if(!(window.WA&&WA.googleToken())) return;
  try{ const ev=await WA.upcoming(3); calc='google'; EVENTS.length=0; ev.forEach(x=>EVENTS.push(x)); }catch(e){ toast(e.message); }
 }
-async function afterAuth(p){
+async function afterAuth(p, chosen){
  if(!p) return;
- const it=WA.intent(); if(it.product){ product=it.product; try{sessionStorage.setItem('wa_product',product);}catch(e){} } else { try{ product=product||sessionStorage.getItem('wa_product')||''; }catch(e){} } if(!product) product='etiquette';
+ const it=WA.intent();
+ const picked = chosen || it.role || '';
+ const actual = p.kind==='owner' ? 'manager' : p.kind==='lead' ? 'lead' : p.kind==='new' ? '' : 'worker';
+ if(picked && actual && picked!==actual){
+  const nm = {manager:'Manager',lead:'Department lead',worker:'Team member'};
+  toast(`${WA.user.email} is a ${nm[actual]} account. Choose ${nm[actual]} to sign in.`);
+  await WA.signOut(); role=picked; stage='login'; render(); return;
+ } if(it.product){ product=it.product; try{sessionStorage.setItem('wa_product',product);}catch(e){} } else { try{ product=product||sessionStorage.getItem('wa_product')||''; }catch(e){} } if(!product) product='etiquette';
  const meta=(WA.user&&WA.user.user_metadata)||{};
  if(p.kind==='new'){
   if((it.role||role)==='worker'||(it.role||role)==='lead'){ toast('No invite found for '+WA.user.email+'. Ask your manager to invite this email.'); await WA.signOut(); stage='login'; render(); return; }
@@ -2898,6 +2907,7 @@ async function afterAuth(p){
  page = homePage(); if(stage==='app') startNav(); render(); window.scrollTo(0,0);
 }
 async function finishSignup(){
+ justSignedUp=true;
  if(!(window.WA&&WA.on)){ suFinish(); stage='perm'; render(); window.scrollTo(0,0); toast(product==='launch'?`Your roadmap is ready, ${CO.first}`:`Workspace created for ${CO.name}`); return; }
  try{
   if(!WA.user) await WA.signUpEmail(su.email.trim(), su.pw||'', su.me.trim());
@@ -2913,7 +2923,7 @@ async function finishSignup(){
 }
 
 /* ---------- Welcome tour: shown once to a new Etiquette manager; replay from the ? button ---------- */
-let tourPending=false, tourI=-1, tourOpener=null;
+let tourPending=false, tourI=-1, tourOpener=null, justSignedUp=false;
 const tourAud = () => role==='worker' ? 'worker' : role==='lead' ? 'lead' : product==='launch' ? 'launch' : 'etq';
 const TOURS = {
  etq:[
@@ -3283,10 +3293,10 @@ document.addEventListener('click', e=>{
  if(b.id==='homebtn'){ go(homePage()); return; }
  if(b.id==='memfirst'){ memNew=!memNew; paintLogin(); $('#pw0').value=''; $('#pw0').focus(); return; }
  if(b.id==='gsignin'){ WA.signInGoogle({role, auth, product}); return; }
- if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } if(memNew&&role!=='manager'&&pw.length<8){ toast('Choose a password of at least 8 characters'); return; } b.disabled=true; (memNew&&role!=='manager'?WA.joinEmail(em,pw):WA.signInEmail(em,pw).catch(e=>{ if(role!=='manager'&&/invalid login/i.test(e.message||'')){ memNew=true; paintLogin(); throw new Error('No account with that password yet. First time? Choose a password and press Create my account.'); } throw e; })).then(afterAuth).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
+ if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } if(memNew&&role!=='manager'&&pw.length<8){ toast('Choose a password of at least 8 characters'); return; } b.disabled=true; (memNew&&role!=='manager'?WA.joinEmail(em,pw):WA.signInEmail(em,pw).catch(e=>{ if(role!=='manager'&&/invalid login/i.test(e.message||'')){ memNew=true; paintLogin(); throw new Error('No account with that password yet. First time? Choose a password and press Create my account.'); } throw e; })).then(p=>afterAuth(p,role)).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
  if(b.id==='signin'){ if(role==='worker'){ stage='onboard'; obStep=-1; } else if(auth==='signup'){ suInit(); stage='signup'; } else { stage='perm'; } render(); window.scrollTo(0,0); return; }
  if(d.pick!==undefined){ const x=Q[obStep], v=+d.pick; if(x.type==='many'){ const a=ans[x.id]||[]; ans[x.id]=a.includes(v)?a.filter(y=>y!==v):[...a,v]; } else ans[x.id]=v; paintOb(); return; }
- if(d.ob){ if(d.ob==='next'||d.ob==='skip'){ if(d.ob==='skip') delete ans[Q[obStep].id]; obStep++; } if(d.ob==='back') obStep = obStep<=0?-1:obStep-1; if(d.ob==='enter'){ if(LIVE()) WA.saveOnboarding(ans).catch(e=>toast(e.message)); stage='perm'; render(); window.scrollTo(0,0); return; } if(obStep===-1&&d.ob==='back'){ stage='login'; render(); return; } paintOb(); window.scrollTo(0,0); return; }
+ if(d.ob){ if(d.ob==='next'||d.ob==='skip'){ if(d.ob==='skip') delete ans[Q[obStep].id]; obStep++; } if(d.ob==='back') obStep = obStep<=0?-1:obStep-1; if(d.ob==='enter'){ justSignedUp=true; if(LIVE()) WA.saveOnboarding(ans).catch(e=>toast(e.message)); stage='perm'; render(); window.scrollTo(0,0); return; } if(obStep===-1&&d.ob==='back'){ stage='login'; render(); return; } paintOb(); window.scrollTo(0,0); return; }
  if(d.cal&&window.WA&&WA.on){ if(d.cal!=='google'){ toast('Outlook and Apple Calendar are coming soon. Use Google for now.'); return; } if(WA.googleToken()){ loadCalendar().then(()=>{ loadSlots(); paintOb(); }); } else WA.signInGoogle({role, auth:'login'}); return; }
  if(d.cal){ calc=d.cal; paintOb(); toast(`${CALS.find(c=>c[0]===d.cal)[1]} connected (demo)`); return; }
  if(d.page){ go(d.page); return; }
@@ -3345,11 +3355,11 @@ document.addEventListener('click', e=>{
   case 'cardcopy': { const c=chat[+d.i].card; navigator.clipboard.writeText(`${c.subject}\n\n${c.body_ja||''}\n\n${c.body_en||''}`).then(()=>toast('Email copied'),()=>toast('Could not copy')); break; }
   case 'carddel': chat.splice(+d.i,1); paintChat(); break;
   case 'permdone': stage='app'; page=homePage(); startNav(); render(); window.scrollTo(0,0);
-   { let seen=false; try{ seen=!!localStorage.getItem('wa_tour_'+tourAud()); }catch(e){} if(!seen) setTimeout(()=>{ if(stage==='app'&&tourI<0&&!$('#modal').classList.contains('on')) startTour(); },450); }
+   { let seen=!justSignedUp; justSignedUp=false; try{ seen=seen||!!localStorage.getItem('wa_tour_'+tourAud()); }catch(e){} if(!seen) setTimeout(()=>{ if(stage==='app'&&tourI<0&&!$('#modal').classList.contains('on')) startTour(); },450); }
    if(window.WA&&WA.on){ if(product==='launch'&&perms.loc&&nearWatch===null&&VISITS[0].ll) nearWatch=WA.watchNear(VISITS[0].ll,300,()=>{ if(!window._near&&!$('#modal').classList.contains('on')){ window._near=1; arriveModal(0,true); } }); break; }
    if(role==='manager'&&product==='launch'&&perms.loc&&!window._near){ window._near=1; setTimeout(()=>{ if(stage==='app'&&tourI<0&&!$('#modal').classList.contains('on')) arriveModal(0,true); },1500); }
    break;
-  case 'sunext': if(suStep<suFlow().length-1){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
+  case 'sunext': if(suFlow()[suStep]==='acct'&&!acctOk()){ toast(acctWhy()); break; } if(suStep<suFlow().length-1){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
   case 'suback': if(suStep>0){ suStep--; paintSignup(); } else { stage='login'; render(); } break;
   case 'invadd': invites.push({n:'',e:'',d:su.depts[0]||'sales',r:'Member'}); paintSignup(); break;
   case 'tchreq': { const x=TEACHERS[+d.i]; openModal(`<h2 style="font-size:var(--fs-xl)">Trial lesson with ${esc(x.n)}</h2><p class="note" style="text-align:left;margin:4px 0 12px">${esc(x.focus)} · ¥${x.price.toLocaleString('en')} / 50 min, paid to the teacher</p><label>Who is it for?</label><div class="opts" style="margin-top:6px">${TEAM.map((m,k)=>`<button class="opt multi" data-trip="${k}" aria-pressed="false">${esc(m.n)} · ${dname(m.d)}</button>`).join('')}</div><label class="fl" for="tchnote">Anything the teacher should know?</label><textarea class="inp" id="tchnote" rows="2" maxlength="300" placeholder="For example: weekday mornings, focus on client calls"></textarea><div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="tchok" data-i="${d.i}">Send request</button></div>`); break; }
@@ -3412,7 +3422,7 @@ document.addEventListener('input', e=>{
  if(e.target.id==='rq'){ if(e.isComposing) return; rmQ=e.target.value; render(); return; }
  const x=e.target;
  if(x.dataset.bizsel!==undefined){ applyBiz(x.value); if(LIVE()) WA.updateCompany({biz:x.value}).catch(e=>toast(e.message)); toast('Roadmap updated for '+bizBy(x.value)[2]); render(); return; }
- if(x.dataset.su){ su[x.dataset.su]=x.value; const nb=[...document.querySelectorAll('[data-act=sunext]')].pop(); if(nb) { const id=suFlow()[suStep]; nb.disabled = id==='acct' ? !acctOk() : (id==='co'&&product!=='launch') ? !su.name.trim() : nb.disabled; } return; }
+ if(x.dataset.su){ su[x.dataset.su]=x.value; const nb=[...document.querySelectorAll('[data-act=sunext]')].pop(); if(nb) { const id=suFlow()[suStep]; nb.disabled = id==='acct' ? !acctOk() : (id==='co'&&product!=='launch') ? !su.name.trim() : nb.disabled; } if(suFlow()[suStep]==='acct'){ const w=$('#acctwhy'); if(w) w.textContent=acctWhy(); } return; }
  if(x.dataset.inv!==undefined){ invites[+x.dataset.inv][x.dataset.f]=x.value; return; }
  if(x.id==='qtext'){ ans.from=x.value; const nb=document.querySelector('[data-ob="next"]'); if(nb) nb.disabled=!x.value.trim(); }
  if((x.id==='eq'||x.id==='q') && e.isComposing) return;
