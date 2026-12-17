@@ -831,6 +831,13 @@ h1,h2,h3{letter-spacing:-.01em}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.btn,.btn:active,.btn.pressed,.role:active,.iprod:active,.bizopt:active,.prod:active,.rqi:active,.vc:active{transform:none!important;transition:none}.rip{display:none}}
 
+/* ---------- Visa route check ---------- */
+.vroute{margin-top:16px}
+.vq{padding:12px 0;border-top:1px solid var(--line)} .vq b{display:block;font-size:var(--fs-sm);margin-bottom:8px}
+.vopts{display:flex;flex-wrap:wrap;gap:8px} .vopts .chip{flex:0 1 auto;max-width:100%;white-space:normal;text-align:left;padding:8px 14px;line-height:1.3}
+.vopts .chip[aria-pressed=true]{background:var(--ai);color:#fff;border-color:var(--ai)}
+.vres{margin-top:12px;padding:16px;border-radius:14px;background:color-mix(in oklab,var(--ai) 7%,var(--paper));border:1px solid var(--line)}
+.vres h4{margin:8px 0 4px;font-size:var(--fs-md)} .vres p{margin:0 0 12px;color:var(--soft)}
 /* ---------- Launch street + office page ---------- */
 #view{--fa:#FBFAF7;--st:#1B2640;--wn:#E6EAF0;--lit:#F3DFA2;--door:#2B3447;--brick:#EFE3DF;--city:#E2E6EC}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1328,6 +1335,34 @@ const ROAD = [
  {p:'8 · Start selling',t:'Online sales disclosure and privacy policy',d:'Selling online needs a legal disclosure page (tokushoho) and a privacy policy that follows Japan’s privacy law.',w:'ben',b:['Website draft'],done:0}
 ];
 const LAUNCH = ROAD.map(r=>[r.t,r.d,r.done]);
+/* Visa route check: four questions, then the route Launch recommends. General guidance, not legal advice. */
+const VQ=[
+ ['now','Where are you now?',[['out','Outside Japan'],['visa','In Japan on another visa'],['pr','Permanent resident, spouse or long-term resident']]],
+ ['cap','Can the company hold ¥30M in capital now?',[['y','Yes'],['n','Not yet']]],
+ ['jp','Will you or a full-time employee speak Japanese at B2 (JLPT N2)?',[['y','Yes'],['n','Not yet']]],
+ ['exp','Your management experience',[['3','3+ years, or a related master’s'],['1','1 to 2 years'],['0','Less than 1 year']]]
+];
+let VR={}; try{ VR=JSON.parse(localStorage.getItem('wa_visa')||'{}')||{}; }catch(e){}
+function visaRoute(){
+ if(VR.now==='pr') return {k:'none',h:'You don’t need a business visa',d:'Your current status lets you run your own company. Skip the visa steps and start with the business plan and the company.'};
+ if(!VQ.every(([k])=>VR[k]!=null)) return null;
+ if(VR.exp==='0') return {k:'talk',h:'Talk to a gyoseishoshi first',d:'Both visas need management experience or a related master’s degree. A gyoseishoshi can check other options, such as a co-founder who qualifies.'};
+ if(VR.cap==='y'&&VR.jp==='y'&&VR.exp==='3') return {k:'bm',h:'Business Manager visa now',d:'You meet the main rules today: ¥30M capital, Japanese at B2, and the experience. Next, write the business plan and have an expert review it.'};
+ return {k:'su',h:'Startup visa first, then Business Manager',d:'A city certified by METI supports you for up to 2 years (renewed every 6 months) while you reach ¥30M, hire a full-time employee and the Japanese level. Only some cities take it, each for its own sectors.'+(VR.exp==='1'?' The Business Manager visa still needs 3 years of experience or a master’s when you switch.':'')};
+}
+function visaCard(){
+ const r=visaRoute();
+ return `<section class="card vroute" id="vroute"><h3>Your visa route</h3><p class="note" style="margin-top:0">Four questions. WaWay recommends the route and sets your roadmap.</p>
+  ${VQ.map(([k,q,opts])=>(k!=='now'&&VR.now==='pr')?'':`<div class="vq"><b>${esc(q)}</b><div class="vopts">${opts.map(([v,l])=>`<button class="chip" data-vr="${k}|${v}" aria-pressed="${VR[k]===v}">${esc(l)}</button>`).join('')}</div></div>`).join('')}
+  ${r?`<div class="vres vr-${r.k}" role="status"><span class="tag ${r.k==='bm'?'t-ok':r.k==='su'?'t-ai':r.k==='none'?'t-ok':'t-amb'}">Recommended</span><h4>${esc(r.h)}</h4><p>${esc(r.d)}</p><div class="heroacts"><button class="btn sm" data-page="experts">Find a gyoseishoshi</button><button class="btn sec sm" data-vr="reset|">Start over</button></div></div>`:''}
+  <p class="note" style="margin:10px 0 0">General guidance, not legal advice. A gyoseishoshi confirms your case.</p></section>`;
+}
+function setVisa(k,v){
+ if(k==='reset'){ VR={}; } else VR[k]=v;
+ try{ localStorage.setItem('wa_visa',JSON.stringify(VR)); }catch(e){}
+ const r=visaRoute();
+ if(r){ const i=ROAD.findIndex(x=>x.t==='Startup visa or Business Manager visa'); if(i>=0&&!launch[i]){ launch[i]=1; if(LIVE()) WA.updateCompany({launch_done:doneMap()}).catch(()=>{}); } }
+}
 const EXPERTS = [
  {id:'e1',n:'Aoba Gyoseishoshi Office',t:'gyo',area:'Shinjuku',x:30,y:40,langs:['English','日本語'],svc:['Business Manager visa','Startup visa','Certificate of Eligibility'],fee:'First 30 min free · visa filing from ¥200,000',resp:'Usually replies within 1 business day',ff:1,about:'Small office focused on visas for founders. English-speaking staff; meetings online or near Shinjuku station.'},
  {id:'e2',n:'Minato International Visa & Licensing',t:'gyo',area:'Roppongi',x:47,y:63,langs:['English','Español','日本語'],svc:['Business Manager visa','Food and liquor licences','Second-hand dealer licence'],fee:'Consultation ¥11,000 / hour · licences from ¥120,000',resp:'Usually replies same day',ff:1,about:'Licences and visas for restaurants, retail and import businesses. Spanish-speaking consultant on Tuesdays.'},
@@ -2223,6 +2258,7 @@ const views = {
    <div class="heroacts"><button class="btn" data-rgo="${n}">Start this step</button>${hasL('pro')?`<button class="btn sec" data-page="concierge">Ask the concierge</button>`:''}</div>`:`<h2>Every step is done</h2><p class="lsub">Your company is ready for business in Japan. おめでとうございます</p>`}
    <div class="lprog"><span>Stage ${ci+1} of ${phases.length}, ${esc(nm(curP).toLowerCase())} · ${done} of ${ROAD.length} steps done</span><div class="meter"><i style="width:${done/ROAD.length*100}%"></i></div></div>
   </section>
+  ${visaCard()}
   <h3 class="sech">Coming up</h3>
   <div class="grid g2">
    <div class="card"><h3>Next visit</h3><b style="font-size:var(--fs-md)">${esc(v.when)} · ${esc(v.place)}</b><p class="note" style="margin:2px 0 0">${esc(v.why)} · ${vr} of ${v.docs.length} documents ready</p>${closedWarn(v.when)}<button class="btn sm" data-act="arrive" data-i="0" style="margin-top:12px">What to bring</button></div>
@@ -2293,7 +2329,7 @@ const views = {
    <div class="rwho"><span class="pk" aria-hidden="true">${PROS[r.w][1][0]}</span><div><b>${PROS[r.w][0]}</b><span>${PROS[r.w][2]}</span></div></div>
    <p class="eyebrow">What to bring</p><ul class="rbring">${r.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    <div class="badges"><button class="btn sm ${launch[i]?'sec':''}" data-act="tick" data-i="${i}">${launch[i]?'Mark as not done':'✓ Mark as done'}</button>${['you','wa'].includes(r.w)?'':`<button class="btn sec sm" data-act="findpro" data-pt="${r.w}">Find a ${PROS[r.w][0].toLowerCase()}</button>`}<button class="btn txt sm" data-act="askc" data-q="${esc('Explain this step simply and tell me what to prepare: '+r.t)}">Ask the concierge</button></div></div>`;};
-  return `<div class="head"><div><h1>${t('roadmap')}</h1><p>Every step from idea to open for business.</p></div><div class="hbtns">${planChip('launch')}<button class="bizchip" data-page="settings" title="Change business type"><span aria-hidden="true">${b[1]}</span>${esc(b[2])}</button></div></div>
+  return `<div class="head"><div><h1>${t('roadmap')}</h1><p>Every step from idea to open for business.</p></div><div class="hbtns"><div class="seg2" role="group" aria-label="View"><button data-rmview="street" aria-pressed="false">Street</button><button data-rmview="list" aria-pressed="true">List</button></div>${planChip('launch')}<button class="bizchip" data-page="settings" title="Change business type"><span aria-hidden="true">${b[1]}</span>${esc(b[2])}</button></div></div>
   <div class="pstats"><div><b>${done}</b><span>steps done</span></div><div><b>${ROAD.length-done}</b><span>to go</span></div><div><b>${Math.round(done/ROAD.length*100)}%</b><span>complete</span></div></div>
   <div class="trail road">${phases.map((ph,pi)=>{const ids=ROAD.map((r,i)=>r.p===ph?i:-1).filter(i=>i>=0), dn=ids.filter(i=>launch[i]).length, [num,...rest]=ph.split(' · ');
    return `<div class="unit ${dn===ids.length?'ok':''}"><span>Stage ${num}</span><b>${esc(rest.join(' · '))}</b><em>${dn}/${ids.length}</em></div>
@@ -3304,6 +3340,7 @@ document.addEventListener('click', e=>{
  if(d.ltier){ PLAN.launch=d.ltier; toast('Launch plan: '+tierName(d.ltier)+' (demo, no payment taken)'); if($('#modal').classList.contains('on')) closeModal(); render(); return; }
  if(d.flip){ const on=!signFlip.has(d.flip); on?signFlip.add(d.flip):signFlip.delete(d.flip); document.querySelectorAll(`[data-flip="${d.flip}"]`).forEach(x=>x.setAttribute('aria-pressed',String(on))); return; }
  if(d.rmview){ rmView=d.rmview; render(); return; }
+ if(d.vr){ const [k,v]=d.vr.split('|'); setVisa(k,v); render(); const c=document.getElementById('vroute'); if(c&&k!=='reset'&&visaRoute()) c.querySelector('.vres')?.scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
  if(d.teamf){ teamF=d.teamf; render(); return; }
  if(d.cvdel){ PROFILE.videos=PROFILE.videos.filter(v=>v.id!==d.cvdel); saveProfile('Company lesson removed'); render(); return; }
  if(d.cv){ const v=PROFILE.videos.find(x=>x.id===d.cv), src=v&&vidEmbed(v.url); if(!src) return;
