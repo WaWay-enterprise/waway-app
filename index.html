@@ -100,43 +100,18 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
       <a class="scrollcue" href="#ilang" aria-label="Scroll down to start"><i aria-hidden="true"></i></a>
     </div>
   </section>
-  <section class="istep reveal" id="ilang">
-    <p class="inum">1</p>
+  <section class="istep reveal" id="ilang" hidden>
     <h2>Choose your language</h2>
     <p class="isub">Elige tu idioma · 言語を選択 · अपनी भाषा चुनें</p>
     <div class="ilangs" id="ilangs"></div>
   </section>
-  <section class="istep ilogin" id="iprod" hidden>
-    <p class="inum">2</p>
-    <h2 data-t="intentQ"></h2>
-    <p class="isub" data-t="intentSub"></p>
-    <div class="iints" id="iints" role="group" aria-label="What brings you to Japan"></div>
-    <div id="iprodwrap" hidden><h3 class="iprodh" data-t="prodQ"></h3>
-    <div class="iprods" id="iprods" role="group" aria-label="Products"></div></div>
-  </section>
-  <section class="istep ilogin" id="ilogin" hidden>
-    <p class="inum">3</p>
+  <section class="istep ilogin reveal" id="iauth" hidden>
   <div class="box">
-    <h2 class="ih2" id="roleq"></h2>
-    <p class="lead rolesub" id="rolesub"></p>
-    <p class="langnow"><span id="langnow"></span> <button class="btn txt sm" data-act="changelang" id="chlang">Change language</button></p>
-    <div class="langs" id="langs" role="group" aria-label="Language" hidden></div>
-    <div class="roles" role="group" aria-labelledby="roleq">
-      <button class="role" data-role="manager" aria-pressed="false"><span class="ic" aria-hidden="true">M</span><span class="rtx"><b data-t="mgr"></b><span data-t="mgrD"></span></span></button>
-      <button class="role" data-role="lead" aria-pressed="false"><span class="ic" aria-hidden="true">L</span><span class="rtx"><b data-t="lead"></b><span data-t="leadD"></span></span></button>
-      <button class="role" data-role="worker" aria-pressed="false"><span class="ic" aria-hidden="true">W</span><span class="rtx"><b data-t="wkr"></b><span data-t="wkrD"></span></span></button>
-    </div>
-    <div class="authbox" id="authbox" hidden>
-    <p class="authh" id="authh"></p>
-    <div class="authtabs" id="authtabs" role="group" aria-label="Log in or sign up"><button data-auth="login" aria-pressed="true" data-t="login"></button><button data-auth="signup" aria-pressed="false" data-t="signup"></button></div>
-    <input class="inp" type="email" id="em" autocomplete="email" inputmode="email" enterkeyhint="go" value="valeria.g@andes-trading.example" data-tp="email">
-    <input class="inp" type="password" id="pw0" autocomplete="current-password" enterkeyhint="go" value="password" data-tp="pass">
-    <button class="btn full" id="signin" data-t="signin"></button>
-    <button class="btn txt sm" id="memfirst" style="display:none;width:100%;margin-top:6px"></button>
-    <button class="btn full sec" id="gsignin" style="display:none;margin-top:10px">Continue with Google</button>
-    <p class="demo" data-t="demo"></p>
-    <p class="demo"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>
-    </div>
+    <div class="alang"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><select id="llang" data-langsel aria-label="Language"></select></div>
+    <h2 class="ih2" data-t="welcomeQ"></h2>
+    <p class="lead asub" data-t="welcomeSub"></p>
+    <div class="authtabs" id="authtabs" role="group" aria-label="Log in or create an account"><button data-auth="login" aria-pressed="true" data-t="login"></button><button data-auth="signup" aria-pressed="false" data-t="createAcct"></button></div>
+    <div id="apanel"></div>
   </div>
   </section>
 </div>
@@ -187,6 +162,7 @@ textarea.inp{padding:12px 14px;min-height:170px;resize:vertical;line-height:1.5}
 .nav{display:flex;align-items:center;gap:10px;border:0;background:none;width:100%;text-align:left;padding:0 12px;min-height:44px;border-radius:12px;color:var(--soft);font-weight:500}
 .nav[aria-current=page]{background:var(--aiPale);color:var(--ai);font-weight:700}
 .nav i{font-style:normal;width:22px;text-align:center}
+.nav.nav2l{min-height:52px;padding-top:6px;padding-bottom:6px}.nt{display:flex;flex-direction:column;min-width:0;line-height:1.25}.nt small{font-size:var(--fs-xs);font-weight:400;color:var(--soft);white-space:normal}.nav[aria-current=page] .nt small{color:inherit;opacity:.8}.morei .nt{text-align:left}
 .who{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px 0;font-size:var(--fs-sm)}
 .who b{display:block}
 .who select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:10px 0 4px}
@@ -583,6 +559,11 @@ button,a,.chip,.vc,input,select{touch-action:manipulation}
 body{font-family:"Plus Jakarta Sans","Zen Kaku Gothic New","Noto Sans Devanagari",system-ui,sans-serif}
 h1,h2,h3{letter-spacing:-.01em}
 .mtop .hl,.mtop .hr{display:flex;align-items:center;gap:8px}
+.hubsw{display:none;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}.hubsw span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ai);color:var(--aiInk);font-size:var(--fs-xs)}.hubsw[data-hub=launch] span{background:var(--shu);color:#fff}
+@media(max-width:860px){.hubsw{display:inline-flex}}
+#crumb{display:flex;align-items:center;gap:8px}
+.backbtn{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.backbtn:hover{background:var(--aiPale)}.backbtn .ico{width:18px;height:18px}
+@media(max-width:600px){.backbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.backbtn{padding:0 8px}}
 #crumb:empty{display:none}
 .prodswitch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px 6px 6px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
 .prodswitch span{width:28px;height:28px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;font-size:var(--fs-sm)}
@@ -703,8 +684,8 @@ h1,h2,h3{letter-spacing:-.01em}
 /* ===== Intro: logo + motto, then language, then login ===== */
 .gate.intro{display:block;padding:0;min-height:0}
 .ihero{height:150vh;height:150svh;position:relative}
-#ilang{margin-top:-55vh;margin-top:-55svh;position:relative;z-index:1;background:linear-gradient(180deg,rgba(244,242,236,0.000) 0%,rgba(244,242,236,0.038) 3%,rgba(244,242,236,0.146) 6%,rgba(244,242,236,0.309) 8%,rgba(244,242,236,0.500) 11%,rgba(244,242,236,0.691) 14%,rgba(244,242,236,0.854) 16%,rgba(244,242,236,0.962) 19%,rgba(244,242,236,1.000) 22%)}
-#ilang,#ilogin,#iprod{background-color:transparent}
+#ilang.ifirst,#iauth.ifirst{margin-top:-55vh;margin-top:-55svh;position:relative;z-index:1;background:linear-gradient(180deg,rgba(244,242,236,0.000) 0%,rgba(244,242,236,0.038) 3%,rgba(244,242,236,0.146) 6%,rgba(244,242,236,0.309) 8%,rgba(244,242,236,0.500) 11%,rgba(244,242,236,0.691) 14%,rgba(244,242,236,0.854) 16%,rgba(244,242,236,0.962) 19%,rgba(244,242,236,1.000) 22%)}
+#ilang,#iauth{background-color:transparent}
 #iprod{max-width:100%;box-sizing:border-box}
 .iprods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;width:100%;max-width:780px;margin-top:28px}
 .iprod{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:24px;padding:26px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -798,6 +779,17 @@ h1,h2,h3{letter-spacing:-.01em}
 .ilang b{font-size:var(--fs-2x);font-weight:800}.ilang span{color:var(--soft);font-size:var(--fs-sm)}
 .ilang[aria-pressed=true]{border-color:var(--shu);background:var(--shuPale)}
 .ilogin .box{text-align:left;margin-top:8px}
+#iauth .box{max-width:560px}
+.alang{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--soft);margin:0 0 18px}.alang select{border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:40px;padding:0 10px;font:inherit;color:var(--ink)}
+.asub{text-align:center;color:var(--soft);margin:10px 0 4px}
+.apanel{margin-top:8px}
+#apanel .iints{grid-template-columns:1fr 1fr;margin-top:12px;max-width:none}
+@media(max-width:520px){#apanel .iints{grid-template-columns:1fr}}
+.aq{font-size:var(--fs-lg);font-weight:700;margin:22px 0 0;text-align:center}
+.agets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:16px 0 0;font-size:var(--fs-sm);color:var(--soft)}
+.agets b{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;color:var(--ink)}
+.agets b i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ai);color:var(--aiInk);font-size:var(--fs-xs)}.agets b.l i{background:var(--shu);color:#fff}
+.anote{font-size:var(--fs-sm);color:var(--soft);margin:12px 0 0}
 .ilogin .ih2{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.03em;text-align:center;margin:0}
 .langnow{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--soft);font-size:var(--fs-sm);margin:-10px 0 18px}
 .reveal,.ilogin{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -1200,6 +1192,16 @@ const T = {
  launchQ:['Launch your business in Japan','Lanza tu negocio en Japón','日本で会社を立ち上げる','जापान में अपना बिज़नेस शुरू करें'],
  launchSub:['Create an account to get your roadmap, or log in to continue.','Crea una cuenta para obtener tu ruta, o inicia sesión para continuar.','アカウントを作成してロードマップを受け取るか、ログインして続けてください。','अपना रोडमैप पाने के लिए खाता बनाएँ, या जारी रखने के लिए लॉग इन करें।'],
  createAcct:['Create account','Crear cuenta','アカウント作成','खाता बनाएँ'],
+ welcomeQ:['Welcome to WaWay','Bienvenido a WaWay','WaWayへようこそ','WaWay में आपका स्वागत है'],
+ welcomeSub:['Log in, or create an account in two minutes.','Inicia sesión o crea una cuenta en dos minutos.','ログイン、または2分でアカウントを作成できます。','लॉग इन करें, या दो मिनट में खाता बनाएँ।'],
+ inJoin:['My company invited me','Mi empresa me invitó','会社から招待された','मेरी कंपनी ने मुझे आमंत्रित किया'],
+ inJoinD:['Join your team’s lessons with the email your manager used','Únete a las lecciones de tu equipo con el correo que usó tu gerente','マネージャーが登録したメールでチームのレッスンに参加','मैनेजर ने जो ईमेल डाला, उसी से टीम के लेसन से जुड़ें'],
+ youGet:['You get','Incluye','利用できるもの','आपको मिलेगा'],
+ contEmail:['Continue with email','Continuar con correo','メールで続ける','ईमेल से जारी रखें'],
+ contGoogle:['Continue with Google','Continuar con Google','Googleで続ける','Google से जारी रखें'],
+ joinBtn:['Create my account','Crear mi cuenta','アカウントを作成','मेरा खाता बनाएँ'],
+ joinNote:['Use the email your manager invited, and choose a password of at least 8 characters.','Usa el correo que invitó tu gerente y elige una contraseña de al menos 8 caracteres.','招待されたメールアドレスを使い、8文字以上のパスワードを設定してください。','वही ईमेल इस्तेमाल करें जिस पर मैनेजर ने बुलाया, और कम से कम 8 अक्षरों का पासवर्ड चुनें।'],
+ roleAuto:['WaWay opens the right screen for your account: manager, department lead or team member.','WaWay abre la pantalla correcta para tu cuenta: gerente, líder de área o miembro del equipo.','アカウントに合った画面（マネージャー、部署リーダー、メンバー）が自動で開きます。','WaWay आपके खाते के हिसाब से सही स्क्रीन खोलता है: मैनेजर, विभाग प्रमुख या टीम सदस्य।'],
  roleQ:['What is your role?','¿Cuál es tu rol?','あなたの役割は？','आपकी भूमिका क्या है?'],
  roleSub:['Choose the option that best describes you.','Elige la opción que mejor te describe.','最も当てはまるものを1つ選んでください。','वह विकल्प चुनें जो आपका सबसे सही वर्णन करता है।'],
  mgr:['Manager / Founder','Gerente / Fundador','マネージャー／創業者','मैनेजर / संस्थापक'],
@@ -1226,7 +1228,7 @@ const T = {
  calOk:['Connected. We added these to your calendar:','Conectado. Añadimos esto a tu calendario:','連携しました。カレンダーに追加した予定：','जुड़ गया। हमने ये आपके कैलेंडर में जोड़ा:'],
  calBtn:['Connect calendar','Conectar calendario','カレンダーを連携','कैलेंडर जोड़ें'],
  enter:['Go to WaWay','Entrar a WaWay','WaWayを始める','WaWay शुरू करें'],
- dash:['Dashboard','Panel','ダッシュボード','डैशबोर्ड'],home:['Home','Inicio','ホーム','होम'],team:['Team','Equipo','チーム','टीम'],library:['Library','Biblioteca','ライブラリ','लाइब्रेरी'],talent:['Talent','Talento','人材','टैलेंट'],launch:['Launch','Lanzamiento','起業','लॉन्च'],progress:['Progress','Progreso','進捗','प्रगति'],out:['Sign out','Salir','ログアウト','साइन आउट'],brand:['Brand','Marca','ブランド','ब्रांड'],roadmap:['Roadmap','Hoja de ruta','ロードマップ','रोडमैप'],experts:['Experts','Expertos','専門家','विशेषज्ञ'],concierge:['Concierge','Asistente','コンシェルジュ','कंसीयर्ज'],cases:['Cases','Trámites','案件','मामले'],etiquette:['Etiquette', 'Etiqueta', 'ビジネスマナー', 'शिष्टाचार'],overview:['Overview', 'Resumen', '概要', 'अवलोकन'],candidates:['Candidates', 'Candidatos', '候補者', 'उम्मीदवार'],intros:['Introductions', 'Presentaciones', '紹介依頼', 'परिचय'],allAreas:['All areas', 'Todas las áreas', 'ホーム', 'सभी क्षेत्र'],open:['Open', 'Abrir', '開く', 'खोलें'],permT:['Before you start', 'Antes de empezar', 'はじめる前に', 'शुरू करने से पहले'],permD:['WaWay works best with these. You can change them any time in your phone’s settings.', 'WaWay funciona mejor con estos permisos. Puedes cambiarlos cuando quieras en los ajustes del teléfono.', '以下を許可すると、WaWayをより便利に使えます。設定からいつでも変更できます。', 'इनके साथ WaWay सबसे अच्छा काम करता है। आप इन्हें कभी भी फ़ोन की सेटिंग में बदल सकते हैं।'],permLoc:['Location', 'Ubicación', '位置情報', 'लोकेशन'],permLocD:['Show the right documents when you arrive at an office, and find experts nearby.', 'Mostrar los documentos correctos al llegar a una oficina y encontrar expertos cerca.', '窓口に着いたときに必要な書類を表示し、近くの専門家を探します。', 'किसी दफ़्तर पहुँचने पर सही दस्तावेज़ दिखाना और पास के विशेषज्ञ ढूँढना।'],permMic:['Microphone', 'Micrófono', 'マイク', 'माइक्रोफ़ोन'],permMicD:['To talk to the concierge and answer out loud in the business simulation. It is only on while you tap the mic button, and WaWay never records or keeps your voice.', 'Para hablar con el asistente y responder en voz alta en la simulación de negocios. Solo se activa mientras tocas el botón del micrófono, y WaWay nunca graba ni guarda tu voz.', 'コンシェルジュと話したり、ビジネスシミュレーションで声で答えたりするために使います。マイクボタンを押している間だけオンになり、WaWayが音声を録音・保存することはありません。', 'कंसीयर्ज से बात करने और बिज़नेस सिमुलेशन में बोलकर जवाब देने के लिए। यह सिर्फ़ तब चालू होता है जब आप माइक बटन दबाते हैं, और WaWay आपकी आवाज़ कभी रिकॉर्ड या सेव नहीं करता।'],permNotif:['Notifications', 'Notificaciones', '通知', 'सूचनाएँ'],permNotifD:['Reminders for lessons, deadlines and 1-on-1 meetings.', 'Recordatorios de lecciones, plazos y reuniones 1 a 1.', 'レッスン、期限、1on1の通知を受け取ります。', 'लेसन, डेडलाइन और 1-on-1 मीटिंग के रिमाइंडर।'],allow:['Allow', 'Permitir', '許可する', 'अनुमति दें'],notNow:['Not now', 'Ahora no', '今はしない', 'अभी नहीं'],allowed:['Allowed', 'Permitido', '許可済み', 'अनुमति है'],off:['Off', 'Desactivado', 'オフ', 'बंद'],change:['Change', 'Cambiar', '変更', 'बदलें'],continue:['Continue', 'Continuar', '続ける', 'आगे बढ़ें'],permPriv:['Location is only used near your appointments and is never shared with your manager.', 'La ubicación solo se usa cerca de tus citas y nunca se comparte con tu gerente.', '位置情報は予約先の近くでのみ使用され、マネージャーには共有されません。', 'लोकेशन सिर्फ़ आपकी अपॉइंटमेंट के पास इस्तेमाल होती है और मैनेजर से कभी शेयर नहीं होती।'],login:['Log in', 'Iniciar sesión', 'ログイン', 'लॉग इन'],signup:['Sign up', 'Registrarse', '新規登録', 'साइन अप'],createWs:['Create a company workspace', 'Crear espacio de empresa', '会社のワークスペースを作成', 'कंपनी वर्कस्पेस बनाएँ'],network:['Network', 'Red de contactos', 'ネットワーク', 'नेटवर्क'],events:['Events', 'Eventos', 'イベント', 'इवेंट'],places:['Places', 'Lugares', 'スポット', 'जगहें'],trips:['Immersion trips', 'Viajes de inmersión', '視察・研修', 'इमर्शन ट्रिप'],plan:['Learning plan', 'Plan de aprendizaje', '学習プラン', 'लर्निंग प्लान'],myteam:['My team', 'Mi equipo', '自分のチーム', 'मेरी टीम'],required:['Required', 'Obligatorio', '必須', 'ज़रूरी'],optional:['Optional', 'Opcional', '任意', 'वैकल्पिक'],lead:['Department lead', 'Líder de departamento', '部署リーダー', 'विभाग प्रमुख'],leadD:['See your department’s progress and your own lessons', 'Ve el progreso de tu departamento y tus lecciones', '自分の部署の進捗と自分のレッスンを確認', 'अपने विभाग की प्रगति और अपने लेसन देखें'],reqForYou:['Required for you', 'Obligatorio para ti', 'あなたの必須レッスン', 'आपके लिए ज़रूरी'],settings:['Settings','Ajustes','設定','सेटिंग्स'],sim:['Simulation','Simulación','シミュレーション','सिमुलेशन'],docs:['Documents','Documentos','書類','दस्तावेज़'],
+ dash:['Dashboard','Panel','ダッシュボード','डैशबोर्ड'],home:['Home','Inicio','ホーム','होम'],team:['Team','Equipo','チーム','टीम'],library:['Library','Biblioteca','ライブラリ','लाइब्रेरी'],talent:['Talent','Talento','人材','टैलेंट'],launch:['Launch','Lanzamiento','起業','लॉन्च'],progress:['Progress','Progreso','進捗','प्रगति'],out:['Sign out','Salir','ログアウト','साइन आउट'],brand:['Brand','Marca','ブランド','ब्रांड'],roadmap:['Roadmap','Hoja de ruta','ロードマップ','रोडमैप'],experts:['Experts','Expertos','専門家','विशेषज्ञ'],concierge:['Concierge','Asistente','コンシェルジュ','कंसीयर्ज'],cases:['Requests','Encargos','依頼中','अनुरोध'],etiquette:['Etiquette', 'Etiqueta', 'ビジネスマナー', 'शिष्टाचार'],overview:['Overview', 'Resumen', '概要', 'अवलोकन'],candidates:['Candidates', 'Candidatos', '候補者', 'उम्मीदवार'],intros:['Introductions', 'Presentaciones', '紹介依頼', 'परिचय'],allAreas:['All areas', 'Todas las áreas', 'ホーム', 'सभी क्षेत्र'],open:['Open', 'Abrir', '開く', 'खोलें'],permT:['Before you start', 'Antes de empezar', 'はじめる前に', 'शुरू करने से पहले'],permD:['WaWay works best with these. You can change them any time in your phone’s settings.', 'WaWay funciona mejor con estos permisos. Puedes cambiarlos cuando quieras en los ajustes del teléfono.', '以下を許可すると、WaWayをより便利に使えます。設定からいつでも変更できます。', 'इनके साथ WaWay सबसे अच्छा काम करता है। आप इन्हें कभी भी फ़ोन की सेटिंग में बदल सकते हैं।'],permLoc:['Location', 'Ubicación', '位置情報', 'लोकेशन'],permLocD:['Show the right documents when you arrive at an office, and find experts nearby.', 'Mostrar los documentos correctos al llegar a una oficina y encontrar expertos cerca.', '窓口に着いたときに必要な書類を表示し、近くの専門家を探します。', 'किसी दफ़्तर पहुँचने पर सही दस्तावेज़ दिखाना और पास के विशेषज्ञ ढूँढना।'],permMic:['Microphone', 'Micrófono', 'マイク', 'माइक्रोफ़ोन'],permMicD:['To talk to the concierge and answer out loud in the business simulation. It is only on while you tap the mic button, and WaWay never records or keeps your voice.', 'Para hablar con el asistente y responder en voz alta en la simulación de negocios. Solo se activa mientras tocas el botón del micrófono, y WaWay nunca graba ni guarda tu voz.', 'コンシェルジュと話したり、ビジネスシミュレーションで声で答えたりするために使います。マイクボタンを押している間だけオンになり、WaWayが音声を録音・保存することはありません。', 'कंसीयर्ज से बात करने और बिज़नेस सिमुलेशन में बोलकर जवाब देने के लिए। यह सिर्फ़ तब चालू होता है जब आप माइक बटन दबाते हैं, और WaWay आपकी आवाज़ कभी रिकॉर्ड या सेव नहीं करता।'],permNotif:['Notifications', 'Notificaciones', '通知', 'सूचनाएँ'],permNotifD:['Reminders for lessons, deadlines and 1-on-1 meetings.', 'Recordatorios de lecciones, plazos y reuniones 1 a 1.', 'レッスン、期限、1on1の通知を受け取ります。', 'लेसन, डेडलाइन और 1-on-1 मीटिंग के रिमाइंडर।'],allow:['Allow', 'Permitir', '許可する', 'अनुमति दें'],notNow:['Not now', 'Ahora no', '今はしない', 'अभी नहीं'],allowed:['Allowed', 'Permitido', '許可済み', 'अनुमति है'],off:['Off', 'Desactivado', 'オフ', 'बंद'],change:['Change', 'Cambiar', '変更', 'बदलें'],continue:['Continue', 'Continuar', '続ける', 'आगे बढ़ें'],permPriv:['Location is only used near your appointments and is never shared with your manager.', 'La ubicación solo se usa cerca de tus citas y nunca se comparte con tu gerente.', '位置情報は予約先の近くでのみ使用され、マネージャーには共有されません。', 'लोकेशन सिर्फ़ आपकी अपॉइंटमेंट के पास इस्तेमाल होती है और मैनेजर से कभी शेयर नहीं होती।'],login:['Log in', 'Iniciar sesión', 'ログイン', 'लॉग इन'],signup:['Sign up', 'Registrarse', '新規登録', 'साइन अप'],createWs:['Create a company workspace', 'Crear espacio de empresa', '会社のワークスペースを作成', 'कंपनी वर्कस्पेस बनाएँ'],network:['Network', 'Red de contactos', 'ネットワーク', 'नेटवर्क'],events:['Events', 'Eventos', 'イベント', 'इवेंट'],places:['Places', 'Lugares', 'スポット', 'जगहें'],trips:['Immersion trips', 'Viajes de inmersión', '視察・研修', 'इमर्शन ट्रिप'],plan:['Learning plan', 'Plan de aprendizaje', '学習プラン', 'लर्निंग प्लान'],myteam:['My team', 'Mi equipo', '自分のチーム', 'मेरी टीम'],required:['Required', 'Obligatorio', '必須', 'ज़रूरी'],optional:['Optional', 'Opcional', '任意', 'वैकल्पिक'],lead:['Department lead', 'Líder de departamento', '部署リーダー', 'विभाग प्रमुख'],leadD:['See your department’s progress and your own lessons', 'Ve el progreso de tu departamento y tus lecciones', '自分の部署の進捗と自分のレッスンを確認', 'अपने विभाग की प्रगति और अपने लेसन देखें'],reqForYou:['Required for you', 'Obligatorio para ti', 'あなたの必須レッスン', 'आपके लिए ज़रूरी'],settings:['Settings','Ajustes','設定','सेटिंग्स'],sim:['Simulation','Simulación','シミュレーション','सिमुलेशन'],docs:['Documents','Documentos','書類','दस्तावेज़'],
  welcome:['Welcome back','Hola de nuevo','おかえりなさい','फिर से स्वागत है'],
  week:['Your week','Tu semana','今週の予定','आपका हफ़्ता'],
  forDept:['For your department','Para tu departamento','あなたの部署向け','आपके विभाग के लिए'],
@@ -1478,7 +1480,8 @@ const INDUSTRIES=['Software and IT','Import and trading','Food and restaurants',
 const AREAS=['Shibuya','Shinjuku','Minato','Chiyoda','Chuo','Other Tokyo','Osaka','Fukuoka','Other'];
 const GOALS=[['launch','⛩','Launch my company and visa','Roadmap, experts, documents, concierge'],['etiquette','礼','Train my team in business etiquette','Lessons by department, progress, retention alerts'],['network','◷','Meet people and attend events','Seminars, tech events, places, team immersion trips']];
 /* Sign-up is different for each product: Launch asks the type of business; Etiquette asks departments and invites */
-const suFlow = () => product==='launch' ? ['acct','biz','co'] : ['acct','co','dept','inv'];
+const suBoth = () => suGoals.includes('launch')&&suGoals.includes('etiquette');
+const suFlow = () => suBoth() ? ['acct','biz','co','dept','inv'] : product==='launch' ? ['acct','biz','co'] : ['acct','co','dept','inv'];
 const SU_NAMES = {acct:'Your account',biz:'Your business',co:'Your company',dept:'Departments',inv:'Invite your team'};
 const EMAIL_OK = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((e||'').trim());
 function acctOk(){ return !acctWhy(); }
@@ -1490,10 +1493,10 @@ function suInit(){ const demo=!(window.WA&&WA.on);
 const fld=(id,label,val,ph,type='text')=>`<label class="fl" for="${id}">${label}</label><input class="inp" id="${id}" data-su="${id}" type="${type}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="off">`;
 const sel=(id,label,opts,val)=>`<label class="fl" for="${id}">${label}</label><select class="sel inp" id="${id}" data-su="${id}">${opts.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
 function paintSignup(){
- const F=suFlow(), n=F.length, id=F[suStep], L=product==='launch'; let body='', ok=true;
- if(id==='acct'){ body=`<h1 class="qh">${L?'Create your account':'Create your workspace'}</h1><p class="hint">${L?'Your launch roadmap is saved to this account.':'For managers and founders. Your team joins later with an invite.'}</p>${fld('me','Your full name',su.me,'Valeria Gómez')}${su.pw==='(google)'?`<p class="hint">Signed in with Google as <b>${esc(su.email)}</b>. No password needed.</p>`:fld('email','Email',su.email,'valeria@yourcompany.com','email')+fld('pw','Password',su.pw==='(google)'?'':(su.pw||''), 'At least 8 characters','password')}${L?'':sel('role','Your role',['Founder / CEO','HR or people manager','Team lead','Other'],su.role)}<p class="note" id="acctwhy" aria-live="polite">${esc(acctWhy())}</p>`; ok=acctOk(); }
- if(id==='co'&&L){ body=`<h1 class="qh">Where are you now?</h1><p class="hint">WaWay marks the steps you have already done and recommends experts near you.</p>${fld('name','Company name (if you have one)',su.name,'Andes Trading')}${sel('stage','Stage',['Planning to launch','Registered, preparing visa','Operating in Japan'],su.stage)}${sel('form','Company type in Japan',['Not registered yet','KK (kabushiki kaisha)','GK (godo kaisha)','Branch of a foreign company'],su.form)}${sel('area','Where in Japan',AREAS,su.area)}`; ok=true; }
- if(id==='co'&&!L){ body=`<h1 class="qh">Your company</h1><p class="hint">Used on invites and in your team’s lessons.</p>${fld('name','Company name',su.name,'Andes Trading')}${sel('industry','Industry',INDUSTRIES,su.industry)}${sel('area','Office location',AREAS,su.area)}${sel('size','Team size in Japan',['Just me','2–10','11–50','51+'],su.size)}`; ok=su.name.trim(); }
+ const F=suFlow(), n=F.length, id=F[suStep], B=suBoth(), L=product==='launch'&&!B; let body='', ok=true;
+ if(id==='acct'){ body=`<h1 class="qh">${L?'Create your account':'Create your workspace'}</h1><p class="hint">${L?'Your launch roadmap is saved to this account.':B?'Your launch roadmap and your team’s lessons live in this one workspace. Your team joins later with an invite.':'For managers and founders. Your team joins later with an invite.'}</p>${fld('me','Your full name',su.me,'Valeria Gómez')}${su.pw==='(google)'?`<p class="hint">Signed in as <b>${esc(su.email)}</b>. No password needed.</p>`:fld('email','Email',su.email,'valeria@yourcompany.com','email')+fld('pw','Password',su.pw==='(google)'?'':(su.pw||''), 'At least 8 characters','password')}${L?'':sel('role','Your role',['Founder / CEO','HR or people manager','Team lead','Other'],su.role)}<p class="note" id="acctwhy" aria-live="polite">${esc(acctWhy())}</p>`; ok=acctOk(); }
+ if(id==='co'&&(L||B)){ body=`<h1 class="qh">Where are you now?</h1><p class="hint">WaWay marks the steps you have already done and recommends experts near you.</p>${fld('name','Company name (if you have one)',su.name,'Andes Trading')}${sel('stage','Stage',['Planning to launch','Registered, preparing visa','Operating in Japan'],su.stage)}${sel('form','Company type in Japan',['Not registered yet','KK (kabushiki kaisha)','GK (godo kaisha)','Branch of a foreign company'],su.form)}${sel('area','Where in Japan',AREAS,su.area)}${B?sel('size','Team size in Japan',['Just me','2–10','11–50','51+'],su.size):''}`; ok=true; }
+ if(id==='co'&&!L&&!B){ body=`<h1 class="qh">Your company</h1><p class="hint">Used on invites and in your team’s lessons.</p>${fld('name','Company name',su.name,'Andes Trading')}${sel('industry','Industry',INDUSTRIES,su.industry)}${sel('area','Office location',AREAS,su.area)}${sel('size','Team size in Japan',['Just me','2–10','11–50','51+'],su.size)}`; ok=su.name.trim(); }
  if(id==='biz'){ const bb=su.biz?bizBy(su.biz):null; body=`<h1 class="qh">What business are you starting in Japan?</h1><p class="hint">Your roadmap adds the licences and permits for it. You can change it later in Settings.</p><div class="bizgrid">${BIZ.map(([k,ic,tt,dd])=>`<button class="bizopt" data-subiz="${k}" aria-pressed="${su.biz===k}"><span class="bic" aria-hidden="true">${ic}</span><b>${tt}</b><span>${dd}</span></button>`).join('')}</div>${bb?`<div class="card bizprev"><b>Added to your roadmap</b>${bb[4].map(x=>`<div class="ev"><time>${PROS[x.w][1]}</time><span>${esc(x.t)}<span class="k">${PROS[x.w][0]}</span></span></div>`).join('')}</div>`:''}`; ok=!!su.biz; }
  if(id==='dept'){ body=`<h1 class="qh">Which departments do you have?</h1><p class="hint">Lessons are tailored by department, so everyone in the same team learns the same things.</p><div class="chips">${DEPTS.map(([k,nm])=>`<button class="opt multi" data-sudept="${k}" aria-pressed="${su.depts.includes(k)}">${nm}</button>`).join('')}</div><div class="card" style="margin-top:16px"><b>Starting lessons by department</b>${su.depts.map(k=>`<div class="ev"><time>${dname(k)}</time><span>${esc(vby(DEPTV[k][0])[2])}<span class="k">+ ${DEPTV[k].length-1} more lessons</span></span></div>`).join('')||'<p class="note">Choose at least one department.</p>'}</div>`; ok=su.depts.length; }
  if(id==='inv'){ body=`<h1 class="qh">Invite your team</h1><p class="hint">Each person gets an email, answers the short onboarding questions, and starts the lessons for their department.</p>${invites.map((v,i)=>`<div class="card invrow"><input class="inp" data-inv="${i}" data-f="n" value="${esc(v.n)}" placeholder="Name" aria-label="Name ${i+1}"><input class="inp" data-inv="${i}" data-f="e" value="${esc(v.e)}" placeholder="name@company.com" type="email" aria-label="Email ${i+1}"><select class="sel inp" data-inv="${i}" data-f="d" aria-label="Department ${i+1}">${su.depts.map(k=>`<option value="${k}" ${k===v.d?'selected':''}>${dname(k)}</option>`).join('')}</select><select class="sel inp" data-inv="${i}" data-f="r" aria-label="Role ${i+1}">${['Member','Department lead'].map(r=>`<option ${r===v.r?'selected':''}>${r}</option>`).join('')}</select></div>`).join('')}<button class="btn sec sm" data-act="invadd" style="margin-top:10px">+ Add another person</button>`; }
@@ -1503,9 +1506,9 @@ function paintSignup(){
 }
 function suFinish(){
  const nm=su.me.trim(), cn=su.name.trim()||'Your company'; CO.me=nm; CO.first=nm.split(' ')[0]; CO.role=su.role.split(' ')[0]; CO.name=cn+(su.form.startsWith('KK')?' KK':su.form.startsWith('GK')?' GK':''); CO.short=cn; CO.email=su.email.trim();
- CO.form=su.form; CO.stage=su.stage; CO.industry=su.industry; CO.area=su.area; CO.size=su.size; CO.goals=[product||'etiquette'];
- if(product!=='launch'){ CO.depts=[...su.depts]; }
- if(product==='launch'){ applyBiz(su.biz||'other'); const ph=r=>+r.p[0]; launch.forEach((_,i)=>launch[i]= su.stage==='Registered, preparing visa' ? (ph(ROAD[i])<=3?1:0) : su.stage==='Operating in Japan' ? (ph(ROAD[i])<=7?1:0) : 0); }
+ CO.form=su.form; CO.stage=su.stage; CO.industry=su.industry; CO.area=su.area; CO.size=su.size; CO.goals=[...suGoals];
+ if(suGoals.includes('etiquette')){ CO.depts=[...su.depts]; }
+ if(suGoals.includes('launch')){ applyBiz(su.biz||'other'); const ph=r=>+r.p[0]; launch.forEach((_,i)=>launch[i]= su.stage==='Registered, preparing visa' ? (ph(ROAD[i])<=3?1:0) : su.stage==='Operating in Japan' ? (ph(ROAD[i])<=7?1:0) : 0); }
  invites.filter(v=>v.n.trim()&&v.e.trim()).forEach(v=>TEAM.push({n:v.n.trim(),r:dname(v.d)+(v.r==='Department lead'?' lead':''),e:v.e.trim(),d:v.d,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}));
 }
 /* Business-Japanese teachers. Free for the client: teachers pay WaWay a commission. Sample people for the prototype. */
@@ -1699,7 +1702,13 @@ function markUnit(u){
 const card = v => { const c=cat(v[1]); const rd = role==='manager' ? (depF!=='all'&&reqIds(depF).includes(v[0])) : reqIds(TEAM[meIdx()].d).includes(v[0]); return `<button class="vc" data-vid="${v[0]}"><div class="thumb" style="background:${c[3]}">${img(lessonImg(v))}${rd?`<span class="rq">${t('required')}</span>`:''}<span class="kanji" aria-hidden="true">${c[2]}</span><span class="len">${v[3]} min</span><span class="tl">${watched.has(v[0])?'<span class="done">✓ Watched</span>':''}${v[6]?`<span class="dp">${dname(v[6])}</span>`:''}</span></div><div class="bd"><b>${esc(v[2])}</b><span>Lesson ${lessonNo(v[0])} · ${esc(c[1])} · ${v[4]}</span></div></button>`; };
 
 /* ---------- login ---------- */
-let langPicked=false, rolePicked=false, product=null, memNew=false, intent=null;
+let langPicked=false, product=null, intent=null, suGoals=['etiquette'];
+/* The device language is used when WaWay speaks it; the language screen only appears when it does not */
+(function(){ let saved=null; try{ saved=localStorage.getItem('wa_lang'); }catch(e){}
+ const dev=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(x=>String(x).slice(0,2).toLowerCase());
+ const pick=[saved,...dev].find(x=>x&&LANGS.some(l=>l[0]===x));
+ if(pick){ lang=pick; langPicked=true; } })();
+const saveLang = () => { try{ localStorage.setItem('wa_lang',lang); }catch(e){} };
 let introH=0, introTick=false;
 function introMeasure(){ const h=$('#ihero'); introH=h?h.offsetHeight-innerHeight:0; }
 function introPaint(){
@@ -1720,39 +1729,41 @@ addEventListener('scroll',introScroll,{passive:true});
 const revealObs = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target);} }),{threshold:.12}) : null;
 function paintLogin(){
  document.documentElement.lang = lang;
- $('#langs').innerHTML = LANGS.map(([k,n])=>`<button class="lg" data-lang="${k}" aria-pressed="${k===lang}">${n}</button>`).join('');
+ const live=!!(window.WA&&WA.on);
  const HI={en:'Welcome',es:'Bienvenido',ja:'ようこそ',hi:'स्वागत है'};
  $('#ilangs').innerHTML = LANGS.map(([k,n])=>`<button class="ilang" data-ilang="${k}" aria-pressed="${langPicked&&k===lang}" lang="${k}"><b>${HI[k]||n}</b><span>${n}</span></button>`).join('');
- const ln=LANGS.find(l=>l[0]===lang); $('#langnow').textContent = ln?ln[1]:''; $('#chlang').textContent = ({en:'Change language',es:'Cambiar idioma',ja:'言語を変更',hi:'भाषा बदलें'})[lang]||'Change language';
- $('#iprod').hidden = !langPicked;
- $('#iints').innerHTML = [['work','inWork','inWorkD'],['start','inStart','inStartD'],['both','inBoth','inBothD']].map(([k,tt,dd])=>`<button class="iint" data-iint="${k}" aria-pressed="${intent===k}"><b>${t(tt)}</b><span>${t(dd)}</span></button>`).join('');
- $('#iprodwrap').hidden = !intent;
- const recP = intent==='work'?['etiquette']:intent==='start'?['launch']:intent==='both'?['launch','etiquette']:[];
- $('#iprods').innerHTML = [['etiquette','礼','pEtT','pEtD'],['launch','⛩','pLaT','pLaD']].sort((x,y)=>recP.indexOf(y[0])-recP.indexOf(x[0])||0).sort((x,y)=>(recP.includes(y[0])?1:0)-(recP.includes(x[0])?1:0)).map(([k,ic,tt,dd])=>`<button class="iprod ${k}${recP.includes(k)?' rec':''}" data-iprod="${k}" aria-pressed="${product===k}">${recP.includes(k)?`<span class="irec">${t('recFor')}</span>`:''}<span class="ipk" aria-hidden="true">${ic}</span><b>${t(tt)}</b><span class="ipd">${t(dd)}</span></button>`).join('');
- $('#ilogin').hidden = !(langPicked && product);
+ $('#ilang').hidden = langPicked; $('#iauth').hidden = !langPicked;
+ $('#ilang').classList.toggle('ifirst', !langPicked); $('#iauth').classList.toggle('ifirst', langPicked);
+ { const cue=document.querySelector('.scrollcue'); if(cue) cue.setAttribute('href', langPicked?'#iauth':'#ilang'); }
+ $('#llang').innerHTML = LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('');
  $('#mlang').innerHTML = LANGS.map(([k,n])=>`<option value="${k}" ${k===lang?'selected':''}>${n}</option>`).join('');
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
- document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp);e.setAttribute('aria-label',t(e.dataset.tp));});
- const isL = product==='launch';
- $('#roleq').textContent = isL ? t('launchQ') : t('roleQ');
- $('#rolesub').textContent = isL ? t('launchSub') : t('roleSub');
- document.querySelector('#ilogin .roles').hidden = isL;
- document.querySelectorAll('.role').forEach(r=>r.setAttribute('aria-pressed',String(rolePicked&&r.dataset.role===role)));
- $('#authbox').hidden = !rolePicked;
- $('#authh').hidden = isL;
- $('#authh').textContent = rolePicked&&!isL ? t('signinAs')+' '+t(role==='manager'?'mgr':role==='lead'?'lead':'wkr') : '';
- document.querySelector('#authtabs [data-auth=signup]').textContent = isL ? t('createAcct') : t('signup');
- const su2 = role==='manager'&&auth==='signup';
- const live0=!!(window.WA&&WA.on), memTabs=live0&&role!=='manager'&&!isL;
- $('#authtabs').style.display = role==='manager'||memTabs?'':'none';
- if(memTabs){ document.querySelector('#authtabs [data-auth=signup]').textContent='Create account'; document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.auth==='signup')===memNew))); }
- else document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.auth===auth));
- $('#em').style.display = su2?'none':''; $('#pw0').style.display = su2?'none':'';
- $('#signin').textContent = su2 ? (isL ? t('createAcct') : t('createWs')) : memNew&&role!=='manager' ? 'Create my account' : t('signin');
- const live=!!(window.WA&&WA.on);
- { const mf=$('#memfirst'); mf.style.display = live&&rolePicked&&role!=='manager'&&!isL ? '' : 'none'; mf.textContent = memNew ? 'Already have an account? Sign in' : 'First time here? Create your account'; $('#pw0').setAttribute('autocomplete', memNew&&role!=='manager'?'new-password':'current-password'); } $('#gsignin').style.display = live?'':'none';
- if(live){ const dm=document.querySelector('#login .demo'); if(dm) dm.textContent='Connected to your WaWay workspace. Managers can sign up; team members use the email their manager invited.'; if($('#pw0').value==='password') $('#pw0').value=''; if(/andes-trading\.example$/.test($('#em').value)) $('#em').value=''; }
+ document.querySelectorAll('#authtabs button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.auth===auth)));
+ const gBtn = `<button class="btn full sec" id="gsignin" style="margin-top:10px">${t('contGoogle')}</button>`;
+ const foot = `<p class="demo">${live?'Connected to your WaWay workspace.':esc(t('demo'))}</p><p class="demo"><a href="privacy.html" style="color:inherit">Privacy policy</a></p>`;
+ const keep = id => { const el=$('#'+id); return el?el.value:''; };
+ const emV = keep('em') || (live?'':'valeria.g@andes-trading.example'), pwV = keep('pw0') || (live?'':'password');
+ const fields = (newPw) => `<input class="inp" type="email" id="em" autocomplete="email" inputmode="email" enterkeyhint="next" value="${esc(emV)}" placeholder="${esc(t('email'))}" aria-label="${esc(t('email'))}"><input class="inp" type="password" id="pw0" autocomplete="${newPw?'new-password':'current-password'}" enterkeyhint="go" value="${esc(pwV)}" placeholder="${esc(t('pass'))}" aria-label="${esc(t('pass'))}">`;
+ let html='';
+ if(auth==='login'){
+  html = `${fields(false)}<button class="btn full" id="signin">${t('login')}</button>${live?gBtn:''}<p class="anote">${t('roleAuto')}</p>${foot}`;
+ } else {
+  const opts=[['join','inJoin','inJoinD'],['work','inWork','inWorkD'],['start','inStart','inStartD'],['both','inBoth','inBothD']];
+  html = `<h3 class="aq">${t('intentQ')}</h3><div class="iints" role="group" aria-label="${esc(t('intentQ'))}">${opts.map(([k,tt,dd])=>`<button class="iint" data-iint="${k}" aria-pressed="${intent===k}"><b>${t(tt)}</b><span>${t(dd)}</span></button>`).join('')}</div>`;
+  if(intent==='join'){
+   html += `<div id="anext">${live?fields(true)+`<p class="anote">${t('joinNote')}</p>`:''}<button class="btn full" id="signin">${t('joinBtn')}</button>${live?gBtn:''}</div>`;
+  } else if(intent){
+   const g = intent==='both'?['etiquette','launch']:intent==='start'?['launch']:['etiquette'];
+   const googled = live && WA.user;
+   html += `<div id="anext"><p class="agets">${t('youGet')}: ${g.map(k=>`<b class="${k==='launch'?'l':''}"><i aria-hidden="true">${HUBS[k].ic}</i>${t(k)}</b>`).join('')}</p><button class="btn full" data-act="sustart">${googled?t('continue'):t('contEmail')}</button>${live&&!googled?gBtn:''}</div>`;
+  }
+  html += foot;
+ }
+ $('#apanel').innerHTML = html;
 }
+/* Set the products a new account starts with */
+function setGoals(g){ suGoals = g; product = g.includes('launch') ? 'launch' : 'etiquette'; }
+const goalsFor = k => k==='both'?['etiquette','launch']:k==='start'||k==='launch'?['launch']:['etiquette'];
 
 /* ---------- onboarding ---------- */
 function paintOb(){
@@ -1816,20 +1827,47 @@ const tierCards = () => `<div class="tiers">${LTIERS.map(([k,n,pr,per,d,f])=>`<d
 const upsell = (k,what) => `<div class="card upsell"><span class="pic" aria-hidden="true">⛩</span><div class="grow"><b>${what} is part of Launch ${tierName(k)}</b><span>You are on Launch ${tierName(PLAN.launch)}.</span></div><button class="btn sm" data-act="plans">See Launch plans</button></div>`;
 const planChip = h => h==='launch' ? `<button class="planchip" data-act="plans"><span aria-hidden="true">⛩</span>Launch · ${tierName(PLAN.launch)}</button>` : `<button class="planchip" data-page="settings"><span aria-hidden="true">礼</span>Etiquette · ${SEATS} seats</button>`;
 const today = () => new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-let perms = {loc:null,mic:null,notif:null};
+let perms = {loc:null,notif:null};
+/* One line under each menu item, so people know what a section does before they open it */
+const NAVD = {
+ launchhome:['What to do next','Qué hacer ahora','次にやること','आगे क्या करना है'],
+ roadmap:['Every step, start to finish','Todos los pasos, de principio a fin','最初から最後までの全ステップ','शुरू से अंत तक हर कदम'],
+ experts:['Who to ask at each step','A quién consultar en cada paso','各ステップの相談先','हर कदम पर किससे पूछें'],
+ docs:['Your files in one place','Tus archivos en un solo lugar','書類をまとめて保管','आपकी फ़ाइलें एक जगह'],
+ cases:['Work an expert is doing for you','Trámites que un experto hace por ti','専門家に依頼中の手続き','विशेषज्ञ आपके लिए जो काम कर रहे हैं'],
+ concierge:['Ask anything, in any language','Pregunta lo que quieras','何でも質問できます','कुछ भी पूछें, किसी भी भाषा में'],
+ home:['How your team is doing','Cómo va tu equipo','チームの状況','आपकी टीम कैसी चल रही है'],
+ team:['Everyone and their progress','Cada persona y su progreso','メンバーと進捗','सभी लोग और उनकी प्रगति'],
+ plan:['Lessons each department must take','Lecciones obligatorias por área','部署ごとの必須レッスン','हर विभाग के ज़रूरी लेसन'],
+ library:['Short videos with a quick check','Videos cortos con una prueba','短い動画と確認クイズ','छोटे वीडियो और एक क्विज़'],
+ sim:['Practise a meeting with an AI partner','Practica una reunión con IA','AIと商談を練習','AI के साथ मीटिंग का अभ्यास'],
+ events:['Workshops, meetups and trips','Talleres, encuentros y viajes','ワークショップ・交流会・研修旅行','वर्कशॉप, मीटअप और ट्रिप'],
+ trips:['Team trips to learn the culture','Viajes para aprender la cultura','文化を学ぶチーム研修','संस्कृति सीखने के लिए टीम ट्रिप'],
+ teachers:['Business Japanese tutors','Profesores de japonés de negocios','ビジネス日本語の先生','बिज़नेस जापानी शिक्षक'],
+ progress:['What you have finished','Lo que ya terminaste','完了したレッスン','आपने क्या पूरा किया'],
+ myteam:['Your department’s progress','El progreso de tu área','部署の進捗','आपके विभाग की प्रगति']
+};
+const NAVDW = {home:['Your next lesson','Tu próxima lección','次のレッスン','आपका अगला लेसन']};
+const navDesc = id => { const r=(role!=='manager'&&NAVDW[id])||NAVD[id]; return r ? (r[LANGS.findIndex(l=>l[0]===lang)]||r[0]) : ''; };
 function nav(){
  const hub = role==='manager' ? (product||'etiquette') : null, prod = !!hub;
  const list = role==='manager' ? HUBS[hub].pages : (NAV[role]||NAV.worker);
  const cur = id => page===id||(page==='video'&&id==='library')||(page==='expert'&&id==='experts')||(page==='guide'&&id==='experts');
  const lbl = k => ({overview:'Overview',library:'Lessons',plan:'Learning plan',dash:'Home'}[k]||t(k));
- const btn = ([id,ic,k]) => `<button class="nav" data-page="${id}" ${cur(id)?'aria-current="page"':''}>${navIco(id,ic)}<span>${lbl(k)}</span></button>`;
+ const btn = ([id,ic,k]) => `<button class="nav nav2l" data-page="${id}" ${cur(id)?'aria-current="page"':''}>${navIco(id,ic)}<span class="nt"><span>${lbl(k)}</span>${navDesc(id)?`<small>${esc(navDesc(id))}</small>`:''}</span></button>`;
  $('#app').classList.toggle('noside', !list.length);
  $('#side').innerHTML = list.length ? `${prod?`<div class="prodname"><span class="prodic" aria-hidden="true">${HUBS[hub].ic}</span><div><b>${t(hub)}</b><span>${HUBS[hub].d}</span></div></div>`:`<div class="prodname"><span class="prodic" aria-hidden="true">礼</span><div><b>${esc(TEAM[meIdx()].n.split(' ')[0])}’s learning</b><span>${dname(TEAM[meIdx()].d)} · ${esc(CO.short||CO.name)}</span></div></div>`}<div class="navlist">${list.map(btn).join('')}</div>` : '';
  const mbtn = ([id,ic,k]) => `<button class="nav" data-page="${id}" ${cur(id)?'aria-current="page"':''}>${navIco(id,ic)}<span>${k==='plan'?'Plan':lbl(k)}</span></button>`;
  const mob = list.length>5 ? [...list.slice(0,4).map(mbtn), `<button class="nav" data-act="more" ${list.slice(4).some(x=>cur(x[0]))?'aria-current="page"':''}>${navIco('more','⋯')}<span>More</span></button>`] : list.map(mbtn);
+ /* Accounts with both products switch between them here */
+ const both = role==='manager' && CO.goals.includes('etiquette') && CO.goals.includes('launch');
+ const seg = both ? `<div class="hubseg" role="group" aria-label="Product">${['etiquette','launch'].map(k=>`<button data-hub="${k}" aria-pressed="${product===k}"><span aria-hidden="true">${HUBS[k].ic}</span>${t(k)}</button>`).join('')}</div>` : '';
+ if(both) $('#side').insertAdjacentHTML('afterbegin', seg);
  $('#mhub').innerHTML = '';
  $('#tabbar').innerHTML = `<span class="tabpill" aria-hidden="true"></span>`+mob.join(''); placePill();
- $('#crumb').innerHTML = '';
+ /* A Back button on every page except the product's home, so nobody gets lost */
+ $('#crumb').innerHTML = page!==homePage()&&page!=='hub' ? `<button class="backbtn" data-act="back" aria-label="${esc(t('back'))}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>${esc(t('back'))}</span></button>` : '';
+ if(both){ const o=product==='launch'?'etiquette':'launch'; $('#crumb').insertAdjacentHTML('beforeend', `<button class="hubsw" data-hub="${o}" aria-label="Switch to ${esc(t(o))}"><span aria-hidden="true">${HUBS[o].ic}</span>${esc(t(o))}<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg></button>`); }
  if(page==='settings') $('#gearbtn').setAttribute('aria-current','page'); else $('#gearbtn').removeAttribute('aria-current');
  $('#mlang').value = lang;
 }
@@ -1846,7 +1884,6 @@ const howKey = () => role!=='manager' ? 'worker' : (product||'etiquette');
 const howCard = k => howSeen[k] ? '' : `<div class="howcard"><div class="howh"><b>${HOWTO[k][0]}</b><button class="btn sm" data-act="howok" data-k="${k}">Got it</button></div><ol>${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>`;
 const PERMS = [
  ['loc','⌖','permLoc','permLocD'],
- ['mic','🎙','permMic','permMicD'],
  ['notif','🔔','permNotif','permNotifD']
 ];
 function paintPerm(){
@@ -2340,7 +2377,7 @@ const views = {
    <div class="chat simchat"><div class="msgs" id="smsgs">${sim.msgs.map(simBub).join('')}</div>
    <div class="sugg" aria-label="Actions">${[['Bow','*bows*'],['Offer my card','*offers my business card with both hands*'],['Take their card','*receives the card with both hands and reads it*'],['Wait in silence','*waits in silence*']].map(([l,a])=>`<button class="chip" data-act="simact" data-a="${esc(a)}">${l}</button>`).join('')}</div>
    ${micBar()}
-   <form class="compose" id="sform"><input id="sin" maxlength="1000" autocomplete="off" placeholder="Say or type your answer…" aria-label="Your answer">${micBtn('sim')}<button class="btn" type="submit" ${sim.busy?'disabled':''}>Send</button></form></div>
+   <form class="compose" id="sform"><input id="sin" maxlength="1000" autocomplete="off" placeholder="Type your answer…" aria-label="Your answer">${micBtn('sim')}<button class="btn" type="submit" ${sim.busy?'disabled':''}>Send</button></form></div>
    <div class="simopts">${SR?`<div class="seg2" role="group" aria-label="Language you speak"><button data-act="simja" data-v="0" aria-pressed="${!simJa}">I speak English</button><button data-act="simja" data-v="1" aria-pressed="${simJa}">日本語で話す</button></div>`:''}<p class="note" style="margin:0">Write actions between asterisks, like *bow*.</p></div>
    ${micHint('sim')}`;
   }
@@ -2369,13 +2406,13 @@ const views = {
   ${SIMS.length?`<h3 class="sech">Your past meetings</h3><div class="card"><div class="list">${SIMS.map((s,i)=>`<button class="li rq" data-act="simold" data-i="${i}"><span class="pic" aria-hidden="true">${SIMENV[s.d][4]}</span><span class="grow"><b>${esc(SIMENV[s.d][0])}</b><span>${new Date(s.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></span><span class="tag ${s.score>=QPASS?'t-ok':'t-amb'}">${s.score}/100</span></button>`).join('')}</div></div>`:''}`;
  },
  cases(){
-  return `<div class="head"><div><h1>${t('cases')}</h1><p>Every professional, document, fee and deadline in one place.</p></div><button class="btn" data-page="experts">Start a new case</button></div>
+  return `<div class="head"><div><h1>${t('cases')}</h1><p>Work you have handed to an expert, such as registering your company. See who is doing it, what happens next, the fee and the deadline.</p></div><button class="btn" data-page="experts">New request</button></div>
   <div class="grid g2">${CASES.map(c=>{const e=exp(c.pro);return `<div class="card case"><div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:var(--fs-lg)">${esc(c.title)}</b><span class="tag ${c.tag}">${esc(c.status)}</span></div>
    <button class="btn txt sm" data-exp="${e.id}" style="justify-content:flex-start;padding:0">${esc(e.n)} · ${PROS[e.t][0]}</button>
    <div class="sum" style="margin:0"><dl><dt>Next</dt><dd>${esc(c.next)}</dd><dt>Due</dt><dd>${esc(c.due)}</dd><dt>Fee</dt><dd>${esc(c.fee)}</dd></dl></div>
    <div class="tl">${c.log.map(l=>`<div><time>${esc(l[0])}</time>${esc(l[1])}</div>`).join('')}</div>
    <div class="badges"><button class="btn sec sm" data-act="askc" data-q="${esc('Write a short follow-up email in Japanese and English to '+e.n+' about: '+c.next)}">Draft follow-up</button></div></div>`;}).join('')}</div>
-  <p class="note">Sample cases for the prototype.</p>`;
+  <p class="note">Sample requests for the prototype.</p>`;
  },
 
  docs(){
@@ -2575,7 +2612,8 @@ function paintChat(){
 /* ---------- Voice: talk instead of typing (concierge and simulation) ----------
    The microphone is only on while the mic button is red. The browser turns speech into text
    (Chrome uses Google's speech service, Safari uses Apple's); only the text reaches WaWay. No audio is recorded or kept. */
-const SR = window.SpeechRecognition||window.webkitSpeechRecognition;
+/* Microphone input is switched off: people are wary of apps that listen, so everything is typed. */
+const SR = null;
 const VOICE = {rec:null,on:null,said:false,muted:false};
 try{ VOICE.muted = localStorage.getItem('wa_mute')==='1'; }catch(e){}
 const micOK = () => { try{ return localStorage.getItem('wa_micok')==='1'; }catch(e){ return false; } };
@@ -2862,29 +2900,28 @@ async function loadCalendar(){
 }
 async function afterAuth(p, chosen){
  if(!p) return;
+ /* Nobody picks a role to sign in: WaWay opens the screen that belongs to the account */
  const it=WA.intent();
- const picked = chosen || it.role || '';
- const actual = p.kind==='owner' ? 'manager' : p.kind==='lead' ? 'lead' : p.kind==='new' ? '' : 'worker';
- if(picked && actual && picked!==actual){
-  const nm = {manager:'Manager',lead:'Department lead',worker:'Team member'};
-  toast(`${WA.user.email} is a ${nm[actual]} account. Choose ${nm[actual]} to sign in.`);
-  await WA.signOut(); role=picked; stage='login'; render(); return;
- } if(it.product){ product=it.product; try{sessionStorage.setItem('wa_product',product);}catch(e){} } else { try{ product=product||sessionStorage.getItem('wa_product')||''; }catch(e){} } if(!product) product='etiquette';
+ const joining = chosen==='join' || it.role==='worker' || it.role==='lead';
+ const want = it.product||'';
  const meta=(WA.user&&WA.user.user_metadata)||{};
  if(p.kind==='new'){
-  if((it.role||role)==='worker'||(it.role||role)==='lead'){ toast('No invite found for '+WA.user.email+'. Ask your manager to invite this email.'); await WA.signOut(); stage='login'; render(); return; }
-  role='manager'; auth='signup'; suInit(); su.email=WA.user.email||''; su.me=meta.full_name||meta.name||''; su.pw='(google)'; stage='signup'; render(); toast(product==='launch'?'Welcome! A few questions to build your roadmap.':'Welcome! Set up your company workspace.'); return;
+  if(joining){ toast('No invite found for '+WA.user.email+'. Ask your manager to invite this email.'); await WA.signOut(); stage='login'; auth='signup'; intent='join'; render(); return; }
+  if(!want){ /* signed in with Google but has no workspace yet: ask what brings them to Japan first */
+   stage='login'; auth='signup'; intent=null; render(); const el=$('#iauth'); if(el) el.scrollIntoView({block:'start'}); toast('Welcome! Tell us what brings you to Japan to set up your account.'); return; }
+  role='manager'; setGoals(goalsFor(want)); suInit(); su.email=WA.user.email||''; su.me=meta.full_name||meta.name||''; su.pw='(google)'; stage='signup'; render(); toast(product==='launch'&&!suBoth()?'Welcome! A few questions to build your roadmap.':'Welcome! Set up your company workspace.'); return;
  }
  const c=p.company||{};
  Object.assign(CO,{name:c.name||CO.name,short:c.name||CO.short,form:c.form||CO.form,stage:c.stage||CO.stage,industry:c.industry||CO.industry,area:c.area||CO.area,size:c.size||CO.size});
  if(c.departments&&c.departments.length) CO.depts=c.departments; if(c.goals&&c.goals.length) CO.goals=c.goals; week1On=c.week1_on!==false; inOrder=c.in_order===true; if(c.profile&&typeof c.profile==='object') PROFILE={mission:c.profile.mission||'',values:Array.isArray(c.profile.values)?c.profile.values:[],welcome:c.profile.welcome||'',videos:Array.isArray(c.profile.videos)?c.profile.videos:[],simfocus:(c.profile.simfocus&&typeof c.profile.simfocus==='object'&&!Array.isArray(c.profile.simfocus))?c.profile.simfocus:{}};
  if(c.goals&&c.goals.length){
-  const want=it.product||'';
-  if(want&&p.kind==='owner'&&!c.goals.includes(want)){ CO.goals=[...c.goals,want]; WA.updateCompany({goals:CO.goals}).catch(e=>toast(e.message)); product=want; }
-  else if(want&&c.goals.includes(want)&&(p.kind==='owner'||want==='etiquette')) product=want;
-  else product = c.goals.includes('launch')&&!c.goals.includes('etiquette') ? 'launch' : 'etiquette';
+  const add = p.kind==='owner'&&want ? goalsFor(want).filter(g=>!c.goals.includes(g)) : [];
+  if(add.length){ CO.goals=[...c.goals,...add]; WA.updateCompany({goals:CO.goals}).catch(e=>toast(e.message)); }
+  let last=''; try{ last=sessionStorage.getItem('wa_product')||''; }catch(e){}
+  const pref = want&&want!=='both' ? want : last;
+  product = p.kind==='owner'&&pref&&CO.goals.includes(pref) ? pref : CO.goals.includes('etiquette')&&p.kind!=='owner' ? 'etiquette' : CO.goals.includes('launch')&&!CO.goals.includes('etiquette') ? 'launch' : 'etiquette';
   try{sessionStorage.setItem('wa_product',product);}catch(e){}
- }
+ } else product = product||'etiquette';
  if(c.biz){ applyBiz(c.biz); }
  if(c.launch_done){ ROAD.forEach((r,i)=>launch[i]=c.launch_done[r.t]?1:0); }
  const req=await WA.loadRequired(); if(req){ Object.keys(REQ).forEach(k=>REQ[k]=new Set()); Object.entries(req).forEach(([d,ids])=>REQ[d]=new Set(ids)); }
@@ -2912,7 +2949,7 @@ async function finishSignup(){
  try{
   if(!WA.user) await WA.signUpEmail(su.email.trim(), su.pw||'', su.me.trim());
   TEAM.length=0; Object.keys(FILES).forEach(k=>delete FILES[k]); watched.clear();
-  suFinish(); CO.launch_done = product==='launch' ? doneMap() : {};
+  suFinish(); CO.launch_done = suGoals.includes('launch') ? doneMap() : {};
   await WA.saveCompany(CO, invites.filter(v=>v.n.trim()&&v.e.trim()), {name:su.me.trim(), email:WA.user.email||su.email.trim()});
   await WA.saveRequired(REQ);
   TEAM.length=0; mapTeam(await WA.loadTeam()).forEach(m=>TEAM.push(m));
@@ -3159,7 +3196,11 @@ function animateView(){
 const scrollMem = {}, navStack = [];
 function startNav(){ navStack.length=0; navStack.push(page); try{ history.replaceState({p:page,i:1},''); }catch(e){} }
 const GONE = {talent:'launchhome',intros:'launchhome'};
-function go(p){ if(GONE[p]) p=GONE[p]; if(p!=='plan') planDept=null; if(p!==page){ if(VM.open) vmClose(); micStop(); if('speechSynthesis' in window) speechSynthesis.cancel(); }
+/* Going to a page of the other product switches the menu to that product */
+function syncHub(p){ const h=PAGEHUB[p]; if(role==='manager'&&h&&h!==product&&CO.goals.includes(h)) product=h; }
+const PARENT = {video:'library',expert:'experts',guide:'experts',office:'roadmap'};
+function goBack(){ if(navStack.length>1){ history.back(); return; } go(PARENT[page]||homePage()); }
+function go(p){ if(GONE[p]) p=GONE[p]; syncHub(p); if(p!=='plan') planDept=null; if(p!==page){ if(VM.open) vmClose(); micStop(); if('speechSynthesis' in window) speechSynthesis.cancel(); }
  if(stage!=='app'){ page=p; render(); window.scrollTo(0,0); return; }
  if(navStack.length>1 && navStack[navStack.length-2]===p){ history.back(); return; }
  scrollMem[page]=window.scrollY; page=p; navStack.push(p);
@@ -3169,7 +3210,7 @@ function go(p){ if(GONE[p]) p=GONE[p]; if(p!=='plan') planDept=null; if(p!==page
 window.addEventListener('popstate', e=>{
  if($('#modal').classList.contains('on')){ closeModal(); try{ history.pushState({p:page,i:navStack.length},''); }catch(x){} return; }
  const st=e.state; if(stage!=='app'||!st||!st.p||!views[st.p]) return;
- scrollMem[page]=window.scrollY; navStack.length=Math.max(0,st.i-1); navStack.push(st.p); page=st.p;
+ scrollMem[page]=window.scrollY; navStack.length=Math.max(0,st.i-1); navStack.push(st.p); page=st.p; syncHub(page);
  render(); window.scrollTo(0, scrollMem[page]||0);
 });
 
@@ -3277,24 +3318,20 @@ document.addEventListener('click', e=>{
  if(d.tgrp){ document.querySelectorAll('#mbox [data-tgrp]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
  if(d.trip!==undefined){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'); return; }
  if(d.req){ const [dd,id,v]=d.req.split('|'); if(v==='1') REQ[dd].add(id); else REQ[dd].delete(id); if(LIVE()) WA.saveRequired(REQ).catch(e=>toast(e.message)); render(); return; }
- if(d.hub){ const h=HUBS[d.hub]; go(h.pages[0][0]); return; }
+ if(d.hub){ const h=HUBS[d.hub]; if(d.hub!=='network'){ product=d.hub; try{sessionStorage.setItem('wa_product',product);}catch(e){} } go(h.pages[0][0]); return; }
  if(d.perm&&d.v==='1'&&window.WA&&WA.askPermission){ const k=d.perm; WA.askPermission(k).then(ok=>{ perms[k]=ok; if(k==='mic'&&ok){ try{ localStorage.setItem('wa_micok','1'); }catch(x){} } toast(t(PERMS.find(p=>p[0]===k)[2])+': '+(ok?t('allowed'):(k==='notif'&&!('Notification' in window)?'not supported here (on iPhone, add WaWay to your Home Screen first)':t('off')))); if(stage==='app') render(); else paintPerm(); }); return; }
  if(d.perm){ perms[d.perm]= d.v===''?null:d.v==='1'; if(d.v==='1') toast(t(PERMS.find(p=>p[0]===d.perm)[2])+': '+t('allowed')+' (demo)'); paintPerm(); return; }
  if(d.exp){ expId=d.exp; bookSlot=null; go('expert'); return; }
  if(d.ptype){ expT=d.ptype; render(); return; }
  if(d.mode){ bookMode=d.mode; render(); return; }
  if(d.bslot){ bookSlot=d.bslot; render(); return; }
- if(d.ilang){ lang=d.ilang; langPicked=true; render(); const el=$('#iprod'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
- if(d.iint){ intent=d.iint; render(); const el=$('#iprodwrap'); if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})); return; }
- if(d.iprod){ product=d.iprod; if(product==='launch'){ role='manager'; rolePicked=true; auth='signup'; } else { rolePicked=false; auth='login'; } render(); const el=$('#ilogin'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
- if(d.lang){ lang=d.lang; render(); return; }
- if(d.auth){ if(role!=='manager'&&window.WA&&WA.on){ memNew=d.auth==='signup'; paintLogin(); $('#pw0').value=''; return; } auth=d.auth; paintLogin(); return; }
- if(d.role){ const first=!rolePicked; role=d.role; rolePicked=true; paintLogin(); if(!(window.WA&&WA.on)) $('#em').value = role==='manager'?CO.email:TEAM[meIdx()].e; if(first){ const ab=$('#authbox'); requestAnimationFrame(()=>ab.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})); } return; }
+ if(d.ilang){ lang=d.ilang; langPicked=true; saveLang(); render(); const el=$('#iauth'); el.classList.remove('in'); requestAnimationFrame(()=>{ el.classList.add('in'); el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); }); return; }
+ if(d.iint){ intent=d.iint; paintLogin(); const el=$('#anext'); if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})); return; }
+ if(d.auth){ auth=d.auth; if(auth==='login') intent=null; paintLogin(); return; }
+ if(b.id==='gsignin'){ WA.signInGoogle(auth==='signup'&&intent ? {auth:'signup', role:intent==='join'?'worker':'manager', product:intent==='join'?'':intent==='both'?'both':goalsFor(intent)[0]} : {auth:'login'}); return; }
+ if(b.id==='signin'&&window.WA&&WA.on){ const em=$('#em').value.trim(), pw=$('#pw0').value, join=auth==='signup'&&intent==='join'; if(!em||!pw){ toast('Enter your email and password'); return; } if(join&&!EMAIL_OK(em)){ toast('Enter a valid email, with no spaces.'); return; } if(join&&pw.length<8){ toast('Choose a password of at least 8 characters'); return; } b.disabled=true; (join?WA.joinEmail(em,pw).catch(e=>{ if(/already registered|already been registered/i.test(e.message||'')){ auth='login'; intent=null; paintLogin(); $('#em').value=em; throw new Error('This email already has an account. Log in with your password.'); } throw e; }):WA.signInEmail(em,pw)).then(p=>afterAuth(p, join?'join':'login')).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
+ if(b.id==='signin'){ const em=($('#em')||{value:''}).value.trim(); const mi=TEAM.findIndex(m=>m.e===em); if(auth==='signup'&&intent==='join'||mi>=0){ role='worker'; stage='onboard'; obStep=-1; } else { role='manager'; product=product||'etiquette'; stage='perm'; } render(); window.scrollTo(0,0); return; }
  if(b.id==='homebtn'){ go(homePage()); return; }
- if(b.id==='memfirst'){ memNew=!memNew; paintLogin(); $('#pw0').value=''; $('#pw0').focus(); return; }
- if(b.id==='gsignin'){ WA.signInGoogle({role, auth, product}); return; }
- if(b.id==='signin'&&window.WA&&WA.on&&!(role==='manager'&&auth==='signup')){ const em=$('#em').value.trim(), pw=$('#pw0').value; if(!em||!pw){ toast('Enter your email and password'); return; } if(memNew&&role!=='manager'&&pw.length<8){ toast('Choose a password of at least 8 characters'); return; } b.disabled=true; (memNew&&role!=='manager'?WA.joinEmail(em,pw):WA.signInEmail(em,pw).catch(e=>{ if(role!=='manager'&&/invalid login/i.test(e.message||'')){ memNew=true; paintLogin(); throw new Error('No account with that password yet. First time? Choose a password and press Create my account.'); } throw e; })).then(p=>afterAuth(p,role)).catch(e=>toast(e.message||String(e))).finally(()=>b.disabled=false); return; }
- if(b.id==='signin'){ if(role==='worker'){ stage='onboard'; obStep=-1; } else if(auth==='signup'){ suInit(); stage='signup'; } else { stage='perm'; } render(); window.scrollTo(0,0); return; }
  if(d.pick!==undefined){ const x=Q[obStep], v=+d.pick; if(x.type==='many'){ const a=ans[x.id]||[]; ans[x.id]=a.includes(v)?a.filter(y=>y!==v):[...a,v]; } else ans[x.id]=v; paintOb(); return; }
  if(d.ob){ if(d.ob==='next'||d.ob==='skip'){ if(d.ob==='skip') delete ans[Q[obStep].id]; obStep++; } if(d.ob==='back') obStep = obStep<=0?-1:obStep-1; if(d.ob==='enter'){ justSignedUp=true; if(LIVE()) WA.saveOnboarding(ans).catch(e=>toast(e.message)); stage='perm'; render(); window.scrollTo(0,0); return; } if(obStep===-1&&d.ob==='back'){ stage='login'; render(); return; } paintOb(); window.scrollTo(0,0); return; }
  if(d.cal&&window.WA&&WA.on){ if(d.cal!=='google'){ toast('Outlook and Apple Calendar are coming soon. Use Google for now.'); return; } if(WA.googleToken()){ loadCalendar().then(()=>{ loadSlots(); paintOb(); }); } else WA.signInGoogle({role, auth:'login'}); return; }
@@ -3360,7 +3397,8 @@ document.addEventListener('click', e=>{
    if(role==='manager'&&product==='launch'&&perms.loc&&!window._near){ window._near=1; setTimeout(()=>{ if(stage==='app'&&tourI<0&&!$('#modal').classList.contains('on')) arriveModal(0,true); },1500); }
    break;
   case 'sunext': if(suFlow()[suStep]==='acct'&&!acctOk()){ toast(acctWhy()); break; } if(suStep<suFlow().length-1){ suStep++; paintSignup(); window.scrollTo(0,0); } else { finishSignup(); } break;
-  case 'suback': if(suStep>0){ suStep--; paintSignup(); } else { stage='login'; render(); } break;
+  case 'suback': if(suStep>0){ suStep--; paintSignup(); } else { stage='login'; auth='signup'; render(); const el=$('#iauth'); if(el) el.scrollIntoView({block:'start'}); } break;
+  case 'sustart': { role='manager'; setGoals(goalsFor(intent)); const g=!!(window.WA&&WA.on&&WA.user); suInit(); if(g){ const meta=WA.user.user_metadata||{}; su.email=WA.user.email||''; su.me=meta.full_name||meta.name||''; su.pw='(google)'; } stage='signup'; render(); window.scrollTo(0,0); break; }
   case 'invadd': invites.push({n:'',e:'',d:su.depts[0]||'sales',r:'Member'}); paintSignup(); break;
   case 'tchreq': { const x=TEACHERS[+d.i]; openModal(`<h2 style="font-size:var(--fs-xl)">Trial lesson with ${esc(x.n)}</h2><p class="note" style="text-align:left;margin:4px 0 12px">${esc(x.focus)} · ¥${x.price.toLocaleString('en')} / 50 min, paid to the teacher</p><label>Who is it for?</label><div class="opts" style="margin-top:6px">${TEAM.map((m,k)=>`<button class="opt multi" data-trip="${k}" aria-pressed="false">${esc(m.n)} · ${dname(m.d)}</button>`).join('')}</div><label class="fl" for="tchnote">Anything the teacher should know?</label><textarea class="inp" id="tchnote" rows="2" maxlength="300" placeholder="For example: weekday mornings, focus on client calls"></textarea><div class="row"><button class="btn sec" data-act="close">Cancel</button><button class="btn" data-act="tchok" data-i="${d.i}">Send request</button></div>`); break; }
   case 'tchok': { const who=[...document.querySelectorAll('#mbox [data-trip][aria-pressed=true]')]; if(!who.length){ toast('Choose at least one person'); break; } closeModal(); toast(`Request saved for ${TEACHERS[+d.i].n}. In this prototype the teacher is not contacted yet.`); break; }
@@ -3369,10 +3407,10 @@ document.addEventListener('click', e=>{
   case 'inviteSave': { const n=$('#in_n').value.trim(), e=$('#in_e').value.trim(), dd=$('#in_d').value; if(!n||!/\S+@\S+\.\S+/.test(e)){ toast('Enter a name and a valid email'); break; } if(TEAM.some(x=>x.e.toLowerCase()===e.toLowerCase())){ toast('That email is already on your team'); break; } busy(b, WA.addMember({n,e,d:dd})).then(m=>{ TEAM.push({id:m.id,n,r:dname(dd),e,d:dd,p:0,last:'Invite sent',s:'invited',sum:['Not answered yet','—','—']}); closeModal(); toast('Invite saved. Share the app link with '+e); render(); }).catch(x=>toast(x.message)); break; }
   case 'nearme': WA.locateMe().then(()=>{ toast('Sorted by distance from you'); render(); }).catch(e=>toast(e.message)); break;
   case 'clearf': catF='all'; lvlF='all'; depF='all'; q=''; render(); break;
-  case 'changelang': $('#ilang').scrollIntoView({behavior:'smooth',block:'start'}); break;
+  case 'changelang': langPicked=false; render(); $('#ilang').scrollIntoView({behavior:'smooth',block:'start'}); break;
   case 'howok': howSeen[d.k]=1; render(); break;
   case 'howto': { const k=howKey(); openModal(`<h2 style="margin:0 0 12px">${HOWTO[k][0]}</h2><ol class="howlist">${HOWTO[k][1].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><button class="btn sec full" data-tour="replay" style="margin-bottom:8px">Take the app tour again</button><button class="btn full" data-act="close">Got it</button>`); break; }
-  case 'more': { const l=HUBS[product].pages.slice(4); openModal(`<h2 style="margin:0 0 12px">More in ${t(product)}</h2>${l.map(([id,ic,k])=>`<button class="morei" data-page="${id}">${navIco(id,ic)}${t(k)}</button>`).join('')}`); break; }
+  case 'more': { const l=HUBS[product].pages.slice(4); openModal(`<h2 style="margin:0 0 12px">More in ${t(product)}</h2>${l.map(([id,ic,k])=>`<button class="morei" data-page="${id}">${navIco(id,ic)}<span class="nt"><span>${t(k)}</span>${navDesc(id)?`<small>${esc(navDesc(id))}</small>`:''}</span></button>`).join('')}`); break; }
   case 'seatplus': SEATS++; render(); break;
   case 'seatminus': if(SEATS>TEAM.length){ SEATS--; render(); } else toast('Remove an employee first: all seats are in use'); break;
   case 'holall': openModal(`<h2 style="margin:0 0 4px">Japanese holidays and office closures</h2><p class="note" style="margin:0 0 12px">Public offices, the Legal Affairs Bureau, immigration and banks are closed on these days and at weekends.</p><div class="card" style="padding:4px 16px">${upcomingHol(40).map(holRow).join('')}</div>${holSrc()}`); break;
@@ -3393,10 +3431,11 @@ document.addEventListener('click', e=>{
   case 'gotodocs': closeModal(); go('docs'); break;
   case 'docdel': if(LIVE()) WA.deleteDoc(d.id).catch(e=>toast(e.message)); delete FILES[d.id]; toast('Removed'); render(); break;
   case 'mclose': closeModal(); break;
-  case 'mic': micStart(d.w); break;
+  case 'mic': break;
   case 'micwhy': micWhy(VOICE.on?'':d.w); break;
   case 'micok': { try{ localStorage.setItem('wa_micok','1'); }catch(x){} perms.mic=true; closeModal(); if(d.w==='simvoice') vmOpen(); else micStart(d.w); break; }
-  case 'vopen': vmOpen(); break;
+  case 'vopen': break;
+  case 'back': goBack(); break;
   case 'vorb': case 'vtalk': vmTap(); break;
   case 'vtype': vmClose(); setTimeout(()=>{ const i=$('#sin'); if(i) i.focus(); },50); break;
   case 'vend': if(sim&&!sim.busy) simEnd(false); else toast('Wait for the answer, then end the meeting.'); break;
@@ -3436,7 +3475,7 @@ document.addEventListener('change', e=>{
  if(x.id==='dep'){ depF=x.value; render(); }
  if(x.id==='elang'){ expLang=x.value; render(); }
  if(x.id==='eff'){ expFF=x.checked; render(); }
- if(x.id==='mlang'||x.dataset.langsel!==undefined){ lang=x.value; render(); }
+ if(x.id==='mlang'||x.dataset.langsel!==undefined){ lang=x.value; saveLang(); render(); }
  if(x.dataset.doc&&x.files&&x.files[0]){ const id=x.dataset.doc, f=x.files[0]; if(LIVE()){ toast('Uploading…'); WA.uploadDoc(id,f).then(r=>{ FILES[id]=r; toast('Uploaded: '+f.name); render(); }).catch(e=>toast(e.message)); return; } FILES[id]={name:f.name,date:'Today'}; toast('Uploaded: '+f.name); render(); return; }
  if(x.id==='inord'){ inOrder=x.checked; if(LIVE()) WA.updateCompany({in_order:inOrder}).catch(e=>toast(e.message)); toast(inOrder?'Lessons now unlock in order for your team':'Your team can open any lesson again'); render(); return; }
  if(x.id==='wk1'){ week1On=x.checked; if(LIVE()) WA.updateCompany({week1_on:week1On}).catch(e=>toast(e.message)); toast(week1On?'Week 1 path will be assigned to every new hire':'Week 1 path turned off'); render(); return; }
