@@ -515,7 +515,7 @@ details.st.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .tier .price small{font-size:var(--fs-sm);font-weight:600;color:var(--soft);letter-spacing:0;white-space:nowrap}
 .tier p{margin:0;color:var(--soft);font-size:var(--fs-sm);line-height:1.45}
 .tier hr{border:0;border-top:1px solid var(--line);margin:6px 0 2px;width:100%}
-.tier ul{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:10px;flex:1;font-size:var(--fs-sm);line-height:1.4}
+.tier ul{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:10px;flex:1;align-content:start;font-size:var(--fs-sm);line-height:1.4}
 .tier li{display:flex;gap:10px;align-items:flex-start}
 .tier li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--okPale);color:var(--okText);display:grid;place-items:center;font-size:var(--fs-xs);font-weight:900;margin-top:1px}
 .tier .ribbon{position:absolute;top:-13px;left:22px;background:var(--shu);color:#fff;font-size:var(--fs-xs);font-weight:800;padding:5px 12px;border-radius:999px}
@@ -1848,17 +1848,17 @@ const homePage = () => role!=='manager' ? 'home' : product==='launch' ? 'launchh
 const INTROS = [];
 let SEATS = 10; const PRICE = 14800;
 const yen = n => '¥'+n.toLocaleString('en-US');
-/* Two products, billed separately: Etiquette (per seat, yearly) and Launch (Free / Pro / Complete) */
+/* Two products, billed separately: Etiquette (per seat, yearly) and Launch (Free, Pro monthly or Pro yearly) */
 const LTIERS = [
- ['free','Free',0,'','Your general roadmap and document checklist',['General roadmap for every business','Document checklist and uploads','Holiday and office-closure calendar','Directory of professionals and free public centres']],
- ['pro','Pro',4980,'/ month','Roadmap tailored to your business, with the AI concierge',['Everything in Free','Licence steps for your type of business','AI concierge in any language','Appointment planner with closed-day warnings']],
- ['complete','Complete',98000,'one-time','Pro, plus verified professionals and a human check',['Everything in Pro for 12 months','Professionals recommended for your business','Human review of your documents before each appointment','Priority support in English and Spanish']]
-];
+ ['free','Free',0,'','Your general roadmap and document checklist',['General roadmap for every business','Document checklist and uploads','Holiday and office-closure calendar','Directory of professionals and free public centres'],''],
+ ['pro','Pro',4980,'/ month','Your roadmap for your type of business, with the AI concierge. Cancel any time.',['Everything in Free','Licence steps for your type of business','AI concierge in any language','Experts matched to your next steps','Appointment planner with closed-day warnings'],'Most popular'],
+ ['proyear','Pro yearly',49800,'/ year','Pro for 12 months with 2 months free. Most founders need 9 to 12 months to open.',['Everything in Pro for 12 months','¥4,150 a month instead of ¥4,980','One payment, no monthly bills while you set up'],'2 months free']
+]
 const PLAN = {launch:'pro'};
 const tierIx = k => LTIERS.findIndex(x=>x[0]===k);
 const hasL = k => tierIx(PLAN.launch)>=tierIx(k);
 const tierName = k => LTIERS[tierIx(k)][1];
-const tierCards = () => `<div class="tiers">${LTIERS.map(([k,n,pr,per,d,f])=>`<div class="tier ${PLAN.launch===k?'cur':''} ${k==='pro'?'pop':''}">${k==='pro'?'<span class="ribbon">Most popular</span>':''}<span class="tname">${n}</span><div class="price">${pr?yen(pr):'¥0'}<small>${per||'free forever'}</small></div><p>${d}</p><hr><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${PLAN.launch===k?'<span class="tcur">✓ Your current plan</span>':`<button class="btn tcta ${k==='pro'?'':'sec'}" data-ltier="${k}">${tierIx(k)>tierIx(PLAN.launch)?'Upgrade to':'Switch to'} ${n}</button>`}</div>`).join('')}</div>`;
+const tierCards = () => `<div class="tiers">${LTIERS.map(([k,n,pr,per,d,f,rib])=>`<div class="tier ${PLAN.launch===k?'cur':''} ${rib?'pop':''}">${rib?`<span class="ribbon">${rib}</span>`:''}<span class="tname">${n}</span><div class="price">${pr?yen(pr):'¥0'}<small>${per||'free forever'}</small></div><p>${d}</p><hr><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${PLAN.launch===k?'<span class="tcur">✓ Your current plan</span>':`<button class="btn tcta ${k==='pro'?'':'sec'}" data-ltier="${k}">${tierIx(k)>tierIx(PLAN.launch)?'Upgrade to':'Switch to'} ${n}</button>`}</div>`).join('')}</div>`;
 const upsell = (k,what) => `<div class="card upsell"><span class="pic" aria-hidden="true">⛩</span><div class="grow"><b>${what} is part of Launch ${tierName(k)}</b><span>You are on Launch ${tierName(PLAN.launch)}.</span></div><button class="btn sm" data-act="plans">See Launch plans</button></div>`;
 const planChip = h => h==='launch' ? `<button class="planchip" data-act="plans"><span aria-hidden="true">⛩</span>Launch · ${tierName(PLAN.launch)}</button>` : `<button class="planchip" data-page="settings"><span aria-hidden="true">礼</span>Etiquette · ${SEATS} seats</button>`;
 const today = () => new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -2342,7 +2342,7 @@ const views = {
  experts(){
   const list=EXPERTS.filter(e=>(expT==='all'||e.t===expT)&&(expLang==='all'||e.langs.includes(expLang))&&(!expFF||e.ff)&&matchQ(normQ(e.n+' '+e.area+' '+e.svc.join(' ')+' '+(e.addr||'')+' '+PROS[e.t][0]+' '+PROS[e.t][1]+' '+({gyo:'gyoseishoshi gyouseishoshi ぎょうせいしょし',shiho:'shihoshoshi shihou shoshi しほうしょし',zei:'zeirishi ぜいりし',sha:'sharoushi sharoshi しゃろうし',ben:'bengoshi べんごし',pub:'koteki madoguchi'}[e.t]||'')), expQ));
   if(window.WA&&WA.me) list.sort((a,b)=>(WA.km(a.id)??1e9)-(WA.km(b.id)??1e9));
-  const recBlock=(()=>{ if(!hasL('complete')) return `<div class="card upsell"><span class="pic">${navIco('experts','')}</span><div class="grow"><b>Get experts matched to your business</b><span>Included in Launch Complete.</span></div><button class="btn sm" data-act="plans">See plans</button></div>`;
+  const recBlock=(()=>{ if(!hasL('pro')) return `<div class="card upsell"><span class="pic">${navIco('experts','')}</span><div class="grow"><b>Get experts matched to your business</b><span>Included in Launch Pro.</span></div><button class="btn sm" data-act="plans">See plans</button></div>`;
     const need=[...new Set(ROAD.filter((r,i)=>!launch[i]).map(r=>r.w))].filter(w=>!['you','wa'].includes(w));
     const rec=need.map(w=>EXPERTS.filter(e=>e.t===w&&!e.pub).sort((a,b)=>(b.ff?1:0)-(a.ff?1:0))[0]).filter(Boolean).slice(0,3);
     return rec.length?`<p class="eyebrow">Recommended for your next steps</p><div class="grid g3 recs">${rec.map(e=>`<button class="card rec" data-exp="${e.id}"><b>${esc(e.n)}</b><span class="esub">${PROS[e.t][0]} · ${esc(e.area)}</span><span class="efor">For: ${esc((ROAD.find((r,i)=>!launch[i]&&r.w===e.t)||{t:''}).t)}</span></button>`).join('')}</div>`:''; })();
